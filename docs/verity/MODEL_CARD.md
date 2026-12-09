@@ -102,9 +102,14 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 - **Matching confidence:** the card score (0 to 1). Below `THRESHOLD`, Verity abstains
   with C-000 and the official INEC route. THRESHOLD is set from data
   (`make threshold`) and recorded in the README with its date.
-- **Language confidence (voice):** if the speech provider reports the language with
-  confidence below `LANG_MIN`, Verity asks "English or Pidgin?" instead of guessing.
-  **[TO FILL: LANG_MIN from the bake-off, if the chosen provider reports confidence.]**
+- **Language confidence:** the trained language detector (`models/langid.joblib`) reports a
+  confidence. Below `LANG_MIN`, Verity uses the language the user chose earlier, or asks
+  "English or Pidgin?" instead of guessing. `training/train_langid.py` suggests `LANG_MIN`
+  from held-out data. **[TO FILL: detector accuracy per language and LANG_MIN, with date.]**
+- **Rumour sorter confidence:** for forwarded messages, a class below 0.6 confidence is
+  treated as an event claim, so an unsure call gets the safe "We can't confirm" card.
+  The sorter ships only if no held-out event claim reaches the matcher.
+  **[TO FILL: sorter results from `training/train_rumour_sorter.py`, with date.]**
 - **Two questions in one message:** Verity answers the best match and adds "Ask one
   question at a time".
 

@@ -70,11 +70,25 @@ recorded in the README.
   If the provider reports the language with low confidence (below `LANG_MIN`), Verity asks
   "English or Pidgin?". Providers usually hear Pidgin as English, so a detected English
   lets the matcher choose between English and Pidgin cards.
-- **Phone line (Twilio):** Twilio's own speech recognition (Nigerian English), then the same
-  matcher. Replies are the card's recorded clip, or the card text read aloud by YarnGPT's
+- **Phone line (Twilio):** the caller presses 1 (English) or 2 (Pidgin), then asks; Twilio's
+  own speech recognition (Nigerian English, no recording made), then the same matcher in
+  the chosen language. After each answer: 1 to hear it again, 2 to ask another (3 per call). Replies are the card's recorded clip, or the card text read aloud by YarnGPT's
   Nigerian voices (or Twilio's voice if YarnGPT fails).
-- **Card audio:** generated with YarnGPT text-to-speech from the card's exact text
-  (`make audio`), then listened to by a speaker of the language before use.
+- **Card audio:** generated with YarnGPT text-to-speech from the card's exact text plus
+  "This is from [document]." (`make audio`; `--dry-run` first), then listened to by a
+  speaker of the language before use. Job IDs are kept in `audio/manifest.json`.
+
+## 6a. Trained helper models (no generation)
+
+- **Language detector** (`training/train_langid.py` → `models/langid.joblib`): character
+  1–5-gram TF-IDF and logistic regression over English, Pidgin, Yoruba, Hausa and Igbo
+  text (card questions and public datasets listed in `training/download_data.py`). Ships
+  only if held-out accuracy is at least 0.95 on at least 50 held-out examples per language.
+- **Rumour sorter** (`training/train_rumour_sorter.py` → `models/rumour_sorter.joblib`):
+  word and character TF-IDF with balanced logistic regression, trained on the organisers'
+  300 claims relabelled by two people into process question / event claim / off-topic or
+  partisan (`data/training/claims_relabelled.csv`), plus card questions. 80/20 split.
+  It only decides which refusal or card a forwarded message gets; it never writes text.
 
 ## 7. Evaluation method
 

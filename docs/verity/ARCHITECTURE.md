@@ -17,7 +17,9 @@ flowchart LR
   WA -. voice note .-> STT[Speech-to-text<br/>Deepgram or YarnGPT]
   API -. audio .-> STT
   STT --> S
-  S --> M[Matcher<br/>TF-IDF]
+  S --> LID[Language detector<br/>models/langid.joblib]
+  S -. forwarded .-> TRI[Rumour sorter<br/>models/rumour_sorter.joblib]
+  S --> M[Matcher<br/>TF-IDF, or embed v1]
   M --> C[(cards.json<br/>human-checked)]
   S --> R[Reply: card text + source,<br/>or refusal]
   S --> L[(Request log<br/>no personal data)]
@@ -33,7 +35,10 @@ flowchart LR
 | `scripts/export_cards.py` | Validate the sheet and write `cards.json` | Python | Henry |
 | `engine/normalize.py` | Same text normalisation for cards and questions | Python, unicodedata | Henry |
 | `engine/cards.py` | Load cards; decide which entries are usable (live) | Python | Henry |
-| `engine/match.py` | Per-language TF-IDF index; best card and score | scikit-learn | Henry |
+| `engine/match.py` | Per-language TF-IDF index; best card and score; `MATCHER=embed` plugs in v1 | scikit-learn | Henry (v1: Muiz) |
+| `engine/langid.py` | Trained language detector (character n-grams + logistic regression) | scikit-learn, joblib | Henry |
+| `engine/triage.py` | Trained rumour sorter for forwarded messages (3 classes) | scikit-learn, joblib | Henry (labels: team) |
+| `training/` | Data download and training scripts for both models | Python | Henry |
 | `engine/reply.py` | Threshold, refusal cards, source line, rumour prefix, audio | Python | Henry |
 | `engine/system_lines.py` | Every non-card line, in English and Pidgin | Python | Henry (Pidgin review: [TO FILL]) |
 | `engine/service.py` | The pipeline every channel calls | Python | Henry |
@@ -52,13 +57,22 @@ flowchart LR
 1. **Input:** typed text (web, WhatsApp), a voice note (WhatsApp, web) or speech on a call.
 2. **Speech:** voice notes are converted in memory to 16 kHz mono WAV (0.3–60 s, 5 MB max)
    and sent to the speech provider. Calls are transcribed by Twilio.
-3. **Language:** given by the user, detected by the speech provider (with an "English or
-   Pidgin?" question when unsure), or chosen by the matcher.
-4. **Match:** normalise, score every card, take the best.
+3. **Language:** chosen by the caller's key press on the phone; otherwise detected by the
+   trained detector. Confident (at least `LANG_MIN`) and live: that language. Confident but
+   not live (Yoruba, Hausa, Igbo): "Verity is still learning…". Unsure: the language the
+   WhatsApp user chose earlier, else "English or Pidgin?". With no model file every live
+   language competes and the matcher chooses.
+4. **Match:** normalise, score every card, take the best. **Forwarded messages** also go
+   through the rumour sorter: an event claim (or an unsure call, below 0.6) gets C-000; an
+   off-topic or partisan message gets C-001 only if the match is C-001, else C-000; a
+   process question gets the matched card with the rumour prefix. With no model file,
+   forwarded messages keep the rumour prefix on the matched card.
 5. **Decide:** below THRESHOLD gives C-000; C-001 gives the partisan refusal; otherwise the
    card's answer plus "Source: title, section." (with the rumour prefix for forwarded messages).
 6. **Output:** text, plus the card's audio clip for voice questions; on the phone, the clip
-   or the text spoken by YarnGPT or Twilio.
+   or the text spoken by YarnGPT or Twilio. The phone call goes: language key (1 English,
+   2 Pidgin) → question → answer → menu (1 hear it again, 2 ask another), up to 3
+   questions per call. The call's state travels in Twilio's action URLs; nothing is stored.
 7. **Log:** time, channel, language, card ID, score, refused, latency, error code.
 
 **Where personal data appears:** message text, audio, transcripts and sender IDs exist only
