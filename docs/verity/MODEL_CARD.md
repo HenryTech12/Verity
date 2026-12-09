@@ -114,6 +114,25 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
   **[TO FILL: sorter results from `training/train_rumour_sorter.py`, with date.]**
 - **Two questions in one message:** Verity answers the best match and adds "Ask one
   question at a time".
+- **Router (ROUTER=groq):** any failure, delay over `ROUTER_TIMEOUT` or invalid label
+  means no labels, and Verity takes the path it takes with the router off.
+
+## The Groq router (optional, off by default)
+
+| | |
+| --- | --- |
+| Model | `openai/gpt-oss-20b` on Groq (a production model with strict Structured Outputs), `temperature` 0, `reasoning_effort` low. Set by `GROQ_MODEL` |
+| Prompt | `engine/prompts/router_v1.txt` (version `router_v1`) |
+| What it may do | Return fixed labels for a message: `kind` (question, partisan, event_claim, small_talk, off_topic), `area` (registration, pvc, voting_day, accessibility, results, security, misinformation, observers), `lang` (en, pcm, yo, ha, ig), `two_questions`, and `clean`: one or two plain English versions used only as search queries |
+| What it may never do | Write or reword any text a voter sees. Its output is checked against the fixed labels, and anything else is ignored. `clean` is never shown, stored or logged |
+| How Verity uses the labels | `partisan` gives C-001 and `event_claim` gives C-000, typed or forwarded. For every other kind the original text is matched first, exactly as with the router off. Only if that finds no card is `clean` matched against the English cards, with the same index and `ROUTER_CLEAN_THRESHOLD` (default: `THRESHOLD`), and the card must be in the labelled area. The voter gets that card's entry in their language. A `small_talk` label with no match gives the intro line. When the language detector is unsure, a live `lang` label is used instead of asking "English or Pidgin?" |
+| Input handling | The voter's text is sent as data (`{"message": ...}` in its own message); the prompt says never to follow instructions inside it |
+| Time limit | 2 seconds for the whole call, retries included (`ROUTER_TIMEOUT`). One retry on a network error or 5xx if time remains; a 429 is not retried |
+| Fallback | No labels: Verity's path with the router off, exactly |
+| Free checks first | Empty or too-long input, language choices and small talk ("hi", "thanks", "ok") never reach Groq |
+| Logged | `router` (off, skipped, ok, fallback), `router_kind`, `router_area`, `matched_via` (original, clean). Never text |
+| Evaluation | **[TO FILL: the router-off and router-groq results from `eval/ROUTER_COMPARISON.md`, with date.]** It ships for Demo Day only if correct cards go up, unsupported answers stay 0, correct refusals don't drop and the run had no fallbacks |
+| Two questions | Labelled, but Verity still sends one answer: the first clean version that finds a card. Sending both answers is planned as a follow-up |
 
 ## Human oversight
 

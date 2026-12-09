@@ -40,7 +40,8 @@ Every answer endpoint returns a reply:
   "source": {"title": "TEST SOURCE (dev only)", "url": "", "section": "n/a"},
   "audio_url": null,
   "score": 1.0,
-  "refused": false
+  "refused": false,
+  "router": "off"
 }
 ```
 
@@ -54,6 +55,7 @@ Every answer endpoint returns a reply:
 | `audio_url` | string or null | `/v1/audio/{card_id}/{lang}` when a recorded clip exists |
 | `score` | number or null | Match score (0–1) |
 | `refused` | boolean | True for C-000, C-001 and system lines that don't answer |
+| `router` | string or null | How the Groq router took part: `off` (`ROUTER=off`), `skipped` (a free check such as small talk answered), `ok` (labels used), `fallback` (no labels: the router-off path). The eval counts fallbacks |
 
 ## Endpoints
 
@@ -98,11 +100,16 @@ Response `200`: `{"cards_live": 6}`. Errors: 401; 400 `invalid_cards` (previous 
 ```json
 {"status": "ok", "version": "0.1.0", "cards_live": 6, "audio_missing": 12, "languages": ["en", "pcm"], "include_drafts": true,
  "models": {"language_detector": false, "rumour_sorter": false},
+ "router": {"mode": "off", "model": null, "last_error_code": null},
  "channels": {"whatsapp": true, "instagram": true, "instagram_poller": {"running": true, "last_poll": "2026-12-09T12:00:00+00:00"}}}
 ```
 
 `models` says whether each trained model file loaded. With `rumour_sorter: false`, every
 forwarded message and Instagram tag gets C-000.
+
+`router` gives `ROUTER`, the Groq model when it's on, and the last router error code
+(`timeout`, `network`, `rate_limited`, `http_<status>`, `bad_response`, `invalid_labels`).
+No key and no text.
 
 `audio_missing` counts usable card entries with no clip. `channels` says which channels are
 configured, whether the Instagram poller thread is running, and when it last polled (UTC).
@@ -158,3 +165,4 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 | 0.3.1 | 2026-12-09 | Without the rumour sorter model, forwards get C-000; `models` in health |
 | 0.3.2 | 2026-12-09 | `GET /privacy` privacy policy and `GET /data-deletion`; `PRIVACY_CONTACT` |
 | 0.4.0 | 2026-12-09 | Yoruba ready: language check and WhatsApp buttons list every live language (3 = Yoruba); Yoruba draft system lines; phone Yoruba behind `TWILIO_SPEECH_LANGUAGE_YO` and `YARNGPT_VOICE_YO` |
+| 0.5.0 | 2026-12-09 | Optional Groq router (`ROUTER=groq`, off by default): `router` in replies and health; labels-only log columns |

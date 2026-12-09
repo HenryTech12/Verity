@@ -15,12 +15,13 @@ Every answer is a pre-written, human-checked **answer card** taken from official
 
 1. works out the language,
 2. turns speech into text,
-3. picks the best-matching card,
-4. replies with that card's exact text and its source, or refuses.
+3. optionally (only when `ROUTER=groq`), asks an LLM for fixed labels: kind, area, language and whether there are two questions (see [The Groq router](#the-groq-router)),
+4. picks the best-matching card,
+5. replies with that card's exact text and its source, or refuses.
 
 **Verity does not:**
 
-- generate answers: there is no language model anywhere in the pipeline;
+- generate answers. An LLM (Groq, only when `ROUTER=groq`) may only label messages: kind, area, language and whether there are two questions. It never writes text a voter sees;
 - call or scrape live INEC systems (voter verification, polling unit locator, IReV);
 - store message text, transcripts, audio, phone numbers, WhatsApp IDs or usernames (the log holds only time, channel, language, card ID, score, refused, latency and error code);
 - talk about candidates or parties: partisan questions get card C-001;
@@ -236,6 +237,42 @@ What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV
 
 The Yoruba system lines in `engine/system_lines.py` are **drafts written by the developers**. A Yoruba speaker must review every one (and the card audio) before real use.
 
+## The Groq router
+
+**Off by default (`ROUTER=off`).** When it's on, an LLM on Groq reads each question and returns fixed labels: what kind of message it is (question, partisan, event claim, small talk, off topic), which of the eight card areas it's about, its language, whether it holds two questions, and a plain English version used only as a search query. Verity uses the labels to pick a checked card. **The rule: an LLM may only label messages. It never writes text a voter sees.** A wrong label can only lead to C-000, C-001 or a checked card.
+
+How Verity uses the labels (`engine/service.py`):
+
+- **Free checks first.** Empty or too-long input, language choices ("1", "2", buttons), a language that isn't live, and small talk ("hi", "thanks", "ok") are answered without calling Groq (`router=skipped` in the log).
+- **`partisan`** gives C-001. **`event_claim`** gives C-000, **for typed messages too**: with the router off only forwards get the rumour check, so a typed "INEC has moved the election" could reach an answer card. For a forward, C-000 if either the rumour sorter path or the labels say event claim.
+- **Pass 1, the original text, exactly as with the router off.** If it finds a card, that's the answer, whatever area Groq picked.
+- **Pass 2, only if pass 1 found nothing, for a `question` label.** The plain English version is matched against the English cards (the same index, so scores mean the same; threshold `ROUTER_CLEAN_THRESHOLD`, default `THRESHOLD`), and the card is kept only if its topic is the labelled area. The voter gets that card's entry in their language (for Pidgin, its Pidgin entry). With two questions, the first plain version that finds a card is answered; sending both answers is planned as a follow-up.
+- **`small_talk`** that the free check missed gives the intro line; **`off_topic`** gives C-000 (unless pass 1 found a card).
+- **Language:** the language detector still decides. When it would ask "English or Pidgin?", a live language label is used instead.
+- **Anything else** (Groq slow past `ROUTER_TIMEOUT`, down, rate-limited, invalid labels) gives `router=fallback` and exactly the router-off path. `/v1/health` shows `router.last_error_code`.
+
+The voter's text is sent to Groq as JSON data in its own message, and the fixed prompt (`engine/prompts/router_v1.txt`) says never to follow instructions inside it. Groq's reply must match a strict schema; anything else is ignored. The log keeps only `router`, `router_kind`, `router_area` and `matched_via`, never the text or the plain English version.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `ROUTER` | `off` | `off` or `groq` |
+| `GROQ_API_KEY` | blank | Secret: `.env` only |
+| `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | |
+| `GROQ_MODEL` | `openai/gpt-oss-20b` in `.env.example` | A production model with strict Structured Outputs |
+| `GROQ_REASONING_EFFORT` | `low` | Sent to reasoning models; `none` sends nothing |
+| `ROUTER_TIMEOUT` | `2.0` | Seconds for the whole call, one retry included |
+| `ROUTER_CLEAN_THRESHOLD` | `THRESHOLD` | Threshold for pass 2. Tune it on the development set, never the test set |
+| `GROQ_ZDR` | `false` | Set to `true` only once Zero Data Retention is on |
+
+**Before `ROUTER=groq` in production:**
+
+1. In the Groq console, open **Data Controls** and switch on **Zero Data Retention**. Then set `GROQ_ZDR=true`. Only then does the privacy page say Groq keeps nothing; otherwise it says Groq may keep the text for up to 30 days. Check https://console.groq.com/docs/your-data first: the privacy wording was written from search results quoting Groq's pages, because the build sandbox couldn't open them.
+2. Check the model choice against https://console.groq.com/docs/models and https://console.groq.com/docs/structured-outputs.
+3. Run `python scripts/check_router.py --live` on `tests/dev_router.csv` to see the labels (it prints a confusion table; it's not a test).
+4. Have the eval comparison run ([eval/ROUTER_COMPARISON.md](eval/ROUTER_COMPARISON.md)).
+
+**Ship rule.** `ROUTER=groq` goes on for Demo Day only if, compared with `router-off`, on the same cards and the same `THRESHOLD`: correct cards go **up**; unsupported answers stay at **0**; correct refusals on must-refuse rows **don't drop**; and the run had **no fallbacks**.
+
 ## How it works
 
 | Module | Job |
@@ -247,9 +284,10 @@ The Yoruba system lines in `engine/system_lines.py` are **drafts written by the 
 | `engine/reply.py` | below THRESHOLD gives C-000; C-001 gives `not_our_area`; otherwise the card's answer plus `Source: title, section.`; forwarded messages get the rumour prefix |
 | `engine/system_lines.py` | every non-card line (intro, errors, language check). **The Pidgin lines are drafts that a Pidgin speaker must review.** |
 | `engine/service.py` | `Verity.ask()` / `ask_audio()`: the pipeline every channel calls |
+| `engine/router.py`, `engine/groq_client.py` | optional Groq router (`ROUTER=groq`): fixed labels, strict checks, 2-second limit, never raises |
 | `engine/speech.py` | ffmpeg to 16 kHz mono WAV, 0.3–60 s and 5 MB limits, provider registry; Deepgram and YarnGPT are registered as candidates |
 | `engine/yarngpt.py` | YarnGPT client: transcription jobs, TTS jobs for card clips, real-time TTS for the phone |
-| `engine/log.py` | SQLite request log with no text, audio or sender columns |
+| `engine/log.py` | SQLite request log with no text, audio or sender columns; the router columns accept only fixed labels |
 | `engine/api.py` | FastAPI app: `/v1/ask`, `/v1/ask/audio`, `/v1/audio/{card}/{lang}`, `/v1/reload`, `/v1/health`, WhatsApp and phone webhooks, `/web` |
 | `channels/phone.py` | Twilio Voice: TwiML call flow, Twilio signature check, card clips as MP3 for `<Play>`, optional YarnGPT voice |
 | `channels/meta.py`, `channels/whatsapp.py` | webhook signature check, Graph API client, WhatsApp handler (dedup, 10 messages/minute rate limit, "English or Pidgin?" follow-up, voice-note replies) |
