@@ -25,7 +25,7 @@ class Settings:
     whatsapp_phone_number_id: str = ""
     ig_user_id: str = ""
     ig_token: str = ""
-    ig_api_host: str = "graph.instagram.com"
+    ig_api_host: str = "graph.facebook.com"
     ig_app_secret: str = ""
     ig_handle: str = ""
     ig_poll_seconds: int = 60
@@ -161,8 +161,15 @@ class Settings:
 
     @property
     def ig_webhook_secret(self) -> str:
-        """Instagram Login apps may sign with the Instagram app secret; else the Meta one."""
-        return self.ig_app_secret or self.meta_app_secret
+        """The secret Instagram webhooks are signed with: the Meta app secret (Unified
+        Login), else IG_APP_SECRET (an older Instagram Login app)."""
+        return self.meta_app_secret or self.ig_app_secret
+
+    @property
+    def ig_webhook_secrets(self) -> list[str]:
+        """Every secret an Instagram webhook signature may use: META_APP_SECRET, and
+        IG_APP_SECRET for an older Instagram Login app."""
+        return [s for s in dict.fromkeys((self.meta_app_secret, self.ig_app_secret)) if s]
 
     @property
     def phone_enabled(self) -> bool:

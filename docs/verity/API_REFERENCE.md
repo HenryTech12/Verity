@@ -111,7 +111,7 @@ No secrets.
 | `GET /webhooks/whatsapp` | Meta | Subscription handshake: echoes `hub.challenge` when `hub.verify_token` matches |
 | `POST /webhooks/whatsapp` | Meta | Checks `X-Hub-Signature-256` (`META_APP_SECRET`); queues messages and returns `{"status":"ok"}` at once. Handles `text`, `audio`, `interactive` (`button_reply` ids `lang_en`, `lang_pcm`); skips messages older than `WHATSAPP_MAX_AGE_SECONDS`; ignores `statuses` |
 | `GET /webhooks/instagram` | Meta | Same handshake as WhatsApp |
-| `POST /webhooks/instagram` | Meta | Checks `X-Hub-Signature-256` (`IG_APP_SECRET`, else `META_APP_SECRET`); returns 200 at once. Fields: `comments` (`value.id` or `value.comment_id`, `from`, `text`, `media.id`) and `mentions` (`value.media_id`, optional `value.comment_id`). Only when `IG_USER_ID` and `IG_TOKEN` are set |
+| `POST /webhooks/instagram` | Meta | Checks `X-Hub-Signature-256` against `META_APP_SECRET` (or `IG_APP_SECRET`, for an older Instagram Login app); returns 200 at once. Fields: `comments` (`value.comment_id` with Unified Login, `value.id` with Instagram Login; `from`, `text`, `media.id`) and `mentions` (`value.media_id`, optional `value.comment_id`). Only when `IG_USER_ID` and `IG_TOKEN` are set |
 | `POST /webhooks/phone/voice` | Twilio | Incoming call: language key (1 English, 2 Pidgin); checks `X-Twilio-Signature`; returns TwiML |
 | `POST /webhooks/phone/language` | Twilio | The language key pressed (`Digits`) |
 | `POST /webhooks/phone/ask` | Twilio | Listen for one question (`lang`, `n`, `miss` in the query) |

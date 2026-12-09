@@ -147,20 +147,28 @@ What users see: blue ticks and "typing…" straight away; the answer with its so
 ### 3. Instagram (replies under comments on Verity's posts)
 
 1. Make Verity's Instagram account a **public professional** (Business or Creator) account.
-2. In the Meta app, add Instagram > **API setup with Instagram login**, add the account, and grant `instagram_business_basic` and `instagram_business_manage_comments`. Generate the account's access token there.
-3. Fill in `.env`:
+2. In the Meta app (owned by a business portfolio), open **Use cases > Manage messaging & content on Instagram > Customize > API setup with Unified login**. Meta recommends Unified Login for new apps, and new apps can't set up Instagram Login any more. There:
+   - **Configure your app:** create a configuration with `instagram_basic` and `instagram_manage_comments` (the default one includes them), add the HTTPS redirect URL (for example `$PUBLIC_BASE_URL/`), and save.
+   - **Generate access tokens:** add Verity's account as an Instagram Tester, accept the invite in Instagram on the web (Settings > Website permissions > Apps and websites > Tester Invites), then **Generate token**. This is a Business Integration System User token for `graph.facebook.com`. It's shown only once.
+3. Fill in `.env` (or the host's environment settings):
    ```
-   IG_USER_ID=...        # the account ID (check_meta.py prints the token's account)
+   IG_USER_ID=...        # the Instagram account ID: python scripts/check_meta.py lists the token's accounts
    IG_TOKEN=...
    IG_HANDLE=...         # the username without @, so Verity never answers itself
    ```
+   Leave `IG_API_HOST` (default `graph.facebook.com`) and `IG_APP_SECRET` empty. Then run `python scripts/check_meta.py`: it checks that `IG_USER_ID` is one of the token's accounts and that `IG_HANDLE` matches.
 4. That's it: with `IG_POLL_SECONDS=60` (the default) the server checks the last `IG_MAX_POSTS` posts every minute and replies under each new comment. On the very first run it marks existing comments as seen without replying, so old posts aren't flooded. For a demo, `python scripts/instagram_poll.py --once --answer-backlog` answers them.
 
 Only comment and post IDs are stored (table `ig_seen` in `LOG_DB`), so nothing is answered twice, even after a restart. Comment text and usernames are never stored. On Meta's rate limits the poller slows down, up to every 10 minutes.
 
 ### 4. @mentions (after App Review)
 
-`/webhooks/instagram` receives mentions of @Verity in other people's captions and comments, and replies with the rumour wording. Meta only sends Instagram webhooks to apps that are **Live**, with **Advanced Access** and **Business Verification**, which needs App Review. Until then, test it with the **Test** button next to the field in the app's webhook settings (the signature is still checked). Callback: `$PUBLIC_BASE_URL/webhooks/instagram`, verify token `WEBHOOK_VERIFY_TOKEN`. With Instagram Login, Meta sends mentions inside the `comments` field; subscribe to `comments` (and `mentions` if your setup lists it). Webhook signatures use `IG_APP_SECRET`, or `META_APP_SECRET` if that is empty.
+`/webhooks/instagram` receives comments on Verity's posts and mentions of @Verity in other people's captions and comments, and replies (mentions with the rumour wording). Set it up in two places:
+
+1. **App Dashboard > Webhooks > Instagram object** (Unified Login uses the Meta app's Instagram webhook, not the one under Instagram login): callback `$PUBLIC_BASE_URL/webhooks/instagram`, verify token `WEBHOOK_VERIFY_TOKEN`, then **Verify and save** and subscribe to `comments` and `mentions`.
+2. **Subscribe the account**, once: `python scripts/check_meta.py --subscribe`. With Unified Login, Meta only sends an account's webhooks after `POST /{ig-user-id}/subscribed_apps`; the dashboard alone isn't enough. Without `--subscribe` the script only checks the subscription.
+
+Webhooks are signed with `META_APP_SECRET`. Meta only sends them to people without a role on the app once the app is **Live** with **Advanced Access** (App Review and Business Verification); until then, use the **Test** button next to each field, or `scripts/fake_meta_webhook.py`. The comment poller works without any of this, so replies under Verity's own posts don't wait for App Review.
 
 ### 5. Testing without phones
 

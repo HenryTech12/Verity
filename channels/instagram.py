@@ -267,10 +267,13 @@ class InstagramHandler:
         )
 
     def handle_comment_change(self, value: dict) -> str | None:
-        """A `comments` webhook. Instagram Login sends {id, from, text, media{id}};
-        Facebook Login sends {comment_id, parent_id, from, text, media{id}}. With
-        Instagram Login, mentions also arrive here: a comment that tags @IG_HANDLE is
-        treated as a mention (rumour wording, reply through /mentions)."""
+        """A `comments` webhook. Unified Login and Facebook Login send {comment_id,
+        parent_id, from, text, media{id}}; an older Instagram Login app sends {id, from,
+        text, media{id}}. Unified Login sends mentions in their own `mentions` field;
+        Instagram Login put them here, so a comment that tags @IG_HANDLE is still
+        treated as a mention (rumour wording, reply through /mentions). Both paths key
+        on the comment ID, so one comment is never answered twice.
+        https://developers.facebook.com/documentation/instagram-platform/webhooks/examples"""
         cid = value.get("id") or value.get("comment_id")
         media_id = (value.get("media") or {}).get("id")
         if not cid or value.get("parent_id") or self.is_own(value):
@@ -379,7 +382,8 @@ def build_router(handler: InstagramHandler):
     @router.post("/webhooks/instagram")
     async def receive(request: Request, background: BackgroundTasks):
         body = await request.body()
-        if not verify_signature(settings.ig_webhook_secret, body, request.headers.get("X-Hub-Signature-256")):
+        header = request.headers.get("X-Hub-Signature-256")
+        if not any(verify_signature(secret, body, header) for secret in settings.ig_webhook_secrets):
             return _error(403, "forbidden", "Bad signature.")
         try:
             payload = json.loads(body)

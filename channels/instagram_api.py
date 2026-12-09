@@ -3,20 +3,28 @@
 Same retry rule and GraphError as the WhatsApp client (channels/meta.py): one retry,
 only on a network error, HTTP 429 or 5xx.
 
-Checked against Meta's docs on 2026-12-09:
+Built for the Instagram API with Unified Login, which Meta recommends for new apps
+(new apps can't set up Instagram Login any more). Checked against Meta's docs on
+2026-12-09:
+- Unified Login: host graph.facebook.com, a Business Integration System User Access
+  Token, and the Instagram account ID in every path (/me is the system user):
+  https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login
+  https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/authentication
+  ("Don't put [access tokens] in ... URLs", so the token goes in the Authorization header.)
+- Account IDs: GET /me/assigned_instagram_accounts?fields=id,username
+  https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started
+- Webhook subscription per account: POST /{ig-user-id}/subscribed_apps?subscribed_fields=...
+  https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide
 - Comment moderation (list comments, reply):
   https://developers.facebook.com/docs/instagram-platform/comment-moderation
-- Mentions with Instagram Login (POST /<IG_ID>/mentions on graph.instagram.com):
-  https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/mentions/
-- mentioned_comment / mentioned_media field expansions:
+- mentioned_comment / mentioned_media field expansions and POST /{ig-user-id}/mentions:
   https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/mentioned_comment
   https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/mentioned_media
-  (documented on graph.facebook.com only; whether graph.instagram.com serves them is untested)
-- /me?fields=user_id,username:
-  https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/get-started
-The docs' examples for graph.instagram.com pass the token as the `access_token`
-query parameter, so this client does the same. Errors print the URL without its
-query string, so the token never appears in a log.
+
+IG_API_HOST=graph.instagram.com still works for an older app set up with Instagram
+Login: there the token goes in the `access_token` query parameter, as that setup's
+docs show, and /me is the Instagram account. Errors print the URL without its query
+string, so the token never appears in a log.
 """
 
 from __future__ import annotations
@@ -29,6 +37,8 @@ MAX_COMMENT_PAGES = 3
 # The comment author: `from{id,username}` per the IG Comment reference; `username`
 # is also returned on its own for comments by other people.
 COMMENT_FIELDS = "id,text,timestamp,parent_id,from{id,username},username"
+# Both need instagram_manage_comments.
+WEBHOOK_FIELDS = "comments,mentions"
 
 
 class InstagramClient(MetaHTTP):
@@ -38,10 +48,20 @@ class InstagramClient(MetaHTTP):
         super().__init__(f"https://{settings.ig_api_host}/{settings.graph_api_version}", sleep, http)
         self.settings = settings
 
+    @property
+    def legacy_instagram_login(self) -> bool:
+        """True for an older app on graph.instagram.com (Instagram Login)."""
+        return self.settings.ig_api_host.strip().lower() == "graph.instagram.com"
+
     def _auth(self, kwargs: dict) -> dict:
-        params = dict(kwargs.get("params") or {})
-        params["access_token"] = self.settings.ig_token
-        kwargs["params"] = params
+        if self.legacy_instagram_login:
+            params = dict(kwargs.get("params") or {})
+            params["access_token"] = self.settings.ig_token
+            kwargs["params"] = params
+        else:
+            headers = dict(kwargs.get("headers") or {})
+            headers["Authorization"] = f"Bearer {self.settings.ig_token}"
+            kwargs["headers"] = headers
         return kwargs
 
     @property
@@ -85,5 +105,26 @@ class InstagramClient(MetaHTTP):
             params["comment_id"] = comment_id
         return self._request("POST", f"{self.user_path}/mentions", params=params).json()
 
-    def me(self) -> dict:
-        return self._request("GET", "/me", params={"fields": "user_id,username"}).json()
+    def accounts(self) -> list[dict]:
+        """The Instagram accounts this token can act for, as [{"id", "username"}]."""
+        if self.legacy_instagram_login:
+            me = self._request("GET", "/me", params={"fields": "user_id,username"}).json()
+            return [{"id": str(me.get("user_id") or ""), "username": me.get("username") or ""}]
+        data = self._request("GET", "/me/assigned_instagram_accounts", params={"fields": "id,username"}).json()
+        return [{"id": str(a.get("id") or ""), "username": a.get("username") or ""} for a in data.get("data") or []]
+
+    def subscribed_fields(self) -> list[str]:
+        """Webhook fields this app is subscribed to for IG_USER_ID."""
+        data = self._request("GET", f"{self.user_path}/subscribed_apps").json()
+        fields: list[str] = []
+        for app in data.get("data") or []:
+            for f in app.get("subscribed_fields") or []:
+                if f not in fields:
+                    fields.append(f)
+        return fields
+
+    def subscribe(self, fields: str = WEBHOOK_FIELDS) -> dict:
+        """Subscribe this app to IG_USER_ID's webhooks (Unified Login needs this once
+        per account; the dashboard alone isn't enough)."""
+        return self._request("POST", f"{self.user_path}/subscribed_apps",
+                             params={"subscribed_fields": fields}).json()
