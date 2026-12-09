@@ -151,3 +151,40 @@ def test_web_dir_mounted(settings, verity, tmp_path):
     app = create_app(settings.with_overrides(web_dir=str(web)), verity=verity)
     with TestClient(app) as c:
         assert c.get("/web/").text == "<p>hi</p>"
+
+
+def test_privacy_page(settings, verity, graph):
+    from dataclasses import replace
+
+    s = replace(settings, stt_provider="yarngpt", voice_provider="yarngpt", privacy_contact="privacy@example.org")
+    r = TestClient(create_app(s, verity=verity, graph=graph)).get("/privacy")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    page = r.text
+    assert "{{" not in page
+    assert "<strong>YarnGPT</strong> turns voice notes into text and reads answers aloud." in page
+    assert 'href="mailto:privacy@example.org"' in page
+    assert 'id="data-deletion"' in page
+    for word in ("false", "fake", "lie"):
+        assert f" {word} " not in page.lower()
+
+
+def test_privacy_page_without_speech_or_contact(settings, verity, graph):
+    from dataclasses import replace
+
+    s = replace(settings, stt_provider="", voice_provider="")
+    page = TestClient(create_app(s, verity=verity, graph=graph)).get("/privacy").text
+    assert "{{" not in page and "Questions about this policy" not in page
+    assert "YarnGPT" not in page
+
+
+def test_privacy_contact_is_escaped(settings, verity, graph):
+    from dataclasses import replace
+
+    s = replace(settings, privacy_contact="<script>x</script>")
+    page = TestClient(create_app(s, verity=verity, graph=graph)).get("/privacy").text
+    assert "<script>" not in page and "&lt;script&gt;" in page
+
+
+def test_data_deletion_redirects(client):
+    r = client.get("/data-deletion", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"] == "/privacy#data-deletion"

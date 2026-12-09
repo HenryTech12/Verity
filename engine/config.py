@@ -57,6 +57,7 @@ class Settings:
     log_db: str = "verity_log.sqlite"
     public_base_url: str = ""
     reload_token: str = ""
+    privacy_contact: str = ""
     web_dir: str = "channels/web"
 
     @classmethod
