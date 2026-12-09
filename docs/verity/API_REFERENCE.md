@@ -107,8 +107,12 @@ Response `200`: `{"cards_live": 6}`. Errors: 401; 400 `invalid_cards` (previous 
 |---|---|---|
 | `GET /webhooks/whatsapp` | Meta | Subscription handshake: echoes `hub.challenge` when `hub.verify_token` matches |
 | `POST /webhooks/whatsapp` | Meta | Checks `X-Hub-Signature-256`; queues messages and returns `{"status":"ok"}` at once |
-| `POST /webhooks/phone/voice` | Twilio | Incoming call; checks `X-Twilio-Signature`; returns TwiML |
-| `POST /webhooks/phone/answer` | Twilio | The caller's transcribed question; returns TwiML |
+| `POST /webhooks/phone/voice` | Twilio | Incoming call: language key (1 English, 2 Pidgin); checks `X-Twilio-Signature`; returns TwiML |
+| `POST /webhooks/phone/language` | Twilio | The language key pressed (`Digits`) |
+| `POST /webhooks/phone/ask` | Twilio | Listen for one question (`lang`, `n`, `miss` in the query) |
+| `POST /webhooks/phone/answer` | Twilio | The caller's transcribed question (`SpeechResult`); answer, then the menu |
+| `POST /webhooks/phone/menu` | Twilio | Menu key: 1 hear it again, 2 ask another question (3 per call) |
+| `GET /webhooks/phone/prompt/{key}/{lang}.mp3` | Twilio `<Play>` | Recorded prompt from `audio/prompts/` as MP3 |
 | `GET /webhooks/phone/audio/{card_id}/{lang}.mp3` | Twilio `<Play>` | Card clip as MP3 |
 | `GET /webhooks/phone/tts/{key}.mp3` | Twilio `<Play>` | YarnGPT-voiced line, cached in memory |
 
@@ -133,3 +137,4 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 |---|---|---|
 | 0.1.0 | 2026-12-02 | Engine, card export, API, WhatsApp |
 | 0.1.0 | 2026-12-08 | Twilio phone line; YarnGPT speech-to-text and voices |
+| 0.2.0 | 2026-12-09 | Phone: keypad language choice, 3-question limit, replay menu |

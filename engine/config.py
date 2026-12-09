@@ -13,6 +13,9 @@ class ConfigError(Exception):
     """The configuration is missing something the engine needs."""
 
 
+MATCHERS = ("tfidf", "embed")
+
+
 @dataclass(frozen=True)
 class Settings:
     meta_app_secret: str = ""
@@ -25,17 +28,23 @@ class Settings:
     stt_provider: str = ""
     stt_api_key: str = ""
     stt_model: str = ""
+    stt_timeout: float = 20.0
     twilio_auth_token: str = ""
     twilio_speech_language: str = "en-NG"
     twilio_say_language: str = "en-GB"
     voice_provider: str = ""
     voice_api_key: str = ""
     voice_names: str = ""
+    yarngpt_api_key: str = ""
     yarngpt_base_url: str = "https://api.yarngpt.ai"
+    yarngpt_voice_en: str = ""
+    yarngpt_voice_pcm: str = ""
     cards_path: str = "data/cards/cards.json"
     audio_dir: str = "audio"
     spelling_variants_path: str = "data/spelling_variants.csv"
     matcher: str = "tfidf"
+    langid_model: str = "models/langid.joblib"
+    triage_model: str = "models/rumour_sorter.joblib"
     threshold: float | None = None
     lang_min: float | None = None
     include_drafts: bool = False
@@ -75,28 +84,70 @@ class Settings:
     def require_engine(self) -> None:
         """Raise ConfigError unless the matcher can run."""
         problems = []
-        if self.matcher != "tfidf":
-            problems.append(f"MATCHER must be 'tfidf' (got {self.matcher!r}).")
+        if self.matcher not in MATCHERS:
+            problems.append(f"MATCHER must be one of {', '.join(MATCHERS)} (got {self.matcher!r}).")
         if self.threshold is None or not 0 <= self.threshold <= 1:
             problems.append(
                 "THRESHOLD must be set to a number between 0 and 1. "
                 "Run `make threshold` and copy the suggested value into .env."
             )
-        if self.lang_min is None or not 0 <= self.lang_min <= 1:
+        if self.lang_min is not None and not 0 <= self.lang_min <= 1:
+            problems.append("LANG_MIN must be a number between 0 and 1.")
+        elif self.lang_min is None and self.needs_lang_min:
             problems.append(
-                "LANG_MIN must be set to a number between 0 and 1. "
-                "It comes from Muiz's speech-to-text bake-off (eval/README.md)."
+                "LANG_MIN must be set: the language detector or the speech provider reports a "
+                f"language confidence (LANGID_MODEL={self.langid_model}, STT_PROVIDER={self.stt_provider or 'unset'}). "
+                "training/train_langid.py and Muiz's speech-to-text bake-off suggest a value."
             )
+        if not self.stt_timeout > 0:
+            problems.append("STT_TIMEOUT must be a number of seconds above 0.")
         if problems:
             raise ConfigError(" ".join(problems))
 
+    @property
+    def langid_path(self) -> str | None:
+        """The language detector's model file, or None when LANGID_MODEL=off."""
+        value = self.langid_model.strip()
+        return None if value.lower() in ("", "off", "none") else value
+
+    @property
+    def triage_path(self) -> str | None:
+        """The rumour sorter's model file, or None when TRIAGE_MODEL=off."""
+        value = self.triage_model.strip()
+        return None if value.lower() in ("", "off", "none") else value
+
+    @property
+    def needs_lang_min(self) -> bool:
+        """LANG_MIN only matters when something reports a language confidence:
+        the trained language detector (when its model file exists), or a speech
+        provider that reports one (Deepgram does; YarnGPT doesn't)."""
+        if self.langid_path and Path(self.langid_path).is_file():
+            return True
+        if not self.stt_provider:
+            return False
+        from engine import speech  # imported here: speech imports nothing from config
+
+        return self.stt_provider in speech.providers() and speech.detects_language(self.stt_provider)
+
     def voice_for(self, lang: str) -> str | None:
-        """VOICE_NAMES is a comma list like `en=umar,pcm=idera`; None means the provider's default."""
+        """The YarnGPT voice for a language: VOICE_NAMES (a comma list like
+        `en=umar,pcm=idera`) first, then YARNGPT_VOICE_EN / YARNGPT_VOICE_PCM.
+        None means the provider's default."""
         for item in self.voice_names.split(","):
             key, _, value = item.partition("=")
             if key.strip() == lang and value.strip():
                 return value.strip()
-        return None
+        return {"en": self.yarngpt_voice_en, "pcm": self.yarngpt_voice_pcm}.get(lang) or None
+
+    @property
+    def stt_key(self) -> str:
+        """STT_API_KEY, or YARNGPT_API_KEY when the provider is yarngpt."""
+        return self.stt_api_key or (self.yarngpt_api_key if self.stt_provider == "yarngpt" else "")
+
+    @property
+    def voice_key(self) -> str:
+        """VOICE_API_KEY, or YARNGPT_API_KEY when the phone voice is yarngpt."""
+        return self.voice_api_key or (self.yarngpt_api_key if self.voice_provider == "yarngpt" else "")
 
     @property
     def phone_enabled(self) -> bool:
@@ -125,7 +176,7 @@ def _strip_comment(value: str) -> str:
 
 
 def _coerce(name: str, value: str):
-    if name in ("threshold", "lang_min"):
+    if name in ("threshold", "lang_min", "stt_timeout"):
         try:
             return float(value)
         except ValueError as exc:

@@ -206,8 +206,8 @@ def test_typed_text_not_locked_to_remembered_language(handler, graph, fake_stt, 
     calls = []
     real_ask = verity.ask
 
-    def spy(text, lang=None, channel="web", forwarded=False):
-        reply = real_ask(text, lang=lang, channel=channel, forwarded=forwarded)
+    def spy(text, lang=None, channel="web", forwarded=False, lang_hint=None):
+        reply = real_ask(text, lang=lang, channel=channel, forwarded=forwarded, lang_hint=lang_hint)
         calls.append((lang, reply.lang))
         return reply
 

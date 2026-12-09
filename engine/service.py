@@ -8,14 +8,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from engine import LANGS, __version__
-from engine.cards import CardStore
+from engine.cards import NOT_OUR_AREA, CardStore
 from engine.config import Settings
 from engine.log import RequestLog
-from engine.match import Matcher
+from engine.match import Matcher, build_matcher
 from engine.normalize import load_variants, normalize
 from engine.reply import Reply, audio_path_for, decide, system_reply
 from engine.system_lines import GREETINGS, PIDGIN_GREETINGS, line
 from engine import speech
+from engine import langid, triage
+from engine.langid import LanguageDetector, load_detector
 
 MAX_CHARS = 500
 EN_OR_PCM = ("en", "pcm")
@@ -42,6 +44,8 @@ class Verity:
         self.log = log if log is not None else RequestLog(settings.log_db)
         self._lock = threading.Lock()
         self._engine = self._build()
+        self.detector: LanguageDetector | None = load_detector(settings.langid_path)
+        self.sorter: triage.RumourSorter | None = triage.load_sorter(settings.triage_path)
 
     # -- loading -------------------------------------------------------------
 
@@ -49,13 +53,18 @@ class Verity:
         store = CardStore.from_file(self.settings.cards_path, include_drafts=self.settings.include_drafts)
         store.check_ready()
         variants = load_variants(self.settings.spelling_variants_path)
-        return _Engine(store=store, variants=variants, matcher=Matcher(store, variants=variants))
+        matcher = build_matcher(self.settings.matcher, store, variants=variants)
+        return _Engine(store=store, variants=variants, matcher=matcher)
 
     def reload(self) -> int:
         """Rebuild from disk. On error the old engine stays live and the error is raised."""
         with self._lock:
             engine = self._build()
             self._engine = engine
+            langid.clear_cache()
+            triage.clear_cache()
+            self.detector = load_detector(self.settings.langid_path)
+            self.sorter = triage.load_sorter(self.settings.triage_path)
         return engine.store.live_count()
 
     @property
@@ -64,7 +73,16 @@ class Verity:
 
     # -- text ------------------------------------------------------------------
 
-    def ask(self, text: str, lang: str | None = None, channel: str = "web", forwarded: bool = False) -> Reply:
+    def ask(
+        self,
+        text: str,
+        lang: str | None = None,
+        channel: str = "web",
+        forwarded: bool = False,
+        lang_hint: str | None = None,
+    ) -> Reply:
+        """Answer a typed question. `lang` fixes the language; `lang_hint` (a
+        language the user chose earlier) is used only when the detector is unsure."""
         t0 = time.monotonic()
         try:
             text = (text or "").strip()
@@ -75,9 +93,34 @@ class Verity:
         except InputError as exc:
             self._log(channel, lang, None, t0, error=exc.code)
             raise
-        reply = self._answer(text, lang, None, channel, forwarded)
+        reply = self._answer_detected(text, lang, lang_hint, channel, forwarded)
         self._log(channel, reply.lang, reply, t0)
         return reply
+
+    def detect_language(self, text: str, lang_hint: str | None = None) -> str | None:
+        """The language to answer in, "ask" for the language question, or None to let
+        every live language compete (no detector: the fallback)."""
+        if self.detector is None:
+            return None
+        detected, confidence = self.detector.detect(text)
+        if detected is None:
+            return None
+        if confidence is not None and confidence >= self.settings.lang_min:
+            return detected
+        if lang_hint in LANGS:
+            return lang_hint
+        return "ask"
+
+    def _answer_detected(
+        self, text: str, lang: str | None, lang_hint: str | None, channel: str, forwarded: bool
+    ) -> Reply:
+        """_answer, with the language detector choosing the language when none is given."""
+        if lang is None and normalize(text, self._engine.variants) not in GREETINGS:
+            chosen = self.detect_language(text, lang_hint)
+            if chosen == "ask":
+                return system_reply("language_check", lang_hint or "en", rtype="language_check")
+            lang = chosen
+        return self._answer(text, lang, None, channel, forwarded)
 
     def _answer(self, text: str, lang: str | None, langs, channel: str, forwarded: bool) -> Reply:
         engine = self._engine
@@ -88,6 +131,13 @@ class Verity:
             greet_lang = "pcm" if (lang == "pcm" or (lang is None and norm in PIDGIN_GREETINGS)) else "en"
             return system_reply("intro", greet_lang, refused=False)
         match = engine.matcher.best(text, lang=lang, langs=langs)
+        if forwarded and self.sorter is not None:
+            # Forwards and tags first go through the rumour sorter. An event claim (or
+            # an unsure call) never reaches an answer card; the match only sets the language.
+            kind = triage.route(*self.sorter.classify(text))
+            if kind == triage.EVENT or (kind == triage.OFF_TOPIC and (match is None or match.card_id != NOT_OUR_AREA)):
+                return decide(None, engine.store, lang or (match.lang if match else None), forwarded,
+                              self.settings.threshold, self.settings.audio_dir)
         reply = decide(match, engine.store, lang, forwarded, self.settings.threshold, self.settings.audio_dir)
         if reply.type in ("answer", "rumour") and text.count("?") >= 2:
             reply.text = f"{reply.text} {line('one_question', reply.lang)}"
@@ -118,9 +168,9 @@ class Verity:
         if lang is not None:
             reply = self._answer(text, lang, None, channel, forwarded)
         elif result.lang is None and not speech.detects_language(self.settings.stt_provider):
-            # This provider never reports the language: let the matcher choose
-            # among every live language rather than asking on every voice note.
-            reply = self._answer(text, None, None, channel, forwarded)
+            # This provider (YarnGPT) never reports the language: the text language
+            # detector reads the transcript, or, without it, every live language competes.
+            reply = self._answer_detected(text, None, None, channel, forwarded)
         elif (
             result.lang is None
             or result.lang_confidence is None

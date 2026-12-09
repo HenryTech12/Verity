@@ -80,6 +80,49 @@ def test_transcribe_times_out():
         c.transcribe(b"x")
 
 
+def test_transcribe_whole_job_within_stt_timeout():
+    """Upload time counts too: a slow upload leaves less time for polling."""
+    t = [0.0]
+
+    def sleep(s):
+        t[0] += s
+
+    class SlowHttp(FakeHttp):
+        def request(self, method, url, headers=None, **kwargs):
+            t[0] += 8 if method == "POST" else 0.5  # the upload takes 8 s
+            return super().request(method, url, headers=headers, **kwargs)
+
+    http = SlowHttp([resp(202, json={"job_id": "j1"})] + [resp(200, json={"status": "processing"})] * 50)
+    c = YarnGPTClient("sk", BASE, http=http, sleep=sleep, clock=lambda: t[0], timeout=20)
+    with pytest.raises(YarnGPTError):
+        c.transcribe(b"x")
+    assert t[0] <= 20
+    # Every HTTP call is given at most the time that is left.
+    assert all(call["timeout"] <= 20 for call in http.calls)
+    assert http.calls[-1]["timeout"] < 20
+
+
+def test_no_retry_after_the_deadline():
+    t = [0.0]
+
+    class SlowFail(FakeHttp):
+        def request(self, method, url, headers=None, **kwargs):
+            t[0] += 19.5
+            return super().request(method, url, headers=headers, **kwargs)
+
+    http = SlowFail([resp(503), resp(202, json={"job_id": "j1"})])
+    c = YarnGPTClient("sk", BASE, http=http, sleep=lambda s: None, clock=lambda: t[0], timeout=20)
+    with pytest.raises(YarnGPTError, match="HTTP 503"):
+        c.transcribe(b"x")
+    assert len(http.calls) == 1
+
+
+def test_stt_client_uses_stt_timeout(settings):
+    s = settings.with_overrides(stt_api_key="sk", stt_timeout=7.0)
+    assert YarnGPTClient.for_stt(s).timeout == 7.0
+    assert YarnGPTClient.for_stt(settings.with_overrides(stt_api_key="sk")).timeout == 20.0
+
+
 def test_retries_5xx_once_with_same_key():
     c, http, _ = client([resp(503), resp(202, json={"job_id": "j1"}), resp(200, json={"status": "completed", "transcript": ""})])
     assert c.transcribe(b"x") == ""
@@ -178,7 +221,7 @@ def tts_phone(verity, settings):
 
 def test_phone_lines_voiced_by_yarngpt(tts_phone):
     phone, tts = tts_phone
-    root = ET.fromstring(phone.answer("I fit vote if I no get PVC", 0, "https://v.example"))
+    root = ET.fromstring(phone.answer("I fit vote if I no get PVC", 0, "https://v.example", lang="pcm"))
     play = root[0]
     assert play.tag == "Play" and play.text.startswith("https://v.example/webhooks/phone/tts/")
     key = play.text.rsplit("/", 1)[1].removesuffix(".mp3")
@@ -186,7 +229,7 @@ def test_phone_lines_voiced_by_yarngpt(tts_phone):
     assert tts.calls[0][1] == "idera"  # Pidgin answer uses the Pidgin voice
     assert root.find("Gather").find("Play") is not None
     n = len(tts.calls)
-    phone.answer("I fit vote if I no get PVC", 0, "https://v.example")
+    phone.answer("I fit vote if I no get PVC", 0, "https://v.example", lang="pcm")
     assert len(tts.calls) == n  # cached, not synthesised again
 
 
@@ -214,7 +257,7 @@ def test_phone_tts_route(settings, verity):
         url = ET.fromstring(xml).find("Gather").find("Play").text
         r = c.get(url.replace("http://testserver", ""))
         assert r.status_code == 200 and r.headers["content-type"] == "audio/mpeg"
-        assert r.content.startswith(b"ID3Hi, I'm Verity")
+        assert r.content.startswith(b"ID3Welcome to Verity")
         assert c.get("/webhooks/phone/tts/" + "0" * 32 + ".mp3").status_code == 404
 
 
@@ -231,40 +274,104 @@ def test_phone_builds_yarngpt_client_from_settings(verity, settings):
 
 class FakeSynth:
     def __init__(self, fail_on=None):
-        self.texts = []
+        self.calls = []
         self.fail_on = fail_on
 
-    def synthesize(self, text, voice=None, output_format="mp3"):
-        self.texts.append((text, voice))
+    def synthesize_job(self, text, voice=None, output_format="mp3", idempotency_key=None):
+        self.calls.append({"text": text, "voice": voice, "format": output_format, "key": idempotency_key})
         if self.fail_on and self.fail_on in text:
             raise YarnGPTError("no credits")
-        return b"mp3"
+        return b"wav", f"job-{len(self.calls)}"
+
+
+def run_clips(store, synth, out, voices=None, force=False, only=None):
+    from scripts.make_card_audio import card_jobs, load_manifest, make_clips, plan
+
+    manifest = load_manifest(out)
+    todo, done = plan(card_jobs(store, only), out, voices or {}, manifest, force)
+    made, failed = make_clips(synth, out, todo, manifest, convert=lambda b: b"ogg")
+    return made, done, failed
 
 
 def test_make_clips(store, tmp_path):
-    from scripts.make_card_audio import make_clips
+    import json
 
     synth = FakeSynth()
-    made, skipped, failed = make_clips(store, synth, tmp_path, {"pcm": "idera"}, convert=lambda b: b"ogg")
-    assert len(made) == 12 and not skipped and not failed
+    made, done, failed = run_clips(store, synth, tmp_path, {"pcm": "idera"})
+    assert len(made) == 12 and not done and not failed
     assert (tmp_path / "C-901.pcm.ogg").read_bytes() == b"ogg"
-    texts = dict(((t, v) for t, v in synth.texts))
-    assert any(t.endswith("Source: TEST SOURCE (dev only).") for t in texts)
-    assert ("Verity only explains how voting works. It doesn't give views on candidates or parties.", None) in synth.texts
-    assert any(v == "idera" for _, v in synth.texts)
+    texts = [c["text"] for c in synth.calls]
+    assert any(t.endswith("This is from TEST SOURCE (dev only).") for t in texts)
+    assert "Verity only explains how voting works. It doesn't give views on candidates or parties." in texts
+    assert not any("Source:" in t for t in texts)
+    assert any(c["voice"] == "idera" for c in synth.calls) and {c["format"] for c in synth.calls} == {"wav"}
+    keys = [c["key"] for c in synth.calls]
+    assert len(set(keys)) == 12 and all(0 < len(k) <= 64 and ":" not in k for k in keys)
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    assert manifest["C-901.pcm.ogg"]["job_id"].startswith("job-") and manifest["C-901.pcm.ogg"]["voice"] == "idera"
 
-    made, skipped, failed = make_clips(store, FakeSynth(), tmp_path, {}, convert=lambda b: b"ogg")
-    assert not made and len(skipped) == 12
-    made, skipped, failed = make_clips(store, FakeSynth("confirm"), tmp_path, {}, force=True, only={"C-000"}, convert=lambda b: b"ogg")
+    # Same text and voice: nothing to make. A new voice changes the key.
+    made, done, failed = run_clips(store, FakeSynth(), tmp_path, {"pcm": "idera"})
+    assert not made and len(done) == 12
+    made, done, _ = run_clips(store, FakeSynth(), tmp_path, {"pcm": "other"})
+    assert len(made) == 6 and len(done) == 6
+    made, _, failed = run_clips(store, FakeSynth("confirm"), tmp_path, force=True, only={"C-000"})
     assert len(failed) == 2 and not made
 
 
-def test_make_card_audio_needs_config(monkeypatch, capsys):
-    from scripts.make_card_audio import main
+def test_same_card_same_key():
+    from scripts.make_card_audio import idempotency_key
 
-    monkeypatch.setenv("VOICE_PROVIDER", "")
-    assert main(["--list-voices"]) == 1
-    assert "VOICE_PROVIDER=yarngpt" in capsys.readouterr().out
+    assert idempotency_key("C-1", "en", "v", "t") == idempotency_key("C-1", "en", "v", "t")
+    assert idempotency_key("C-1", "en", "v", "t") != idempotency_key("C-1", "en", "v", "t2")
+    assert idempotency_key("C-1", "en", None, "t") != idempotency_key("C-1", "pcm", None, "t")
+
+
+def test_hand_recorded_clip_kept(store, tmp_path):
+    (tmp_path / "C-901.en.ogg").write_bytes(b"by hand")
+    made, done, _ = run_clips(store, FakeSynth(), tmp_path)
+    assert len(done) == 1 and (tmp_path / "C-901.en.ogg").read_bytes() == b"by hand"
+
+
+def test_prompt_clips(tmp_path):
+    from scripts.make_card_audio import load_manifest, make_clips, plan, prompt_jobs
+
+    jobs = list(prompt_jobs())
+    names = [j[0] for j in jobs]
+    assert "prompts/phone_greeting.en.ogg" in names and "prompts/phone_greeting.pcm.ogg" not in names
+    assert "prompts/phone_menu.pcm.ogg" in names
+    manifest = load_manifest(tmp_path)
+    todo, _ = plan(jobs, tmp_path, {}, manifest)
+    made, _ = make_clips(FakeSynth(), tmp_path, todo, manifest, convert=lambda b: b"ogg")
+    assert (tmp_path / "prompts" / "phone_ask.pcm.ogg").is_file() and len(made) == len(jobs)
+
+
+def test_dry_run_spends_nothing(monkeypatch, tmp_path, capsys, settings):
+    from scripts import make_card_audio
+
+    monkeypatch.setattr(make_card_audio.Settings, "from_env", classmethod(lambda cls, *a, **k: settings))
+    monkeypatch.setattr(make_card_audio, "YarnGPTClient", None)  # any use would crash
+    assert make_card_audio.main(["--dry-run", "--cards", settings.cards_path, "--include-drafts", "--out", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "Would make 12 clips" in out and "Nothing was sent" in out
+    assert not (tmp_path / "manifest.json").exists()
+
+
+def test_make_card_audio_needs_key(monkeypatch, capsys, settings):
+    from scripts import make_card_audio
+
+    monkeypatch.setattr(make_card_audio.Settings, "from_env", classmethod(lambda cls, *a, **k: settings))
+    assert make_card_audio.main(["--list-voices"]) == 1
+    assert "YARNGPT_API_KEY" in capsys.readouterr().out
+
+
+def test_yarngpt_settings_names(settings):
+    s = settings.with_overrides(yarngpt_api_key="yk", yarngpt_voice_en="umar", stt_provider="yarngpt", voice_provider="yarngpt")
+    assert s.stt_key == "yk" and s.voice_key == "yk" and s.voice_for("en") == "umar" and s.voice_for("pcm") is None
+    assert s.with_overrides(voice_names="en=idera").voice_for("en") == "idera"
+    assert s.with_overrides(stt_api_key="sk").stt_key == "sk"
+    assert settings.with_overrides(yarngpt_api_key="yk").stt_key == ""  # only for the yarngpt provider
+    assert YarnGPTClient.for_clips(s).api_key == "yk"
 
 
 @needs_ffmpeg

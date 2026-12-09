@@ -88,11 +88,13 @@ Tested on Linux, Python 3.13, ffmpeg 6.1.
 1. Fill in `data/cards/cards.csv` (the shared spreadsheet; keep the header exactly). Only rows with status `live` are served unless `INCLUDE_DRAFTS=true`.
 2. `make export`: validates the sheet and writes `data/cards/cards.json`. On any error it prints `row N (C-xxx/lang): problem` and writes nothing.
 3. `make threshold`: prints the off-topic scores, held-out paraphrase results and `Suggested: THRESHOLD=...`. Put that value in `.env` and add a row to the table below.
-4. Set `LANG_MIN` in `.env` from Muiz's speech-to-text bake-off.
+4. If the speech provider reports a language confidence (Deepgram does, YarnGPT doesn't), set `LANG_MIN` in `.env` from Muiz's speech-to-text bake-off.
 5. `make run`, or, if the server is already running, reload without a restart:
    `curl -X POST localhost:8000/v1/reload -H "X-Reload-Token: $RELOAD_TOKEN"`
 
-The server refuses to start until `THRESHOLD` and `LANG_MIN` are set, and until C-000 and C-001 have usable English entries.
+The server refuses to start until `THRESHOLD` is set (and `LANG_MIN`, when the speech provider reports a language confidence), and until C-000 and C-001 have usable English entries.
+
+`MATCHER` is `tfidf` (matcher v0) or `embed` (matcher v1: `EmbeddingMatcher` in `engine/match_embed.py`, same interface as `Matcher`). Scores from the two sit on different scales, so run `make threshold` again after switching; `scripts/choose_threshold.py --matcher embed` tries v1 without changing `.env`.
 
 ### Recorded thresholds
 
@@ -144,7 +146,14 @@ Voice notes need `STT_PROVIDER` (and its key) set; until Muiz picks a provider t
 3. In the number's *Voice configuration*, set "A call comes in" to **Webhook**, `https://<tunnel or server>/webhooks/phone/voice`, **HTTP POST**.
 4. Call the number.
 
-The caller hears the intro, asks a question, and hears the card's recorded clip (converted to MP3, because Twilio can't play Ogg) or, if there is no clip, Twilio reads the card text aloud. They can ask up to 5 questions per call. Speech recognition is Twilio's own (`TWILIO_SPEECH_LANGUAGE`, default `en-NG`), so no recording is made; English and Pidgin are told apart by the matcher. The caller's number is never read or stored.
+The call goes:
+
+1. **Greeting:** "Welcome to Verity. For English, press 1. For Pidgin, press 2." No key: it repeats once, then uses English.
+2. **Ask:** "Please ask your question now." Speech recognition is Twilio's own (`TWILIO_SPEECH_LANGUAGE`, default `en-NG`), so no recording is made.
+3. **Answer:** the card's recorded clip (converted to MP3, because Twilio can't play Ogg) or, with no clip, its text spoken aloud, in the language chosen at step 1. Nothing heard: "Sorry, I didn't hear a question" and one more try, then goodbye.
+4. **Menu:** "Press 1 to hear it again, 2 to ask another question, or hang up." Up to 3 questions per call; after the third, only "hear it again" is offered. No key: "Thank you for calling Verity" and the call ends.
+
+The call's state (language, question count) travels in Twilio's action URLs; nothing is stored. The caller's number is never read or stored. Prompts are played from `audio/prompts/<key>.<lang>.ogg` when those recordings exist (keys: `phone_greeting`, `phone_ask`, `phone_not_heard`, `phone_menu`, `phone_menu_last`, `phone_goodbye`), otherwise spoken. The Pidgin prompts in `engine/system_lines.py` are drafts for a native speaker to check.
 
 Check before relying on it: that `en-NG` speech recognition and the `TWILIO_SAY_LANGUAGE` voice are available on your account, and whether Twilio offers a Nigerian number (callers dialling a foreign number pay international rates).
 
@@ -154,9 +163,9 @@ Check before relying on it: that `en-NG` speech recognition and the `TWILIO_SAY_
 
 | Use | Settings | What happens |
 | --- | --- | --- |
-| Card clips | `VOICE_PROVIDER=yarngpt`, `VOICE_API_KEY`, optional `VOICE_NAMES=en=<voice>,pcm=<voice>` | `make audio` (or `--list-voices`) makes `audio/<card>.<lang>.ogg` for every usable entry: the card's answer plus its source line. Existing clips are skipped unless `--force`. **Someone who speaks the language must listen to each clip before it goes live.** |
-| Real-time phone voice | same as above | Every line the phone line speaks without a recorded clip (card text and prompts) is voiced by YarnGPT's real-time endpoint, cached in memory, and played with `<Play>`. If YarnGPT fails, Twilio's `<Say>` reads it instead. |
-| Speech-to-text | `STT_PROVIDER=yarngpt`, `STT_API_KEY` | Voice notes and web audio are uploaded to YarnGPT's transcription job and polled until done (a few seconds). YarnGPT doesn't report which language was spoken, so the matcher picks the language and Verity never asks "English or Pidgin?". |
+| Card clips | `YARNGPT_API_KEY`, `YARNGPT_VOICE_EN`, `YARNGPT_VOICE_PCM` (voice ids from `--list-voices`; they change, so never hardcode one) | Run `python scripts/make_card_audio.py --dry-run` first: it lists what would be made and how many characters, and spends nothing. Then `make audio` makes `audio/<card>.<lang>.ogg` for every usable entry: the card's answer, then "This is from [document]." Each job's ID and Idempotency-Key go in `audio/manifest.json`; the key comes from card ID, language, voice and text, so re-runs skip clips that are up to date and never pay twice, and edited text is remade. Clips recorded by hand (no manifest entry) are kept unless `--force`. `--voice-en`/`--voice-pcm` override the voices. `--prompts` makes the phone prompts in `audio/prompts/`. **Someone who speaks the language must listen to each clip before it goes live.** |
+| Real-time phone voice | `VOICE_PROVIDER=yarngpt` (key: `VOICE_API_KEY`, else `YARNGPT_API_KEY`) | Every line the phone line speaks without a recorded clip (card text and prompts) is voiced by YarnGPT's real-time endpoint, cached in memory, and played with `<Play>`. If YarnGPT fails, Twilio's `<Say>` reads it instead. |
+| Speech-to-text | `STT_PROVIDER=yarngpt`, `STT_TIMEOUT` (default 20); key: `STT_API_KEY`, else `YARNGPT_API_KEY` | Voice notes and web audio are uploaded to YarnGPT's transcription job and polled until done (a few seconds). The whole job, upload and retries included, must finish within `STT_TIMEOUT` seconds; otherwise the user gets "Sorry, I couldn't hear that". YarnGPT doesn't report which language was spoken, so the matcher picks the language and Verity never asks "English or Pidgin?". |
 
 Things to know before using it:
 
@@ -169,10 +178,10 @@ Things to know before using it:
 
 | Module | Job |
 | --- | --- |
-| `engine/config.py` | `Settings` from defaults, `.env`, environment and overrides; `require_engine()` checks THRESHOLD, LANG_MIN and MATCHER |
+| `engine/config.py` | `Settings` from defaults, `.env`, environment and overrides; `require_engine()` checks THRESHOLD, MATCHER, STT_TIMEOUT and, for providers that report a language confidence, LANG_MIN |
 | `engine/normalize.py` | lowercase, strip tone marks, drop punctuation, apply `data/spelling_variants.csv`; used on both cards and questions |
 | `engine/cards.py` | loads and validates `cards.json`; `CardStore` decides which entries are usable (live, or any draft with `INCLUDE_DRAFTS`) |
-| `engine/match.py` | per-language TF-IDF index over each card's question and paraphrases: 0.5 × character 2-4-grams + 0.5 × word 1-2-grams (Pidgin/English stop words removed, but "no" and "not" kept). Never matches C-000 |
+| `engine/match.py` | `build_matcher()` picks the matcher named by `MATCHER`. v0: per-language TF-IDF index over each card's question and paraphrases: 0.5 × character 2-4-grams + 0.5 × word 1-2-grams (Pidgin/English stop words removed, but "no" and "not" kept). Never matches C-000 |
 | `engine/reply.py` | below THRESHOLD gives C-000; C-001 gives `not_our_area`; otherwise the card's answer plus `Source: title, section.`; forwarded messages get the rumour prefix |
 | `engine/system_lines.py` | every non-card line (intro, errors, language check). **The Pidgin lines are drafts that a Pidgin speaker must review.** |
 | `engine/service.py` | `Verity.ask()` / `ask_audio()`: the pipeline every channel calls |
