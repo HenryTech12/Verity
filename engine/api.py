@@ -13,7 +13,7 @@ from typing import Literal, Optional
 from fastapi import FastAPI, File, Form, Header, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -181,9 +181,10 @@ def create_app(
     def privacy():
         return HTMLResponse(privacy_page(settings))
 
-    @app.get("/data-deletion", include_in_schema=False)
+    @app.get("/data-deletion", response_class=HTMLResponse, include_in_schema=False)
     def data_deletion():
-        return RedirectResponse("/privacy#data-deletion", status_code=307)
+        # Served directly (200), not as a redirect: Meta's URL check may not follow redirects.
+        return HTMLResponse(privacy_page(settings))
 
     @app.get("/v1/health")
     def health():

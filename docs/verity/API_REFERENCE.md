@@ -129,7 +129,7 @@ No secrets.
 
 `GET /privacy` serves the privacy policy as HTML (for Meta's App settings > Basic > Privacy Policy URL).
 It names the speech providers from `STT_PROVIDER` and `VOICE_PROVIDER` and, if set, the contact in
-`PRIVACY_CONTACT`. `GET /data-deletion` redirects to its "Deleting your data" section (for Meta's
+`PRIVACY_CONTACT`. `GET /data-deletion` serves the same page (status 200, no redirect), which includes the "Deleting your data" section (for Meta's
 User data deletion field).
 
 ### Web page
