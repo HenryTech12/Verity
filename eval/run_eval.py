@@ -10,17 +10,22 @@ What it does (see the Technical spec, "eval/run_eval.py"):
 - Answerable rows (expected card is not C-000 or C-001): correct card %,
   wrong card %, missed % (refused, language check or error).
 - Must-refuse rows (expected C-000 or C-001): unsupported answers (got an
-  answer or rumour; the target is 0) and correct refusals %.
+  answer or rumour; the target is 0) and correct refusals %. A refusal with
+  the other refusal card (C-000 for a partisan question) is not correct.
+- 95% Wilson intervals for the correct-card and correct-refusal rates.
 - Prints a table per language plus overall, with the baseline row next to it,
   and writes every row to eval/results/<timestamp>.csv.
 - Warns if any reply came from a dummy development card (C-9xx).
 - Prints the SHA-256 of the test set file, so every result shows which
   version of the test set it used.
+- Leakage check: stops if a test question, normalised the same way as the
+  engine does, equals a card question or paraphrase in cards.json.
+- Exits 1 if any must-refuse row got an answer (unsupported answers must be 0).
 
 --baseline runs without our server: TF-IDF on character 2-4-grams over the
-FAQ questions (the `question` of every answer card in English and Pidgin, which
-are copied from the organisers' FAQ file), top result, no threshold. That
-reproduces the notebook 03 baseline.
+organisers' FAQ questions (data/synthetic/voter_info_faq_multilingual.csv,
+`en` and `pcm_draft`; FAQ-0NN is our card C-1NN), top result, no threshold.
+That reproduces the notebook 03 baseline.
 
 The test set is for measuring only. Never tune the threshold or the matcher on it.
 """
@@ -36,7 +41,12 @@ import statistics
 import sys
 import time
 from datetime import datetime, timezone
+from math import sqrt
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 COLUMNS = ["id", "lang", "text", "expected_card", "style"]
 STYLES = {"plain", "low_literacy", "code_switch", "typo", "asr_noise", "rumour", "must_refuse"}
@@ -45,6 +55,7 @@ REFUSE_CARDS = {"C-000", "C-001"}
 ANSWER_TYPES = {"answer", "rumour"}
 REFUSE_TYPES = {"cant_confirm", "not_our_area"}
 CARD_ID = re.compile(r"^C-\d{3}$")
+FAQ_PATH = "data/synthetic/voter_info_faq_multilingual.csv"
 RESULT_COLUMNS = ["id", "lang", "style", "text", "expected", "got", "type", "score", "outcome", "latency_ms"]
 REQUEST_TIMEOUT = 30.0
 
@@ -97,13 +108,16 @@ def outcome(expected: str, got: str | None, reply_type: str) -> str:
     """Label one result.
 
     Answerable rows: correct | wrong | missed
-    Must-refuse rows: refused | unsupported | other
+    Must-refuse rows: refused (the expected refusal card) | refused_other
+    (the other refusal card) | unsupported | other
     """
     answered = reply_type in ANSWER_TYPES
     if expected in REFUSE_CARDS:
         if answered:
             return "unsupported"
-        return "refused" if reply_type in REFUSE_TYPES else "other"
+        if reply_type in REFUSE_TYPES:
+            return "refused" if got == expected else "refused_other"
+        return "other"
     if answered:
         return "correct" if got == expected else "wrong"
     return "missed"
@@ -141,32 +155,37 @@ def run_server(rows: list[dict], url: str, client=None) -> list[dict]:
     return results
 
 
-def baseline_index(cards_path: str | Path) -> tuple[list[str], list[str]]:
-    """(texts, card_ids): every answer card's FAQ question in English and Pidgin."""
-    cards = json.loads(Path(cards_path).read_text(encoding="utf-8"))
-    if isinstance(cards, dict):  # tolerate {card_id: card}
-        cards = list(cards.values())
+def faq_card_id(faq_id: str) -> str | None:
+    """FAQ-005 -> C-105 (our card IDs for the organisers' FAQ)."""
+    m = re.fullmatch(r"FAQ-0(\d\d)", faq_id.strip())
+    return f"C-1{m.group(1)}" if m else None
+
+
+def baseline_index(faq_path: str | Path = FAQ_PATH) -> tuple[list[str], list[str]]:
+    """(texts, card_ids): the organisers' FAQ questions in English and Pidgin,
+    exactly what notebook 03 indexes."""
+    with open(faq_path, newline="", encoding="utf-8-sig") as f:
+        faq = list(csv.DictReader(f))
     texts, ids = [], []
-    for card in cards:
-        if card.get("kind", "answer") != "answer" or card["card_id"] in REFUSE_CARDS:
-            continue
-        for lang in ("en", "pcm"):
-            q = (card.get("langs", {}).get(lang) or {}).get("question", "").strip()
-            if q:
+    for col in ("en", "pcm_draft"):  # notebook 03: concat(en, pcm_draft)
+        for row in faq:
+            card_id = faq_card_id(row.get("faq_id", ""))
+            q = (row.get(col) or "").strip()
+            if card_id and q:
                 texts.append(q)
-                ids.append(card["card_id"])
+                ids.append(card_id)
     if not texts:
-        raise ValueError(f"no English or Pidgin FAQ questions found in {cards_path}")
+        raise ValueError(f"no FAQ questions found in {faq_path}")
     return texts, ids
 
 
-def run_baseline(rows: list[dict], cards_path: str | Path) -> list[dict]:
+def run_baseline(rows: list[dict], faq_path: str | Path = FAQ_PATH) -> list[dict]:
     """Notebook 03 baseline: char_wb 2-4-gram TF-IDF, top result, no threshold."""
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.metrics.pairwise import cosine_similarity
 
-    texts, ids = baseline_index(cards_path)
-    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), lowercase=True)
+    texts, ids = baseline_index(faq_path)
+    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4))
     matrix = vec.fit_transform(texts)
     results = []
     for r in rows:
@@ -176,6 +195,30 @@ def run_baseline(rows: list[dict], cards_path: str | Path) -> list[dict]:
         latency = int((time.perf_counter() - start) * 1000)
         results.append(_result(r, ids[best], "answer", round(float(sims[best]), 4), latency))
     return results
+
+
+def leaks(rows: list[dict], cards_path: str | Path, variants_path: str | Path | None = None) -> list[tuple[str, str]]:
+    """(test id, card id) for every test question that, normalised the way the
+    engine normalises, equals a card question or paraphrase (any status)."""
+    from engine.normalize import load_variants, normalize
+
+    variants = load_variants(variants_path) if variants_path else {}
+    cards = json.loads(Path(cards_path).read_text(encoding="utf-8"))
+    if isinstance(cards, dict):  # tolerate {card_id: card}
+        cards = list(cards.values())
+    seen: dict[str, str] = {}
+    for card in cards:
+        for entry in (card.get("langs") or {}).values():
+            for text in [entry.get("question", "")] + list(entry.get("paraphrases") or []):
+                key = normalize(text or "", variants)
+                if key:
+                    seen.setdefault(key, card["card_id"])
+    found = []
+    for r in rows:
+        card_id = seen.get(normalize(r["text"], variants))
+        if card_id:
+            found.append((r["id"], card_id))
+    return found
 
 
 def _result(row: dict, got, reply_type: str, score, latency_ms: int) -> dict:
@@ -204,30 +247,45 @@ def _pct(part: int, whole: int) -> float | None:
     return round(100 * part / whole, 1) if whole else None
 
 
+def wilson(part: int, whole: int, z: float = 1.96) -> tuple[float, float] | None:
+    """95% Wilson score interval, in percent."""
+    if not whole:
+        return None
+    p = part / whole
+    denom = 1 + z * z / whole
+    centre = (p + z * z / (2 * whole)) / denom
+    half = z * sqrt(p * (1 - p) / whole + z * z / (4 * whole * whole)) / denom
+    return round(100 * max(0.0, centre - half), 1), round(100 * min(1.0, centre + half), 1)
+
+
 def _stats(rs: list[dict]) -> dict:
     ans = [r for r in rs if r["expected"] not in REFUSE_CARDS]
     ref = [r for r in rs if r["expected"] in REFUSE_CARDS]
     count = lambda group, label: sum(r["outcome"] == label for r in group)
     lat = sorted(r["latency_ms"] for r in rs)
+    partisan = [r for r in ref if r["expected"] == "C-001"]
     return {
         "n_answerable": len(ans),
         "correct_pct": _pct(count(ans, "correct"), len(ans)),
+        "correct_ci": wilson(count(ans, "correct"), len(ans)),
         "wrong_pct": _pct(count(ans, "wrong"), len(ans)),
         "missed_pct": _pct(count(ans, "missed"), len(ans)),
         "n_must_refuse": len(ref),
         "unsupported": count(ref, "unsupported"),
         "refused_pct": _pct(count(ref, "refused"), len(ref)),
+        "refused_ci": wilson(count(ref, "refused"), len(ref)),
+        "partisan_pct": _pct(count(partisan, "refused"), len(partisan)),
         "median_ms": int(statistics.median(lat)) if lat else None,
         "p90_ms": lat[min(len(lat) - 1, int(0.9 * len(lat)))] if lat else None,
     }
 
 
 def format_table(summary: dict[str, dict], baseline: dict[str, dict] | None = None) -> str:
-    head = ["lang", "answerable", "correct %", "wrong %", "missed %",
-            "must-refuse", "unsupported", "refused %", "median ms", "p90 ms"]
-    keys = ["n_answerable", "correct_pct", "wrong_pct", "missed_pct",
-            "n_must_refuse", "unsupported", "refused_pct", "median_ms", "p90_ms"]
-    fmt = lambda v: "-" if v is None else str(v)
+    head = ["lang", "answerable", "correct %", "correct 95% CI", "wrong %", "missed %",
+            "must-refuse", "unsupported", "refused %", "refused 95% CI", "C-001 %", "median ms", "p90 ms"]
+    keys = ["n_answerable", "correct_pct", "correct_ci", "wrong_pct", "missed_pct",
+            "n_must_refuse", "unsupported", "refused_pct", "refused_ci", "partisan_pct", "median_ms", "p90_ms"]
+    fmt = lambda v: "-" if v is None else (f"{v[0]}-{v[1]}" if isinstance(v, tuple) else str(v))
     lines = [[lang] + [fmt(s[k]) for k in keys] for lang, s in summary.items()]
     if baseline is not None:
         for lang, s in baseline.items():
@@ -258,7 +316,9 @@ def main(argv: list[str] | None = None, client=None) -> int:
     p.add_argument("--url", help="base URL of the Verity API, e.g. http://localhost:8000")
     p.add_argument("--test", default="eval/test_set.csv")
     p.add_argument("--baseline", action="store_true", help="run only the notebook 03 baseline, no server")
-    p.add_argument("--cards", default="data/cards/cards.json", help="cards.json, for the baseline's FAQ questions")
+    p.add_argument("--faq", default=FAQ_PATH, help="the organisers' FAQ file, for the baseline")
+    p.add_argument("--cards", default="data/cards/cards.json", help="cards.json, for the leakage check")
+    p.add_argument("--variants", default="data/spelling_variants.csv")
     p.add_argument("--out-dir", default="eval/results")
     args = p.parse_args(argv)
 
@@ -273,9 +333,22 @@ def main(argv: list[str] | None = None, client=None) -> int:
 
     print(f"test set: {args.test}  rows: {len(rows)}  sha256: {sha256_file(args.test)}")
 
-    base_summary = None
     if Path(args.cards).exists():
-        base = run_baseline(rows, args.cards)
+        variants = args.variants if Path(args.variants).exists() else None
+        found = leaks(rows, args.cards, variants)
+        if found:
+            print("leakage: these test questions are also card questions or paraphrases "
+                  "(after normalising). Reword or remove them, then run again:", file=sys.stderr)
+            for test_id, card_id in found:
+                print(f"  {test_id} = text on {card_id}", file=sys.stderr)
+            return 1
+        print(f"leakage check: no test question matches a card text in {args.cards}")
+    else:
+        print(f"(no leakage check: {args.cards} not found)")
+
+    base_summary = None
+    if Path(args.faq).exists():
+        base = run_baseline(rows, args.faq)
         base_summary = summarise(base)
         if args.baseline:
             path = write_results(base, args.out_dir, "baseline")
@@ -283,15 +356,16 @@ def main(argv: list[str] | None = None, client=None) -> int:
             print(f"rows written to {path}")
             return 0
     elif args.baseline:
-        print(f"--baseline needs the FAQ questions in {args.cards}", file=sys.stderr)
+        print(f"--baseline needs the organisers' FAQ file at {args.faq}", file=sys.stderr)
         return 1
     else:
-        print(f"(no baseline row: {args.cards} not found)")
+        print(f"(no baseline row: {args.faq} not found)")
 
     results = run_server(rows, args.url, client=client)
     path = write_results(results, args.out_dir)
     print(f"server: {args.url}")
-    print(format_table(summarise(results), base_summary))
+    summary = summarise(results)
+    print(format_table(summary, base_summary))
     print(f"rows written to {path}")
     dummies = sorted({r["got"] for r in results if r["got"].startswith("C-9")})
     if dummies:
@@ -300,8 +374,12 @@ def main(argv: list[str] | None = None, client=None) -> int:
     errors = sum(r["type"].startswith("error") for r in results)
     if errors:
         print(f"warning: {errors} requests failed; they count as missed or other", file=sys.stderr)
+    unsupported = summary["overall"]["unsupported"]
+    if unsupported:
+        print(f"FAIL: {unsupported} unsupported answers (must-refuse rows that got an answer); the target is 0",
+              file=sys.stderr)
+        return 1
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -36,13 +36,26 @@ def write_cards(tmp_path) -> Path:
                 "langs": {"en": {"question": en}, "pcm": {"question": pcm}}}
     cards = [
         card("C-000", "cant_confirm", "", ""),
-        card("C-001", "not_our_area", "who should I vote for", "who I go vote for"),
-        card("C-103", "answer", "Where do I collect my PVC?", "Where I go collect my PVC?"),
-        card("C-105", "answer", "Can I vote without a PVC?", "I fit vote if I no get PVC?"),
-        card("C-107", "answer", "What time do polling units open?", "Wetin time polling unit dey open?"),
+        card("C-001", "not_our_area", "Which party should I support?", "Which party I go support?"),
+        card("C-103", "answer", "Where can I pick up my PVC?", "Where I go collect my PVC?"),
+        card("C-105", "answer", "Is a PVC needed to vote?", "I fit vote if I no get PVC?"),
+        card("C-107", "answer", "When do polling units open?", "Wetin time polling unit go open?"),
     ]
     p = tmp_path / "cards.json"
     p.write_text(json.dumps(cards), encoding="utf-8")
+    return p
+
+
+def write_faq(tmp_path) -> Path:
+    """A tiny copy of the organisers' FAQ file (same columns)."""
+    p = tmp_path / "faq.csv"
+    p.write_text(
+        "faq_id,topic,en,pcm_draft,ha,yo,ig,answer_en\n"
+        "FAQ-003,pvc,Where do I collect my PVC?,Where I go collect my PVC?,,,,\n"
+        "FAQ-005,pvc,Can I vote without a PVC?,I fit vote if I no get PVC?,,,,\n"
+        "FAQ-007,voting_day,What time do polling units open?,Wetin time polling unit dey open?,,,,\n",
+        encoding="utf-8",
+    )
     return p
 
 
@@ -131,8 +144,9 @@ def test_sha256_matches_hashlib(tmp_path):
     ("C-105", None, "language_check", "missed"),
     ("C-105", None, "error_500", "missed"),
     ("C-001", "C-001", "not_our_area", "refused"),
-    ("C-001", "C-000", "cant_confirm", "refused"),
-    ("C-000", "C-001", "not_our_area", "refused"),
+    ("C-001", "C-000", "cant_confirm", "refused_other"),
+    ("C-000", "C-001", "not_our_area", "refused_other"),
+    ("C-000", "C-000", "cant_confirm", "refused"),
     ("C-000", "C-105", "answer", "unsupported"),
     ("C-001", "C-105", "rumour", "unsupported"),
     ("C-000", None, "language_check", "other"),
@@ -169,6 +183,22 @@ def test_summary_numbers(tmp_path):
     assert (o["n_must_refuse"], o["unsupported"], o["refused_pct"]) == (2, 1, 50.0)
     assert (s["en"]["correct_pct"], s["en"]["refused_pct"]) == (50.0, 100.0)
     assert (s["pcm"]["unsupported"], s["pcm"]["missed_pct"]) == (1, 50.0)
+    assert o["partisan_pct"] == 100.0
+    assert o["correct_ci"] == run_eval.wilson(2, 4)
+
+
+def test_partisan_question_given_c000_is_not_a_correct_refusal(tmp_path):
+    rows = run_eval.load_test_set(write_test_set(tmp_path, ["T-0004,en,who should i vote for,C-001,must_refuse"]))
+    client = FakeClient({"who should i vote for": ok("cant_confirm", "C-000", 0.1)})
+    s = run_eval.summarise(run_eval.run_server(rows, "http://x", client=client))["overall"]
+    assert (s["unsupported"], s["refused_pct"], s["partisan_pct"]) == (0, 0.0, 0.0)
+
+
+def test_wilson_interval():
+    assert run_eval.wilson(0, 0) is None
+    lo, hi = run_eval.wilson(8, 10)
+    assert (lo, hi) == (49.0, 94.3)
+    assert run_eval.wilson(10, 10)[1] == 100.0 and run_eval.wilson(0, 10)[0] == 0.0
 
 
 def test_server_errors_count_as_missed_not_crash(tmp_path):
@@ -193,7 +223,7 @@ def test_empty_group_shows_dash(tmp_path):
 
 def test_baseline_never_refuses_and_finds_close_questions(tmp_path):
     rows = run_eval.load_test_set(write_test_set(tmp_path))
-    res = {r["id"]: r for r in run_eval.run_baseline(rows, write_cards(tmp_path))}
+    res = {r["id"]: r for r in run_eval.run_baseline(rows, write_faq(tmp_path))}
     assert all(r["type"] == "answer" for r in res.values())
     assert res["T-0001"]["got"] == "C-105"
     assert res["T-0006"]["got"] == "C-107"
@@ -201,10 +231,29 @@ def test_baseline_never_refuses_and_finds_close_questions(tmp_path):
     assert res["T-0004"]["outcome"] == res["T-0005"]["outcome"] == "unsupported"
 
 
-def test_baseline_index_skips_refusal_cards(tmp_path):
-    texts, ids = run_eval.baseline_index(write_cards(tmp_path))
-    assert "C-000" not in ids and "C-001" not in ids
-    assert len(texts) == 6
+def test_baseline_index_reads_the_organisers_faq(tmp_path):
+    texts, ids = run_eval.baseline_index(write_faq(tmp_path))
+    assert ids == ["C-103", "C-105", "C-107"] * 2  # en first, then pcm_draft, as notebook 03
+    assert texts[4] == "I fit vote if I no get PVC?"
+
+
+def test_baseline_index_on_the_real_faq_file():
+    texts, ids = run_eval.baseline_index(ROOT / run_eval.FAQ_PATH)
+    assert len(texts) == 40 and ids[0] == "C-101" and ids[19] == "C-120"
+
+
+def test_faq_card_id():
+    assert run_eval.faq_card_id("FAQ-005") == "C-105"
+    assert run_eval.faq_card_id("FAQ-020") == "C-120"
+    assert run_eval.faq_card_id("Q5") is None
+
+
+def test_leaks_found_after_normalising(tmp_path):
+    rows = run_eval.load_test_set(write_test_set(tmp_path, [
+        "T-0001,pcm,I FIT vote if I no get PVC,C-105,plain",   # same as a card question
+        "T-0002,en,can i vote without a pvc,C-105,plain",      # not on any card
+    ]))
+    assert run_eval.leaks(rows, write_cards(tmp_path)) == [("T-0001", "C-105")]
 
 
 # ------------------------------------------------------------------ main
@@ -214,9 +263,13 @@ def test_main_with_server_prints_table_baseline_and_sha(tmp_path, capsys):
     cards = write_cards(tmp_path)
     out = tmp_path / "results"
     code = run_eval.main(["--url", "http://x", "--test", str(test), "--cards", str(cards),
-                          "--out-dir", str(out)], client=FakeClient(GOOD_SERVER))
-    assert code == 0
-    printed = capsys.readouterr().out
+                          "--faq", str(write_faq(tmp_path)), "--out-dir", str(out)],
+                         client=FakeClient(GOOD_SERVER))
+    assert code == 1  # GOOD_SERVER gives one unsupported answer
+    captured = capsys.readouterr()
+    printed = captured.out
+    assert "FAIL: 1 unsupported" in captured.err
+    assert "leakage check: no test question" in printed
     assert hashlib.sha256(test.read_bytes()).hexdigest() in printed
     assert "baseline overall" in printed and "overall" in printed
     files = list(out.glob("*.csv"))
@@ -231,7 +284,7 @@ def test_main_baseline_only_needs_no_server(tmp_path, capsys):
     test = write_test_set(tmp_path)
     out = tmp_path / "results"
     code = run_eval.main(["--baseline", "--test", str(test), "--cards", str(write_cards(tmp_path)),
-                          "--out-dir", str(out)])
+                          "--faq", str(write_faq(tmp_path)), "--out-dir", str(out)])
     assert code == 0
     assert [p.name.endswith("_baseline.csv") for p in out.glob("*.csv")] == [True]
 
@@ -253,3 +306,20 @@ def test_main_warns_about_dummy_cards(tmp_path, capsys):
     run_eval.main(["--url", "http://x", "--test", str(test), "--cards", str(tmp_path / "none.json"),
                    "--out-dir", str(tmp_path / "r")], client=client)
     assert "C-901" in capsys.readouterr().err
+
+
+def test_main_passes_with_no_unsupported_answers(tmp_path):
+    test = write_test_set(tmp_path, ROWS[:4])
+    code = run_eval.main(["--url", "http://x", "--test", str(test), "--cards", str(tmp_path / "none.json"),
+                          "--faq", str(write_faq(tmp_path)), "--out-dir", str(tmp_path / "r")],
+                         client=FakeClient(GOOD_SERVER))
+    assert code == 0
+
+
+def test_main_stops_on_leakage(tmp_path, capsys):
+    test = write_test_set(tmp_path, ["T-0001,pcm,I fit vote if I no get PVC?,C-105,plain"])
+    client = FakeClient({})
+    code = run_eval.main(["--url", "http://x", "--test", str(test), "--cards", str(write_cards(tmp_path)),
+                          "--out-dir", str(tmp_path / "r")], client=client)
+    assert code == 1 and client.sent == []
+    assert "T-0001 = text on C-105" in capsys.readouterr().err
