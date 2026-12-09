@@ -181,6 +181,7 @@ def test_health(verity, audio_dir):
     assert h == {
         "status": "ok", "version": "0.1.0", "cards_live": 6, "audio_missing": 12,
         "languages": ["en", "pcm"], "include_drafts": True,
+        "models": {"language_detector": False, "rumour_sorter": False},
     }
     (audio_dir / "C-901.en.ogg").write_bytes(b"OggS")
     assert verity.health()["audio_missing"] == 11

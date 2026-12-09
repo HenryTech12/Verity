@@ -108,7 +108,9 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
   from held-out data. **[TO FILL: detector accuracy per language and LANG_MIN, with date.]**
 - **Rumour sorter confidence:** for forwarded messages, a class below 0.6 confidence is
   treated as an event claim, so an unsure call gets the safe "We can't confirm" card.
-  The sorter ships only if no held-out event claim reaches the matcher.
+  The sorter ships only if no held-out event claim reaches the matcher. Until it ships
+  (no `models/rumour_sorter.joblib`), every forward and Instagram tag gets C-000, so a
+  forwarded rumour can never get an answer card; forwarded genuine questions get C-000 too.
   **[TO FILL: sorter results from `training/train_rumour_sorter.py`, with date.]**
 - **Two questions in one message:** Verity answers the best match and adds "Ask one
   question at a time".

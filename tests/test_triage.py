@@ -73,8 +73,17 @@ def test_sorter_never_runs_on_ordinary_questions(verity_with):
     assert sorter.seen == []
 
 
-def test_no_model_keeps_rumour_answers(verity_with):
-    assert verity_with(None).ask("Can I vote without a PVC?", forwarded=True).type == "rumour"
+def test_no_model_treats_forwards_as_event_claims(verity_with):
+    """The plan's fallback: with no sorter, every forward is an event claim (C-000),
+    so a forwarded rumour can never get an answer card."""
+    v = verity_with(None)
+    for text in ("Can I vote without a PVC?", "Ballot boxes were stolen this morning, is it true?",
+                 "Who should I vote for?"):
+        reply = v.ask(text, forwarded=True)
+        assert (reply.type, reply.card_id) == ("cant_confirm", "C-000"), text
+    # typed questions are unaffected
+    assert v.ask("Can I vote without a PVC?").type == "answer"
+    assert v.ask("Who should I vote for?").card_id == "C-001"
 
 
 def test_load_sorter_fallback(tmp_path):

@@ -97,8 +97,12 @@ Response `200`: `{"cards_live": 6}`. Errors: 401; 400 `invalid_cards` (previous 
 
 ```json
 {"status": "ok", "version": "0.1.0", "cards_live": 6, "audio_missing": 12, "languages": ["en", "pcm"], "include_drafts": true,
+ "models": {"language_detector": false, "rumour_sorter": false},
  "channels": {"whatsapp": true, "instagram": true, "instagram_poller": {"running": true, "last_poll": "2026-12-09T12:00:00+00:00"}}}
 ```
+
+`models` says whether each trained model file loaded. With `rumour_sorter: false`, every
+forwarded message and Instagram tag gets C-000.
 
 `audio_missing` counts usable card entries with no clip. `channels` says which channels are
 configured, whether the Instagram poller thread is running, and when it last polled (UTC).
@@ -144,3 +148,4 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 | 0.1.0 | 2026-12-08 | Twilio phone line; YarnGPT speech-to-text and voices |
 | 0.2.0 | 2026-12-09 | Phone: keypad language choice, 3-question limit, replay menu |
 | 0.3.0 | 2026-12-09 | WhatsApp buttons and typing indicator; Instagram webhook; `channels` in health |
+| 0.3.1 | 2026-12-09 | Without the rumour sorter model, forwards get C-000; `models` in health |

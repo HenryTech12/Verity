@@ -36,8 +36,9 @@ def test_ask(client):
     assert "audio_path" not in body
     assert client.post("/v1/ask", json={"text": "Who should I vote for?"}).json()["card_id"] == "C-001"
     assert client.post("/v1/ask", json={"text": "What is the price of rice today?"}).json()["card_id"] == "C-000"
+    # no rumour sorter model in tests: a forward is treated as an event claim (C-000)
     r = client.post("/v1/ask", json={"text": "Can I vote without a PVC?", "forwarded": True})
-    assert r.json()["text"].startswith("Here is what INEC's official guidance says:")
+    assert (r.json()["type"], r.json()["card_id"]) == ("cant_confirm", "C-000")
 
 
 @pytest.mark.parametrize("payload", [
