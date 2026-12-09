@@ -22,15 +22,20 @@ RATE_WINDOW = 60
 PENDING_SECONDS = 600
 LANG_MEMORY_SECONDS = 1800
 CHOICES = {"1": "en", "2": "pcm"}
+# Reply buttons for the language question (titles: 20 characters at most).
+LANG_BUTTONS = [("lang_en", "English"), ("lang_pcm", "Pidgin")]
+BUTTON_CHOICES = {"lang_en": "en", "lang_pcm": "pcm"}
 UNSUPPORTED_MEDIA = {"image", "sticker", "video", "document", "location", "contacts"}
 
 
 class WhatsAppHandler:
-    def __init__(self, verity, graph, settings, clock=time.monotonic):
+    def __init__(self, verity, graph, settings, clock=time.monotonic, wall=time.time):
         self.verity = verity
         self.graph = graph
         self.settings = settings
         self.clock = clock
+        self.wall = wall  # real time, to compare with Meta's message timestamps
+        self.stale_skipped = 0
         self._lock = threading.Lock()
         self._seen: dict[str, float] = {}
         self._rate: dict[str, deque] = {}
@@ -61,6 +66,15 @@ class WhatsAppHandler:
                     continue
                 messages.extend((change.get("value") or {}).get("messages") or [])
         return messages
+
+    def is_stale(self, msg: dict) -> bool:
+        """Meta redelivers old webhooks after downtime; answering them late confuses people."""
+        max_age = self.settings.whatsapp_max_age_seconds
+        try:
+            sent = float(msg.get("timestamp"))
+        except (TypeError, ValueError):
+            return False
+        return max_age > 0 and self.wall() - sent > max_age
 
     # -- memory ----------------------------------------------------------------
 
@@ -108,37 +122,69 @@ class WhatsAppHandler:
         sender = msg.get("from")
         if not sender:
             return
+        if self.is_stale(msg):
+            with self._lock:
+                self.stale_skipped += 1
+            return
         if not self._admit(msg.get("id"), sender):
             return
         context = msg.get("context") or {}
         forwarded = bool(context.get("forwarded") or context.get("frequently_forwarded"))
         mtype = msg.get("type")
+        if mtype in ("text", "audio", "interactive"):
+            self._typing(msg.get("id"))
         if mtype == "text":
             self._on_text(sender, ((msg.get("text") or {}).get("body") or ""), forwarded)
         elif mtype == "audio":
             self._on_audio(sender, msg.get("audio") or {}, forwarded)
+        elif mtype == "interactive":
+            self._on_button(sender, msg.get("interactive") or {})
         elif mtype in UNSUPPORTED_MEDIA:
             self._send_line(sender, "media_unsupported")
 
+    def _typing(self, message_id: str | None) -> None:
+        """Best effort: a failure is logged and never blocks the reply."""
+        if not message_id:
+            return
+        try:
+            self.graph.mark_read_typing(message_id)
+        except Exception as exc:  # noqa: BLE001
+            print(f"whatsapp: read receipt failed: {exc}", file=sys.stderr)
+
+    def _answer_choice(self, sender: str, choice: str) -> bool:
+        """Answer the question waiting for a language choice. False if none is waiting."""
+        with self._lock:
+            pending = self._pending.get(sender)
+            if pending and pending[2] > self.clock():
+                del self._pending[sender]
+                self._lang[sender] = (choice, self.clock() + LANG_MEMORY_SECONDS)
+            else:
+                pending = None
+        if not pending:
+            return False
+        transcript, was_forwarded, _, was_spoken = pending
+        try:
+            reply = self.verity.ask(transcript, lang=choice, channel="whatsapp", forwarded=was_forwarded)
+        except InputError as exc:
+            self._send_line(sender, exc.code, choice)
+            return True
+        self._send(sender, reply, spoken=was_spoken)
+        return True
+
+    def _on_button(self, sender: str, interactive: dict) -> None:
+        # Incoming shape: {"type": "button_reply", "button_reply": {"id": ..., "title": ...}}
+        # https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
+        button_id = (interactive.get("button_reply") or {}).get("id")
+        choice = BUTTON_CHOICES.get(button_id or "")
+        if choice is None:
+            return
+        if not self._answer_choice(sender, choice):
+            self._send_line(sender, "choice_expired", choice)
+
     def _on_text(self, sender: str, body: str, forwarded: bool) -> None:
         choice = CHOICES.get(body.strip())
-        if choice:
-            with self._lock:
-                pending = self._pending.get(sender)
-                if pending and pending[2] > self.clock():
-                    del self._pending[sender]
-                    self._lang[sender] = (choice, self.clock() + LANG_MEMORY_SECONDS)
-                else:
-                    pending = None
-            if pending:
-                transcript, was_forwarded, _, was_spoken = pending
-                try:
-                    reply = self.verity.ask(transcript, lang=choice, channel="whatsapp", forwarded=was_forwarded)
-                except InputError as exc:
-                    self._send_line(sender, exc.code, choice)
-                    return
-                self._send(sender, reply, spoken=was_spoken)
-                return
+        if choice and self._answer_choice(sender, choice):
+            return
         try:
             # Typed text is never locked to a remembered language; the choice is only
             # a hint for when the language detector is unsure.
@@ -191,6 +237,12 @@ class WhatsAppHandler:
             print(f"whatsapp: send failed: {exc}", file=sys.stderr)
 
     def _send(self, sender: str, reply, spoken: bool) -> None:
+        if reply.type == "language_check":
+            try:
+                self.graph.send_buttons(sender, line("language_check_buttons", reply.lang or "en"), LANG_BUTTONS)
+                return
+            except Exception as exc:  # noqa: BLE001 - fall back to "reply 1 or 2"
+                print(f"whatsapp: buttons failed, sending text: {exc}", file=sys.stderr)
         try:
             self.graph.send_text(sender, reply.text)
         except GraphError as exc:
@@ -236,7 +288,11 @@ def build_router(handler: WhatsAppHandler):
             payload = json.loads(body)
         except ValueError:
             return _error(400, "invalid_input", "Body is not JSON.")
-        for msg in handler.extract_messages(payload):
+        messages = handler.extract_messages(payload)
+        fresh = [m for m in messages if not handler.is_stale(m)]
+        if len(fresh) < len(messages):
+            print(f"whatsapp: skipped {len(messages) - len(fresh)} stale message(s)", file=sys.stderr)
+        for msg in fresh:
             background.add_task(handler.handle_message, msg)
         return {"status": "ok"}
 

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hmac
 import sys
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -53,13 +55,33 @@ def error_response(code: str, message: str | None = None) -> JSONResponse:
 _LINE_CODES = {"invalid_input", "audio_too_long", "unsupported_audio", "speech_failed", "rate_limited", "internal"}
 
 
-def create_app(settings: Settings | None = None, verity: Verity | None = None, graph=None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    verity: Verity | None = None,
+    graph=None,
+    ig_client=None,
+    start_background: bool = True,
+) -> FastAPI:
+    """start_background=False keeps the Instagram poller thread off (tests)."""
     settings = settings or (verity.settings if verity else Settings.from_env())
     verity = verity or Verity(settings)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        poller = getattr(app.state, "instagram_poller", None)
+        if poller is not None and start_background:
+            poller.start()
+        try:
+            yield
+        finally:
+            if poller is not None:
+                poller.stop()
+
     app = FastAPI(
         title="Verity",
         version=__version__,
         description="Answers voters' questions with pre-written, human-checked INEC answer cards. No generated answers.",
+        lifespan=lifespan,
     )
     app.state.verity = verity
     app.state.settings = settings
@@ -124,7 +146,20 @@ def create_app(settings: Settings | None = None, verity: Verity | None = None, g
 
     @app.get("/v1/health")
     def health():
-        return verity.health()
+        ig = getattr(app.state, "instagram", None)
+        poller = getattr(app.state, "instagram_poller", None)
+        last = ig.last_poll if ig is not None else None
+        return {
+            **verity.health(),
+            "channels": {
+                "whatsapp": settings.whatsapp_enabled,
+                "instagram": settings.instagram_enabled,
+                "instagram_poller": {
+                    "running": bool(poller and poller.running),
+                    "last_poll": datetime.fromtimestamp(last, timezone.utc).isoformat(timespec="seconds") if last else None,
+                },
+            },
+        }
 
     if settings.whatsapp_enabled:
         from channels.meta import GraphClient
@@ -133,6 +168,17 @@ def create_app(settings: Settings | None = None, verity: Verity | None = None, g
         handler = WhatsAppHandler(verity, graph or GraphClient(settings), settings)
         app.state.whatsapp = handler
         app.include_router(build_router(handler))
+
+    if settings.instagram_enabled:
+        from channels.instagram import InstagramHandler, InstagramPoller, SeenStore
+        from channels.instagram import build_router as build_instagram_router
+        from channels.instagram_api import InstagramClient
+
+        ig = InstagramHandler(verity, ig_client or InstagramClient(settings), settings, SeenStore(settings.log_db))
+        app.state.instagram = ig
+        app.include_router(build_instagram_router(ig))
+        if settings.ig_poll_seconds > 0:
+            app.state.instagram_poller = InstagramPoller(ig)
 
     if settings.phone_enabled:
         from channels.phone import PhoneHandler
