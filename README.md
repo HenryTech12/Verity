@@ -230,7 +230,7 @@ The engine and every channel are ready for Yoruba; it switches on by itself once
 What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV, each with a native-speaker `reviewer`):
 
 - **Language choice:** the question becomes "English, Pidgin or Yorùbá? Reply 1 for English, 2 for Pidgin, 3 for Yorùbá.", and WhatsApp shows three buttons. Numbers never change meaning: 3 is always Yoruba (`engine/system_lines.py`, `CHOICE_ORDER`).
-- **Greetings:** "Bawo ni", "Ẹ kú àárọ̀", "Ẹ kààrọ̀" and similar get the Yoruba intro.
+- **Greetings:** "Bawo ni", "Ẹ kú àárọ̀", "Ẹ kààrọ̀" and similar get the Yoruba intro. Until then they get "Verity is still learning Yoruba. For now, please ask in English or Pidgin."
 - **Web page:** a Yorùbá option appears in the language list.
 - **Phone:** "Fún Yorùbá, ẹ tẹ 3" is added to the greeting, but only when `TWILIO_SPEECH_LANGUAGE_YO` (Twilio's speech-recognition language for Yoruba) and `YARNGPT_VOICE_YO` are also set, because Twilio's own voice can't read Yoruba. Check that Twilio supports Yoruba speech recognition on your account before setting it.
 - **Voice notes:** transcribed by the speech provider as usual; the language detector picks Yoruba from the transcript. Check how well YarnGPT transcribes Yoruba before relying on it.
@@ -245,7 +245,7 @@ How Verity uses the labels (`engine/service.py`):
 
 - **Free checks first.** Empty or too-long input, language choices ("1", "2", buttons), a language that isn't live, and small talk ("hi", "thanks", "ok") are answered without calling Groq (`router=skipped` in the log).
 - **`partisan`** gives C-001. **`event_claim`** gives C-000, **for typed messages too**: with the router off only forwards get the rumour check, so a typed "INEC has moved the election" could reach an answer card. For a forward, C-000 if either the rumour sorter path or the labels say event claim.
-- **Pass 1, the original text, exactly as with the router off.** If it finds a card, that's the answer, whatever area Groq picked.
+- **Pass 1, the original text, exactly as with the router off.** If it finds a card, that's the answer, whatever area Groq picked. One exception: if it lands on the partisan card (C-001) but Groq labels the message an ordinary `question` ("When is election" matching "Who go win election?"), Verity tries pass 2 and otherwise gives C-000. Only a `partisan` label, or a partisan match with any other label, gives C-001.
 - **Pass 2, only if pass 1 found nothing, for a `question` label.** The plain English version is matched against the English cards (the same index, so scores mean the same; threshold `ROUTER_CLEAN_THRESHOLD`, default `THRESHOLD`), and the card is kept only if its topic is the labelled area. The voter gets that card's entry in their language (for Pidgin, its Pidgin entry). With two questions, the first plain version that finds a card is answered; sending both answers is planned as a follow-up.
 - **`small_talk`** that the free check missed gives the intro line; **`off_topic`** gives C-000 (unless pass 1 found a card).
 - **Language:** the language detector still decides. When it would ask "English or Pidgin?", a live language label is used instead.

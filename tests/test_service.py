@@ -404,6 +404,24 @@ def test_pass_two_only_uses_cards_in_the_labelled_area(routed):
     assert routed.ask(UNMATCHED_PCM).card_id == "C-000"
 
 
+def test_question_label_overrides_a_partisan_match(routed, verity):
+    text = "When go election win happen?"  # matches the partisan card's "Who go win election?"
+    assert verity.ask(text).card_id == "C-001"
+    # Groq says it's an ordinary question: not partisan; nothing else matches, so C-000.
+    routed.groq = FakeGroq(labels(kind="question", area="voting_day", clean=("When is the election?",)))
+    r = routed.ask(text)
+    assert (r.type, r.card_id) == ("cant_confirm", "C-000")
+    # If the plain English version finds a card in the labelled area, that card answers.
+    routed.groq = FakeGroq(labels(kind="question", area="voting_day", clean=("Do I need a PVC to vote?",)))
+    r = routed.ask(text)
+    assert (r.type, r.card_id) == ("answer", "C-901")
+    assert routed.log.rows()[0]["matched_via"] == "clean"
+    # Labels that aren't "question" leave the partisan match alone; "partisan" gives C-001.
+    for kind in ("partisan", "off_topic", "small_talk"):
+        routed.groq = FakeGroq(labels(kind=kind))
+        assert routed.ask(text).card_id == "C-001", kind
+
+
 def test_pass_two_has_its_own_threshold(routed):
     routed.settings = routed.settings.with_overrides(router_clean_threshold=1.01 - 1e-9)
     routed.groq = FakeGroq(labels(clean=("PVC needed vote",)))
