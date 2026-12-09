@@ -44,7 +44,7 @@ def test_lang_min_only_needed_when_a_provider_reports_confidence():
     Settings(threshold=0.3).require_engine()
     Settings(threshold=0.3, stt_provider="yarngpt").require_engine()
     # Deepgram reports a language confidence, so it needs LANG_MIN.
-    with pytest.raises(ConfigError, match="LANG_MIN must be set: STT_PROVIDER=deepgram"):
+    with pytest.raises(ConfigError, match="LANG_MIN must be set.*STT_PROVIDER=deepgram"):
         Settings(threshold=0.3, stt_provider="deepgram").require_engine()
     Settings(threshold=0.3, stt_provider="deepgram", lang_min=0.6).require_engine()
 

@@ -40,6 +40,7 @@ class Settings:
     audio_dir: str = "audio"
     spelling_variants_path: str = "data/spelling_variants.csv"
     matcher: str = "tfidf"
+    langid_model: str = "models/langid.joblib"
     threshold: float | None = None
     lang_min: float | None = None
     include_drafts: bool = False
@@ -90,8 +91,9 @@ class Settings:
             problems.append("LANG_MIN must be a number between 0 and 1.")
         elif self.lang_min is None and self.needs_lang_min:
             problems.append(
-                f"LANG_MIN must be set: STT_PROVIDER={self.stt_provider} reports a language confidence. "
-                "It comes from Muiz's speech-to-text bake-off (eval/README.md)."
+                "LANG_MIN must be set: the language detector or the speech provider reports a "
+                f"language confidence (LANGID_MODEL={self.langid_model}, STT_PROVIDER={self.stt_provider or 'unset'}). "
+                "training/train_langid.py and Muiz's speech-to-text bake-off suggest a value."
             )
         if not self.stt_timeout > 0:
             problems.append("STT_TIMEOUT must be a number of seconds above 0.")
@@ -99,12 +101,18 @@ class Settings:
             raise ConfigError(" ".join(problems))
 
     @property
-    def needs_lang_min(self) -> bool:
-        """LANG_MIN only matters when something reports a language confidence.
+    def langid_path(self) -> str | None:
+        """The language detector's model file, or None when LANGID_MODEL=off."""
+        value = self.langid_model.strip()
+        return None if value.lower() in ("", "off", "none") else value
 
-        YarnGPT reports none, so it needs no LANG_MIN. Deepgram does. The trained
-        language detector (engine/langid.py), once added, will need it too.
-        """
+    @property
+    def needs_lang_min(self) -> bool:
+        """LANG_MIN only matters when something reports a language confidence:
+        the trained language detector (when its model file exists), or a speech
+        provider that reports one (Deepgram does; YarnGPT doesn't)."""
+        if self.langid_path and Path(self.langid_path).is_file():
+            return True
         if not self.stt_provider:
             return False
         from engine import speech  # imported here: speech imports nothing from config

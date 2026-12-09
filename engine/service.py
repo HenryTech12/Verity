@@ -16,6 +16,8 @@ from engine.normalize import load_variants, normalize
 from engine.reply import Reply, audio_path_for, decide, system_reply
 from engine.system_lines import GREETINGS, PIDGIN_GREETINGS, line
 from engine import speech
+from engine import langid
+from engine.langid import LanguageDetector, load_detector
 
 MAX_CHARS = 500
 EN_OR_PCM = ("en", "pcm")
@@ -42,6 +44,7 @@ class Verity:
         self.log = log if log is not None else RequestLog(settings.log_db)
         self._lock = threading.Lock()
         self._engine = self._build()
+        self.detector: LanguageDetector | None = load_detector(settings.langid_path)
 
     # -- loading -------------------------------------------------------------
 
@@ -57,6 +60,8 @@ class Verity:
         with self._lock:
             engine = self._build()
             self._engine = engine
+            langid.clear_cache()
+            self.detector = load_detector(self.settings.langid_path)
         return engine.store.live_count()
 
     @property
@@ -65,7 +70,16 @@ class Verity:
 
     # -- text ------------------------------------------------------------------
 
-    def ask(self, text: str, lang: str | None = None, channel: str = "web", forwarded: bool = False) -> Reply:
+    def ask(
+        self,
+        text: str,
+        lang: str | None = None,
+        channel: str = "web",
+        forwarded: bool = False,
+        lang_hint: str | None = None,
+    ) -> Reply:
+        """Answer a typed question. `lang` fixes the language; `lang_hint` (a
+        language the user chose earlier) is used only when the detector is unsure."""
         t0 = time.monotonic()
         try:
             text = (text or "").strip()
@@ -76,9 +90,34 @@ class Verity:
         except InputError as exc:
             self._log(channel, lang, None, t0, error=exc.code)
             raise
-        reply = self._answer(text, lang, None, channel, forwarded)
+        reply = self._answer_detected(text, lang, lang_hint, channel, forwarded)
         self._log(channel, reply.lang, reply, t0)
         return reply
+
+    def detect_language(self, text: str, lang_hint: str | None = None) -> str | None:
+        """The language to answer in, "ask" for the language question, or None to let
+        every live language compete (no detector: the fallback)."""
+        if self.detector is None:
+            return None
+        detected, confidence = self.detector.detect(text)
+        if detected is None:
+            return None
+        if confidence is not None and confidence >= self.settings.lang_min:
+            return detected
+        if lang_hint in LANGS:
+            return lang_hint
+        return "ask"
+
+    def _answer_detected(
+        self, text: str, lang: str | None, lang_hint: str | None, channel: str, forwarded: bool
+    ) -> Reply:
+        """_answer, with the language detector choosing the language when none is given."""
+        if lang is None and normalize(text, self._engine.variants) not in GREETINGS:
+            chosen = self.detect_language(text, lang_hint)
+            if chosen == "ask":
+                return system_reply("language_check", lang_hint or "en", rtype="language_check")
+            lang = chosen
+        return self._answer(text, lang, None, channel, forwarded)
 
     def _answer(self, text: str, lang: str | None, langs, channel: str, forwarded: bool) -> Reply:
         engine = self._engine
@@ -119,9 +158,9 @@ class Verity:
         if lang is not None:
             reply = self._answer(text, lang, None, channel, forwarded)
         elif result.lang is None and not speech.detects_language(self.settings.stt_provider):
-            # This provider never reports the language: let the matcher choose
-            # among every live language rather than asking on every voice note.
-            reply = self._answer(text, None, None, channel, forwarded)
+            # This provider (YarnGPT) never reports the language: the text language
+            # detector reads the transcript, or, without it, every live language competes.
+            reply = self._answer_detected(text, None, None, channel, forwarded)
         elif (
             result.lang is None
             or result.lang_confidence is None

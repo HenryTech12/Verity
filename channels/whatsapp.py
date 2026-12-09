@@ -34,7 +34,8 @@ class WhatsAppHandler:
         self._lock = threading.Lock()
         self._seen: dict[str, float] = {}
         self._rate: dict[str, deque] = {}
-        self._pending: dict[str, tuple[str, bool, float]] = {}
+        # sender -> (question text, forwarded, expiry, spoken): held in memory only
+        self._pending: dict[str, tuple[str, bool, float, bool]] = {}
         self._lang: dict[str, tuple[str, float]] = {}
         self._media_ids: dict[str, str] = {}
 
@@ -130,20 +131,26 @@ class WhatsAppHandler:
                 else:
                     pending = None
             if pending:
-                transcript, was_forwarded, _ = pending
+                transcript, was_forwarded, _, was_spoken = pending
                 try:
                     reply = self.verity.ask(transcript, lang=choice, channel="whatsapp", forwarded=was_forwarded)
                 except InputError as exc:
                     self._send_line(sender, exc.code, choice)
                     return
-                self._send(sender, reply, spoken=True)
+                self._send(sender, reply, spoken=was_spoken)
                 return
         try:
-            # Typed text is never locked to a remembered language.
-            reply = self.verity.ask(body, lang=None, channel="whatsapp", forwarded=forwarded)
+            # Typed text is never locked to a remembered language; the choice is only
+            # a hint for when the language detector is unsure.
+            reply = self.verity.ask(
+                body, lang=None, channel="whatsapp", forwarded=forwarded, lang_hint=self._remembered_lang(sender)
+            )
         except InputError as exc:
             self._send_line(sender, exc.code)
             return
+        if reply.type == "language_check":
+            with self._lock:
+                self._pending[sender] = (body, forwarded, self.clock() + PENDING_SECONDS, False)
         self._send(sender, reply, spoken=False)
 
     def _on_audio(self, sender: str, audio: dict, forwarded: bool) -> None:
@@ -172,7 +179,7 @@ class WhatsAppHandler:
             data = None  # drop the audio straight away
         if reply.type == "language_check":
             with self._lock:
-                self._pending[sender] = (transcript, forwarded, self.clock() + PENDING_SECONDS)
+                self._pending[sender] = (transcript, forwarded, self.clock() + PENDING_SECONDS, True)
         self._send(sender, reply, spoken=True)
 
     # -- sending ---------------------------------------------------------------
