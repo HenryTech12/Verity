@@ -95,7 +95,7 @@ class Settings:
             problems.append("LANG_MIN must be a number between 0 and 1.")
         elif self.lang_min is None and self.needs_lang_min:
             problems.append(
-                "LANG_MIN must be set: the language detector or the speech provider reports a "
+                "LANG_MIN must be set (it is optional with YarnGPT): the language detector or the speech provider reports a "
                 f"language confidence (LANGID_MODEL={self.langid_model}, STT_PROVIDER={self.stt_provider or 'unset'}). "
                 "training/train_langid.py and Muiz's speech-to-text bake-off suggest a value."
             )
