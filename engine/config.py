@@ -14,6 +14,7 @@ class ConfigError(Exception):
 
 
 MATCHERS = ("tfidf", "embed")
+ROUTERS = ("off", "groq")
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,18 @@ class Settings:
     public_base_url: str = ""
     reload_token: str = ""
     privacy_contact: str = ""
+    # The Groq router (engine/router.py): labels only, never text a voter sees. Off by default.
+    router: str = "off"
+    groq_api_key: str = ""
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+    groq_model: str = ""
+    # Sent as `reasoning_effort` to reasoning models (gpt-oss); "none" sends nothing.
+    groq_reasoning_effort: str = "low"
+    router_timeout: float = 2.0
+    # The match threshold for the router's clean English version (pass 2). Empty: THRESHOLD.
+    router_clean_threshold: float | None = None
+    # true only once Zero Data Retention is switched on in Groq's Data Controls settings.
+    groq_zdr: bool = False
     web_dir: str = "channels/web"
 
     @classmethod
@@ -112,6 +125,17 @@ class Settings:
             )
         if not self.stt_timeout > 0:
             problems.append("STT_TIMEOUT must be a number of seconds above 0.")
+        if self.router not in ROUTERS:
+            problems.append(f"ROUTER must be one of {', '.join(ROUTERS)} (got {self.router!r}).")
+        elif self.router == "groq":
+            if not self.groq_api_key:
+                problems.append("ROUTER=groq needs GROQ_API_KEY in .env.")
+            if not self.groq_model:
+                problems.append("ROUTER=groq needs GROQ_MODEL (see .env.example for the chosen model).")
+            if not self.router_timeout > 0:
+                problems.append("ROUTER_TIMEOUT must be a number of seconds above 0.")
+        if self.router_clean_threshold is not None and not 0 <= self.router_clean_threshold <= 1:
+            problems.append("ROUTER_CLEAN_THRESHOLD must be a number between 0 and 1.")
         if problems:
             raise ConfigError(" ".join(problems))
 
@@ -149,6 +173,15 @@ class Settings:
             if key.strip() == lang and value.strip():
                 return value.strip()
         return {"en": self.yarngpt_voice_en, "pcm": self.yarngpt_voice_pcm, "yo": self.yarngpt_voice_yo}.get(lang) or None
+
+    @property
+    def router_on(self) -> bool:
+        return self.router == "groq"
+
+    @property
+    def clean_threshold(self) -> float | None:
+        """The threshold for pass 2 (the router's clean English version)."""
+        return self.threshold if self.router_clean_threshold is None else self.router_clean_threshold
 
     @property
     def stt_key(self) -> str:
@@ -206,7 +239,7 @@ INT_SETTINGS = ("whatsapp_max_age_seconds", "ig_poll_seconds", "ig_max_posts")
 
 
 def _coerce(name: str, value: str):
-    if name in ("threshold", "lang_min", "stt_timeout"):
+    if name in ("threshold", "lang_min", "stt_timeout", "router_timeout", "router_clean_threshold"):
         try:
             return float(value)
         except ValueError as exc:
@@ -216,6 +249,8 @@ def _coerce(name: str, value: str):
             return int(value)
         except ValueError as exc:
             raise ConfigError(f"{name.upper()} must be a whole number, got {value!r}") from exc
-    if name == "include_drafts":
+    if name in ("router", "groq_reasoning_effort"):
+        return value.strip().lower()
+    if name in ("include_drafts", "groq_zdr"):
         return value.strip().lower() in ("1", "true", "yes", "on")
     return value
