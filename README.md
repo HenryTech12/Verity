@@ -266,7 +266,7 @@ The voter's text is sent to Groq as JSON data in its own message, and the fixed 
 
 **Before `ROUTER=groq` in production:**
 
-1. In the Groq console, open **Data Controls** and switch on **Zero Data Retention**. Then set `GROQ_ZDR=true`. Only then does the privacy page say Groq keeps nothing; otherwise it says, following [Groq's Your Data page](https://console.groq.com/docs/your-data), that Groq doesn't keep the text by default but may keep it for up to 30 days, in the United States, when troubleshooting failures or investigating abuse. The page says nothing about training, so the privacy page makes no training claim for Groq until the services agreement (linked from https://console.groq.com/docs/legal) is read.
+1. In the Groq console, open **Data Controls** and switch on **Zero Data Retention**. Then set `GROQ_ZDR=true`. Only then does the privacy page say Groq keeps nothing; otherwise it says, following [Groq's Your Data page](https://console.groq.com/docs/your-data), that Groq doesn't keep the text by default but may keep it for up to 30 days, in the United States, when troubleshooting failures or investigating abuse. The privacy page also says Groq may not use the text to train any model, from section 4.2 of [Groq's Services Agreement](https://console.groq.com/docs/legal/services-agreement) (22 June 2026). Never grant Groq permission to train on Verity's data.
 2. Check the model choice against https://console.groq.com/docs/models and https://console.groq.com/docs/structured-outputs.
 3. Run `python scripts/check_router.py --live` on `tests/dev_router.csv` to see the labels (it prints a confusion table; it's not a test).
 4. Have the eval comparison run ([eval/ROUTER_COMPARISON.md](eval/ROUTER_COMPARISON.md)).

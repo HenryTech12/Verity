@@ -187,7 +187,8 @@ def test_privacy_page_lists_groq_only_when_the_router_is_on(settings, verity, gr
     page = TestClient(create_app(s, verity=verity, graph=graph)).get("/privacy").text
     assert "<strong>Groq</strong> receives the text of your question" in page and "{{" not in page
     assert "does not keep it by default" in page and "up to 30 days" in page and "United States" in page
-    assert "Zero Data Retention" not in page and "train" not in page.split("<strong>Groq</strong>")[1].split("</li>")[0]
+    assert "Zero Data Retention" not in page
+    assert "don't allow it to use this text to\n    train any model" in page
     page = TestClient(create_app(replace(s, groq_zdr=True), verity=verity, graph=graph)).get("/privacy").text
     assert "Zero Data Retention is switched on" in page and "30 days" not in page
 

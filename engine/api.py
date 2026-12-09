@@ -71,13 +71,23 @@ SPEECH_NAMES = {"yarngpt": "YarnGPT", "deepgram": "Deepgram"}
 #   abuse monitoring." Chat completions are ZDR eligible.
 # - "All customer data is retained in Google Cloud Platform (GCP) buckets located in the
 #   United States."
-# That page says nothing about training. Add a training sentence only once Groq's services
-# agreement (linked from https://console.groq.com/docs/legal) has been read and confirms it.
+# Groq Services Agreement, https://console.groq.com/docs/legal/services-agreement (last
+# modified 22 June 2026), section 4.2: "Groq does not access, use, store, or retain Inputs or
+# Outputs except as necessary to provide Cloud Services, in accordance with the Customer's
+# permission or instruction, comply with the applicable law, ensure the reliable operation of
+# the Cloud Services, or confirm Customer's compliance with the AUP." and "For clarity, Groq is
+# not permitted to use Inputs or Outputs for training or fine-tuning any AI Model Services or
+# other models, unless explicitly granted permission or instructed by Customer." Verity never
+# gives that permission.
+# Groq Data Processing Addendum, https://console.groq.com/docs/legal/customer-data-processing-addendum,
+# section 2.3: Groq processes personal data only to provide the services, on the customer's
+# documented instructions, or as the law requires, and "will not 'sell' or 'share'" it.
 GROQ_LINE = (
     "  <li><strong>Groq</strong> receives the text of your question (typed, or turned into text from a\n"
     "    voice note or a call) only to label it: what kind of message it is, its topic and its language.\n"
     "    Verity uses the labels to pick a checked answer; Groq never writes the answers, and Verity's log\n"
-    "    keeps only the labels, never your words. {retention}</li>\n"
+    "    keeps only the labels, never your words. Groq's terms don't allow it to use this text to\n"
+    "    train any model, or to sell or share it. {retention}</li>\n"
 )
 GROQ_RETENTION = {
     True: "Zero Data Retention is switched on for Verity, so Groq does not keep it.",
