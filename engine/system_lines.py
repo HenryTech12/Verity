@@ -51,6 +51,9 @@ LINES: dict[str, dict[str, str]] = {
         "pcm": "See wetin INEC official guide talk:",
     },
     "source_label": {"en": "Source:", "pcm": "Source:"},
+    # Ends every answer card's recorded clip (Technical spec, "Card audio").
+    # {document} is the card's source title. The Pidgin line is a draft.
+    "clip_source": {"en": "This is from {document}.", "pcm": "Dis one na from {document}."},
     # Phone prompts (Technical spec, "Phone line in detail"). Pre-recorded clips in
     # audio/prompts/<key>.<lang>.ogg are played instead when they exist.
     "phone_greeting": {

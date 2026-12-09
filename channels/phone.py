@@ -78,7 +78,7 @@ class PhoneHandler:
         self._lock = threading.Lock()
         self._mp3_cache: dict[tuple[str, float], bytes] = {}
         self._tts_cache: OrderedDict[str, bytes] = OrderedDict()
-        if tts is None and settings.voice_provider == "yarngpt" and settings.voice_api_key:
+        if tts is None and settings.voice_provider == "yarngpt" and settings.voice_key:
             from engine.yarngpt import YarnGPTClient
 
             tts = YarnGPTClient.for_voice(settings, http_timeout=TTS_TIMEOUT)

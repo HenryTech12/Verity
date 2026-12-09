@@ -168,7 +168,7 @@ def deepgram(wav: bytes, settings, lang_hint: str | None) -> ProviderResult:
     resp = httpx.post(
         "https://api.deepgram.com/v1/listen",
         params=params,
-        headers={"Authorization": f"Token {settings.stt_api_key}", "Content-Type": "audio/wav"},
+        headers={"Authorization": f"Token {settings.stt_key}", "Content-Type": "audio/wav"},
         content=wav,
         timeout=float(getattr(settings, "stt_timeout", 20.0) or 20.0),
     )

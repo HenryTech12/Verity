@@ -9,4 +9,10 @@ Muiz owns this folder. Each usable card entry can have a recorded clip:
 - A card can point at another file with the `audio_file` column.
 - `GET /v1/health` reports `audio_missing`: usable entries with no clip.
 
-`audio/prompts/` is for the phone line's fixed prompts (later).
+- `manifest.json` (written by `scripts/make_card_audio.py`) records each generated
+  clip's YarnGPT job ID and Idempotency-Key. Keep it: YarnGPT can't list past jobs.
+
+`audio/prompts/<key>.<lang>.ogg` holds the phone line's fixed prompts (`phone_greeting`,
+`phone_ask`, `phone_not_heard`, `phone_menu`, `phone_menu_last`, `phone_goodbye`).
+Record them by hand or run `python scripts/make_card_audio.py --prompts`. Missing
+prompts are spoken instead.

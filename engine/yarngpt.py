@@ -52,11 +52,16 @@ class YarnGPTClient:
         """Speech-to-text client. The whole transcription (upload, retries and
         polling) must finish within STT_TIMEOUT seconds."""
         kwargs.setdefault("timeout", float(getattr(settings, "stt_timeout", 20.0) or 20.0))
-        return cls(settings.stt_api_key, settings.yarngpt_base_url, **kwargs)
+        return cls(settings.stt_key, settings.yarngpt_base_url, **kwargs)
 
     @classmethod
     def for_voice(cls, settings, **kwargs) -> "YarnGPTClient":
-        return cls(settings.voice_api_key, settings.yarngpt_base_url, **kwargs)
+        return cls(settings.voice_key, settings.yarngpt_base_url, **kwargs)
+
+    @classmethod
+    def for_clips(cls, settings, **kwargs) -> "YarnGPTClient":
+        """Card and prompt clips (scripts/make_card_audio.py): YARNGPT_API_KEY, else VOICE_API_KEY."""
+        return cls(settings.yarngpt_api_key or settings.voice_api_key, settings.yarngpt_base_url, **kwargs)
 
     @property
     def http(self):
@@ -146,10 +151,18 @@ class YarnGPTClient:
 
     def synthesize(self, text: str, voice: str | None = None, output_format: str = "mp3") -> bytes:
         """Queued TTS job (for card clips): submit, poll, then download the audio."""
+        return self.synthesize_job(text, voice, output_format)[0]
+
+    def synthesize_job(
+        self, text: str, voice: str | None = None, output_format: str = "mp3", idempotency_key: str | None = None
+    ) -> tuple[bytes, str]:
+        """Like synthesize, but with a chosen Idempotency-Key, and returns (audio, job_id).
+        Sending the same key and body again returns the same job instead of charging again."""
         body = {"text": text, "output_format": output_format}
         if voice:
             body["voice"] = voice
-        resp = self._request("POST", "/api/v1/tts", idempotency_key=uuid.uuid4().hex, json=body)
+        key = idempotency_key or uuid.uuid4().hex
+        resp = self._request("POST", "/api/v1/tts", idempotency_key=key, json=body)
         job_id = resp.json().get("job_id")
         if not job_id:
             raise YarnGPTError("TTS request returned no job_id")
@@ -160,7 +173,7 @@ class YarnGPTClient:
         audio = self.http.request("GET", job["audio_url"], follow_redirects=True)
         if audio.status_code >= 400 or not audio.content:
             raise YarnGPTError(f"could not download TTS audio: HTTP {audio.status_code}")
-        return audio.content
+        return audio.content, job_id
 
     def speak(self, text: str, voice: str | None = None, output_format: str = "mp3") -> bytes:
         """Real-time TTS: the audio comes back in the same response (for the phone line)."""

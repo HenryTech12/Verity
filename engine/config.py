@@ -35,7 +35,10 @@ class Settings:
     voice_provider: str = ""
     voice_api_key: str = ""
     voice_names: str = ""
+    yarngpt_api_key: str = ""
     yarngpt_base_url: str = "https://api.yarngpt.ai"
+    yarngpt_voice_en: str = ""
+    yarngpt_voice_pcm: str = ""
     cards_path: str = "data/cards/cards.json"
     audio_dir: str = "audio"
     spelling_variants_path: str = "data/spelling_variants.csv"
@@ -127,12 +130,24 @@ class Settings:
         return self.stt_provider in speech.providers() and speech.detects_language(self.stt_provider)
 
     def voice_for(self, lang: str) -> str | None:
-        """VOICE_NAMES is a comma list like `en=umar,pcm=idera`; None means the provider's default."""
+        """The YarnGPT voice for a language: VOICE_NAMES (a comma list like
+        `en=umar,pcm=idera`) first, then YARNGPT_VOICE_EN / YARNGPT_VOICE_PCM.
+        None means the provider's default."""
         for item in self.voice_names.split(","):
             key, _, value = item.partition("=")
             if key.strip() == lang and value.strip():
                 return value.strip()
-        return None
+        return {"en": self.yarngpt_voice_en, "pcm": self.yarngpt_voice_pcm}.get(lang) or None
+
+    @property
+    def stt_key(self) -> str:
+        """STT_API_KEY, or YARNGPT_API_KEY when the provider is yarngpt."""
+        return self.stt_api_key or (self.yarngpt_api_key if self.stt_provider == "yarngpt" else "")
+
+    @property
+    def voice_key(self) -> str:
+        """VOICE_API_KEY, or YARNGPT_API_KEY when the phone voice is yarngpt."""
+        return self.voice_api_key or (self.yarngpt_api_key if self.voice_provider == "yarngpt" else "")
 
     @property
     def phone_enabled(self) -> bool:

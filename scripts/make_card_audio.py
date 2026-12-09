@@ -1,23 +1,35 @@
-"""Make card clips with YarnGPT text-to-speech, for a person to listen to and approve.
+"""Make card clips (and phone prompts) with YarnGPT text-to-speech, for a person
+to listen to and approve.
 
 Usage:
-    python scripts/make_card_audio.py --cards data/cards/cards.json --out audio \
-        [--voice en=<voice> --voice pcm=<voice>] [--include-drafts] [--force] [--only C-105]
     python scripts/make_card_audio.py --list-voices
+    python scripts/make_card_audio.py --dry-run          # what would be made, and how many characters
+    python scripts/make_card_audio.py [--voice-en <id>] [--voice-pcm <id>] [--only C-105] [--force]
+    python scripts/make_card_audio.py --prompts          # phone prompts into audio/prompts/
 
-Needs VOICE_PROVIDER=yarngpt and VOICE_API_KEY in .env. Every call spends
-YarnGPT credits, so existing clips are skipped unless --force is given.
+Needs YARNGPT_API_KEY in .env (VOICE_API_KEY also works). Voices come from
+--voice-en/--voice-pcm, else YARNGPT_VOICE_EN/YARNGPT_VOICE_PCM (or VOICE_NAMES).
+YarnGPT has no sandbox: every clip spends credits, so run --dry-run first.
 
-Each clip reads exactly the text a voter would get: the card's answer, plus
-"Source: ..." for answer cards. Nothing is translated or reworded. Writes
-audio/<card_id>.<lang>.ogg (Ogg Opus, mono), the format WhatsApp plays as a
-voice note. A generated clip is NOT approved until someone who speaks the
-language has listened to it: check pronunciation, especially in Pidgin.
+The spoken text of an answer card is its answer followed by "This is from
+[document]." Refusal cards are read as they are. Nothing is translated or
+reworded. Each clip is saved as audio/<card_id>.<lang>.ogg (Ogg Opus, mono, the
+format WhatsApp plays as a voice note), and its job ID and Idempotency-Key go
+into audio/manifest.json, because YarnGPT has no route that lists past jobs.
+
+The Idempotency-Key is built from the card ID, language, voice and text, so a
+re-run returns the same job instead of charging again, and changed text gets a
+new key. A clip already made for the same key is skipped.
+
+A clip is NOT approved until someone who speaks the language has listened to it:
+check pronunciation, especially in Pidgin.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import shutil
 import subprocess
 import sys
@@ -30,15 +42,25 @@ if str(ROOT) not in sys.path:
 from engine import LANGS  # noqa: E402
 from engine.cards import CardStore  # noqa: E402
 from engine.config import Settings  # noqa: E402
-from engine.reply import source_line  # noqa: E402
+from engine.system_lines import LINES, line  # noqa: E402
 from engine.yarngpt import YarnGPTClient, YarnGPTError  # noqa: E402
+
+MANIFEST = "manifest.json"
+PROMPT_KEYS = ("phone_greeting", "phone_ask", "phone_not_heard", "phone_menu", "phone_menu_last", "phone_goodbye")
 
 
 def clip_text(card, lang: str, entry) -> str:
     text = entry.answer.strip()
     if card.kind == "answer":
-        text = f"{text} {source_line(card.source, lang)}"
+        document = (card.source.get("title") or "").strip()
+        if document:
+            text = f"{text} {line('clip_source', lang).format(document=document)}"
     return text
+
+
+def idempotency_key(item_id: str, lang: str, voice: str | None, text: str) -> str:
+    """1 to 64 characters, no colon (YarnGPT's rule): a hex hash of what is spoken."""
+    return hashlib.sha256(f"{item_id}|{lang}|{voice or ''}|{text}".encode()).hexdigest()[:64]
 
 
 def to_ogg_opus(audio: bytes) -> bytes:
@@ -50,69 +72,135 @@ def to_ogg_opus(audio: bytes) -> bytes:
     return proc.stdout
 
 
-def parse_voices(items: list[str]) -> dict[str, str]:
-    voices = {}
-    for item in items:
-        lang, sep, voice = item.partition("=")
-        if not sep or lang not in LANGS or not voice:
-            raise SystemExit(f"--voice must look like en=<voice id>, got {item!r}")
-        voices[lang] = voice
-    return voices
-
-
-def make_clips(store, client, out_dir: Path, voices: dict, force=False, only=None, convert=to_ogg_opus):
-    made, skipped, failed = [], [], []
+def card_jobs(store, only=None):
+    """(name, item id, lang, text) for every usable card entry."""
     for lang in LANGS:
         for card, entry in store.usable_entries(lang):
             if only and card.card_id not in only:
                 continue
-            path = out_dir / f"{card.card_id}.{lang}.ogg"
-            if path.exists() and not force:
-                skipped.append(path)
-                continue
-            try:
-                mp3 = client.synthesize(clip_text(card, lang, entry), voice=voices.get(lang), output_format="mp3")
-                path.write_bytes(convert(mp3))
-                made.append(path)
-            except (YarnGPTError, RuntimeError) as exc:
-                failed.append((path, str(exc)))
-    return made, skipped, failed
+            yield f"{card.card_id}.{lang}.ogg", card.card_id, lang, clip_text(card, lang, entry)
+
+
+def prompt_jobs(only=None):
+    """(name, item id, lang, text) for every phone prompt with a line in that language."""
+    for key in PROMPT_KEYS:
+        if only and key not in only:
+            continue
+        for lang, text in LINES[key].items():
+            if lang in LANGS:
+                yield f"prompts/{key}.{lang}.ogg", key, lang, text
+
+
+def load_manifest(out_dir: Path) -> dict:
+    path = out_dir / MANIFEST
+    if not path.is_file():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        print(f"Warning: {path} is unreadable; starting a new one.")
+        return {}
+
+
+def save_manifest(out_dir: Path, manifest: dict) -> None:
+    path = out_dir / MANIFEST
+    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def plan(jobs, out_dir: Path, voices: dict, manifest: dict, force=False):
+    """Split jobs into (to make, up to date). Each item to make is (name, lang, voice, text, key).
+
+    A clip on disk with no manifest entry (recorded by hand, or made before the
+    manifest existed) is kept: only --force replaces it."""
+    todo, done = [], []
+    for name, item_id, lang, text in jobs:
+        voice = voices.get(lang)
+        key = idempotency_key(item_id, lang, voice, text)
+        exists = (out_dir / name).is_file()
+        recorded = manifest.get(name, {}).get("idempotency_key")
+        current = exists and recorded in (key, None)
+        (done if current and not force else todo).append((name, lang, voice, text, key))
+    return todo, done
+
+
+def make_clips(client, out_dir: Path, todo, manifest: dict, convert=to_ogg_opus):
+    made, failed = [], []
+    for name, lang, voice, text, key in todo:
+        path = out_dir / name
+        try:
+            audio, job_id = client.synthesize_job(text, voice=voice, output_format="wav", idempotency_key=key)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(convert(audio))
+        except (YarnGPTError, RuntimeError) as exc:
+            failed.append((path, str(exc)))
+            continue
+        manifest[name] = {"job_id": job_id, "idempotency_key": key, "voice": voice or "", "chars": len(text)}
+        save_manifest(out_dir, manifest)  # after every clip, so a crash loses nothing paid for
+        made.append(path)
+    return made, failed
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Make card clips with YarnGPT text-to-speech.")
+    parser = argparse.ArgumentParser(description="Make card clips and phone prompts with YarnGPT text-to-speech.")
     parser.add_argument("--cards", default="data/cards/cards.json")
     parser.add_argument("--out", default="audio")
-    parser.add_argument("--voice", action="append", default=[], help="lang=voice id, e.g. en=umar (repeatable)")
+    parser.add_argument("--voice-en", help="YarnGPT voice id for English (default YARNGPT_VOICE_EN)")
+    parser.add_argument("--voice-pcm", help="YarnGPT voice id for Pidgin (default YARNGPT_VOICE_PCM)")
     parser.add_argument("--include-drafts", action="store_true")
-    parser.add_argument("--force", action="store_true", help="remake clips that already exist")
-    parser.add_argument("--only", action="append", help="only this card ID (repeatable)")
+    parser.add_argument("--prompts", action="store_true", help="make the phone prompts instead of card clips")
+    parser.add_argument("--dry-run", action="store_true", help="show what would be made; spends nothing")
+    parser.add_argument("--force", action="store_true", help="remake clips even if up to date")
+    parser.add_argument("--only", action="append", help="only this card ID or prompt key (repeatable)")
     parser.add_argument("--list-voices", action="store_true")
     args = parser.parse_args(argv)
 
     settings = Settings.from_env()
-    if settings.voice_provider != "yarngpt" or not settings.voice_api_key:
-        print("Set VOICE_PROVIDER=yarngpt and VOICE_API_KEY in .env first.")
+    voices = {lang: v for lang in LANGS if (v := settings.voice_for(lang))}
+    if args.voice_en:
+        voices["en"] = args.voice_en
+    if args.voice_pcm:
+        voices["pcm"] = args.voice_pcm
+
+    has_key = bool(settings.yarngpt_api_key or settings.voice_api_key)
+    if args.list_voices and not has_key:
+        print("Set YARNGPT_API_KEY in .env first.")
         return 1
-    client = YarnGPTClient.for_voice(settings, timeout=180)
     if args.list_voices:
+        client = YarnGPTClient.for_clips(settings, timeout=180)
         for voice in client.voices():
             print(voice)
         return 0
+    out_dir = Path(args.out)
+    only = set(args.only or ())
+    if args.prompts:
+        jobs = list(prompt_jobs(only))
+    else:
+        store = CardStore.from_file(args.cards, include_drafts=args.include_drafts)
+        jobs = list(card_jobs(store, only))
+    manifest = load_manifest(out_dir)
+    todo, done = plan(jobs, out_dir, voices, manifest, args.force)
+
+    if args.dry_run:
+        for name, lang, voice, text, _ in todo:
+            print(f"  {name}  voice={voice or 'default'}  {len(text)} chars")
+        print(f"Would make {len(todo)} clips ({sum(len(t[3]) for t in todo)} characters); "
+              f"{len(done)} already up to date. Nothing was sent to YarnGPT.")
+        return 0
+
+    if not has_key:
+        print("Set YARNGPT_API_KEY in .env first.")
+        return 1
+    client = YarnGPTClient.for_clips(settings, timeout=180)
     if shutil.which("ffmpeg") is None:
         print("ffmpeg is needed to convert clips to Ogg Opus.")
         return 1
 
-    voices = {lang: v for lang in LANGS if (v := settings.voice_for(lang))}
-    voices.update(parse_voices(args.voice))
-    store = CardStore.from_file(args.cards, include_drafts=args.include_drafts)
-    out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-
-    made, skipped, failed = make_clips(store, client, out_dir, voices, args.force, set(args.only or ()))
-    print(f"Made {len(made)} clips, skipped {len(skipped)} that already exist, {len(failed)} failed.")
+    made, failed = make_clips(client, out_dir, todo, manifest)
+    print(f"Made {len(made)} clips, skipped {len(done)} already up to date, {len(failed)} failed.")
     for path, err in failed:
-        print(f"  FAILED {path.name}: {err}")
+        hint = " (this key was used before with a different request body)" if "IDEMPOTENCY_KEY_REUSED" in err else ""
+        print(f"  FAILED {path.name}: {err}{hint}")
     if made:
         print("\nListen to each new clip before it goes live (pronunciation, especially Pidgin):")
         for path in made:
