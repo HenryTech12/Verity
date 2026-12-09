@@ -34,6 +34,7 @@ def test_ask(client):
     assert (body["type"], body["card_id"], body["lang"]) == ("answer", "C-901", "pcm")
     assert body["text"].endswith("Source: TEST SOURCE (dev only).")
     assert "audio_path" not in body
+    assert body["router"] == "off"
     assert client.post("/v1/ask", json={"text": "Who should I vote for?"}).json()["card_id"] == "C-001"
     assert client.post("/v1/ask", json={"text": "What is the price of rice today?"}).json()["card_id"] == "C-000"
     # no rumour sorter model in tests: a forward is treated as an event claim (C-000)

@@ -23,6 +23,8 @@ class Reply:
     audio_path: str | None = None  # server-side only, never sent to clients
     score: float | None = None
     refused: bool = False
+    # off, skipped, ok or fallback: how the Groq router took part (see engine.service._Turn).
+    router: str | None = None
 
     def public(self) -> dict:
         data = asdict(self)
