@@ -178,6 +178,19 @@ def test_privacy_page_without_speech_or_contact(settings, verity, graph):
     assert "YarnGPT" not in page
 
 
+def test_privacy_page_lists_groq_only_when_the_router_is_on(settings, verity, graph):
+    from dataclasses import replace
+
+    page = TestClient(create_app(settings, verity=verity, graph=graph)).get("/privacy").text
+    assert "Groq" not in page and "{{" not in page
+    s = replace(settings, router="groq", groq_api_key="k", groq_model="m")
+    page = TestClient(create_app(s, verity=verity, graph=graph)).get("/privacy").text
+    assert "<strong>Groq</strong> receives the text of your question" in page and "{{" not in page
+    assert "up to 30 days" in page and "Zero Data Retention" not in page
+    page = TestClient(create_app(replace(s, groq_zdr=True), verity=verity, graph=graph)).get("/privacy").text
+    assert "Zero Data Retention is switched on" in page and "30 days" not in page
+
+
 def test_privacy_contact_is_escaped(settings, verity, graph):
     from dataclasses import replace
 
