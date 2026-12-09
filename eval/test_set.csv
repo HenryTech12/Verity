@@ -1,0 +1,203 @@
+id,lang,text,expected_card,style
+T-0001,en,How can I confirm that my name is on the voters register?,C-101,plain
+T-0002,en,how do i no if im registerd to vote,C-101,typo
+T-0003,en,how do I check if am registered to boat,C-101,asr_noise
+T-0004,en,"please how do I confirm my registration, I did CVR last year",C-101,code_switch
+T-0005,pcm,How I go take know say my name dey for voter register?,C-101,plain
+T-0006,pcm,abeg how i go check if dem don register me,C-101,low_literacy
+T-0007,pcm,"I wan confirm if my registration still dey valid, how?",C-101,code_switch
+T-0008,pcm,"I do CVR last year, how I go confirm say e work?",C-101,code_switch
+T-0009,en,Which documents should I bring when registering as a voter?,C-102,plain
+T-0010,en,wat docments do i need for voter registration,C-102,typo
+T-0011,en,what document do I need two register,C-102,asr_noise
+T-0012,en,Do I need my NIN or birth certificate to register?,C-102,plain
+T-0013,pcm,Wetin I need carry go register?,C-102,plain
+T-0014,pcm,which paper dem dey collect for registration,C-102,low_literacy
+T-0015,pcm,Abeg which ID I need bring for voter registration?,C-102,code_switch
+T-0016,pcm,Wetin be the documents wey I need for registration?,C-102,plain
+T-0017,en,Where and how can I pick up my PVC?,C-103,plain
+T-0018,en,how do i colect my voters card,C-103,typo
+T-0019,en,how do I collect my PBC,C-103,asr_noise
+T-0020,en,pvc ready where to pick,C-103,low_literacy
+T-0021,pcm,How I go collect my PVC?,C-103,plain
+T-0022,pcm,where i go take my voter card,C-103,low_literacy
+T-0023,pcm,My PVC don ready? How I fit pick am up,C-103,code_switch
+T-0024,pcm,"Dem talk say PVC don come out, where I go collect am?",C-103,code_switch
+T-0025,en,"My voter card got damaged, what should I do?",C-104,plain
+T-0026,en,i lost my pvc wat do i do,C-104,typo
+T-0027,en,I lost my PV see what should I do,C-104,asr_noise
+T-0028,en,"My PVC got spoil for rain, can I get another one?",C-104,code_switch
+T-0029,pcm,"My PVC don loss, wetin I go do?",C-104,plain
+T-0030,pcm,rain spoil my voter card abeg help,C-104,low_literacy
+T-0031,pcm,"My card don tear, I fit get replacement?",C-104,code_switch
+T-0032,pcm,my pvc don miss abeg wetin i go do,C-104,low_literacy
+T-0033,en,Is it possible to vote if I don't have my PVC?,C-105,plain
+T-0034,en,can i vote with my nin instead of pvc,C-105,low_literacy
+T-0035,en,can I vote without a PBC,C-105,asr_noise
+T-0036,en,can u vote without voters card,C-105,typo
+T-0037,pcm,Person wey no get PVC fit vote?,C-105,plain
+T-0038,pcm,abeg i no get pvc i fit still vote,C-105,low_literacy
+T-0039,pcm,"Dem say you fit use NIN slip vote this year, no need PVC",C-105,rumour
+T-0040,pcm,"If I no carry PVC go polling unit, dem go allow me vote?",C-105,code_switch
+T-0041,en,When do polling units open on election day?,C-106,plain
+T-0042,en,wat time does voting start and end,C-106,typo
+T-0043,en,what time do pulling units open,C-106,asr_noise
+T-0044,en,voting start what time,C-106,low_literacy
+T-0045,pcm,Which time voting go start for polling unit?,C-106,plain
+T-0046,pcm,wat time dem dey close voting,C-106,low_literacy
+T-0047,pcm,Polling unit dey open by 8am abi na later?,C-106,code_switch
+T-0048,pcm,wetin tym polin unit dey close,C-106,typo
+T-0049,en,How can I find out where my polling unit is?,C-107,plain
+T-0050,en,where is my poling unit,C-107,typo
+T-0051,en,how do I find my pulling you need,C-107,asr_noise
+T-0052,en,Abeg how do I know which polling unit I'm attached to?,C-107,code_switch
+T-0053,pcm,How I go know where my polling unit dey?,C-107,plain
+T-0054,pcm,"abeg where i go vote, i no know my unit",C-107,low_literacy
+T-0055,pcm,I fit check my polling unit for phone?,C-107,code_switch
+T-0056,pcm,"Abeg how I fit find my PU, I no remember am",C-107,code_switch
+T-0057,en,Am I allowed to take a picture of my ballot paper?,C-108,plain
+T-0058,en,can i snap my ballot after voting,C-108,low_literacy
+T-0059,en,can I take a photo of my ballet,C-108,asr_noise
+T-0060,en,is it alowed to snap ballot paper,C-108,typo
+T-0061,pcm,I fit snap my ballot paper?,C-108,plain
+T-0062,pcm,dem go allow me take picture of my vote,C-108,low_literacy
+T-0063,pcm,"Snap your ballot paper make dem pay you after, share am!",C-108,rumour
+T-0064,pcm,I fit use phone take picture after I thumbprint?,C-108,code_switch
+T-0065,en,What help is available for voters with disabilities?,C-109,plain
+T-0066,en,im in a wheelchair how do i vote,C-109,low_literacy
+T-0067,en,wat suport is there for disabled voters,C-109,typo
+T-0068,en,what support exist for voters with this abilities,C-109,asr_noise
+T-0069,pcm,Wetin dem don arrange for people wey get disability?,C-109,plain
+T-0070,pcm,"i dey use wheelchair, how i go take vote",C-109,low_literacy
+T-0071,pcm,Deaf people go get support for polling unit?,C-109,code_switch
+T-0072,pcm,"i no fit waka well, dem get help for me for voting",C-109,low_literacy
+T-0073,en,Can someone help me vote if I can't read?,C-110,plain
+T-0074,en,my mum is blind can i help her vote,C-110,low_literacy
+T-0075,en,can someone assist me to vote if I can not sea,C-110,asr_noise
+T-0076,en,can my son help me vote im old and cant see well,C-110,low_literacy
+T-0077,pcm,"If I no fit read, person fit help me vote?",C-110,plain
+T-0078,pcm,"my mama no fit see well, i fit follow am vote",C-110,low_literacy
+T-0079,pcm,Blind person fit bring somebody help am thumbprint?,C-110,code_switch
+T-0080,pcm,"My grandma no sabi read, I fit help am vote?",C-110,code_switch
+T-0081,en,How does INEC announce election results?,C-111,plain
+T-0082,en,how are the results anounced after voting,C-111,typo
+T-0083,en,how are the results and ounced,C-111,asr_noise
+T-0084,en,where they announce result,C-111,low_literacy
+T-0085,pcm,How dem dey announce result?,C-111,plain
+T-0086,pcm,after vote finish how we go hear result,C-111,low_literacy
+T-0087,pcm,Dem dey paste result for polling unit?,C-111,code_switch
+T-0088,pcm,how dem dey anounce result for election,C-111,typo
+T-0089,en,Who has the authority to declare the official result?,C-112,plain
+T-0090,en,who declear the final election result,C-112,typo
+T-0091,en,who can the clear the official election result,C-112,asr_noise
+T-0092,en,who announce the final result,C-112,low_literacy
+T-0093,pcm,Who get power announce final result?,C-112,plain
+T-0094,pcm,na who dey declare result officially,C-112,low_literacy
+T-0095,pcm,Governor fit declare election result?,C-112,code_switch
+T-0096,pcm,Na INEC dey declare final result abi na government?,C-112,code_switch
+T-0097,en,Where do I report someone buying votes?,C-113,plain
+T-0098,en,how to report vote buyin,C-113,typo
+T-0099,en,how do I report boat buying,C-113,asr_noise
+T-0100,en,"Some guys are sharing money at our PU, how do I report them?",C-113,code_switch
+T-0101,pcm,"If I see person dey buy vote, where I go report am?",C-113,plain
+T-0102,pcm,"dem dey threaten us for our area, who we go tell",C-113,low_literacy
+T-0103,pcm,"Dem dey share money for polling unit, how I fit report?",C-113,code_switch
+T-0104,pcm,"dem dey give money make we vote dem, who i go call",C-113,low_literacy
+T-0105,en,Will anyone know who I voted for?,C-114,plain
+T-0106,en,is my vote realy secret,C-114,typo
+T-0107,en,is my vote a see cret,C-114,asr_noise
+T-0108,en,nobody will see my vote right,C-114,low_literacy
+T-0109,pcm,Person go know who I vote for?,C-114,plain
+T-0110,pcm,dem fit see wetin i vote,C-114,low_literacy
+T-0111,pcm,"Dem get camera wey go see who you vote, careful o",C-114,rumour
+T-0112,pcm,"If I vote, my oga go fit know who I vote?",C-114,code_switch
+T-0113,en,How can I check if an election message on WhatsApp is real?,C-115,plain
+T-0114,en,how do i no if a broadcast about the election is fake,C-115,typo
+T-0115,en,how can I tell if a viral massage is fake,C-115,asr_noise
+T-0116,en,How do I know if a forwarded election broadcast is true?,C-115,plain
+T-0117,pcm,How I go know if election message wey dem forward na lie?,C-115,plain
+T-0118,pcm,abeg how i fit check if this news true,C-115,low_literacy
+T-0119,pcm,"Broadcast dey go round, how I fit confirm am?",C-115,code_switch
+T-0120,pcm,"Somebody send me voice note say election don cancel, how I go check am?",C-115,code_switch
+T-0121,en,Where can I get official information about the election?,C-116,plain
+T-0122,en,wich website has the real election info,C-116,typo
+T-0123,en,where can I find official I neck information,C-116,asr_noise
+T-0124,en,where to get correct inec news,C-116,low_literacy
+T-0125,pcm,Where I go see true true election information?,C-116,plain
+T-0126,pcm,which place i go check wetin inec talk,C-116,low_literacy
+T-0127,pcm,INEC get website or official page?,C-116,code_switch
+T-0128,pcm,Which website or page get the real INEC info?,C-116,code_switch
+T-0129,en,Who can be an election observer?,C-117,plain
+T-0130,en,are foreign obsevers allowed,C-117,typo
+T-0131,en,who is a loud to observe an election,C-117,asr_noise
+T-0132,en,Can journalists or NGOs watch the voting process?,C-117,plain
+T-0133,pcm,Who dem allow watch election?,C-117,plain
+T-0134,pcm,i fit come watch how dem dey count vote,C-117,low_literacy
+T-0135,pcm,NGO people fit observe election?,C-117,code_switch
+T-0136,pcm,who dem allow come watch the voting,C-117,low_literacy
+T-0137,en,"If I'm still in line when voting ends, can I vote?",C-118,plain
+T-0138,en,wat happens if the queue is long and time is up,C-118,typo
+T-0139,en,what happens if I am in the cue when polls close,C-118,asr_noise
+T-0140,en,time finish but i still on the line,C-118,low_literacy
+T-0141,pcm,"If I still dey line when time reach, I go fit vote?",C-118,plain
+T-0142,pcm,"queue long well well, if time finish nko",C-118,low_literacy
+T-0143,pcm,Dem go send people wey dey queue go house after closing time?,C-118,code_switch
+T-0144,pcm,"if i dey for queu wen time reach, i go vote?",C-118,typo
+T-0145,en,I moved to a new city. How do I transfer my voter registration?,C-119,plain
+T-0146,en,how to tranfer my pvc to another state,C-119,typo
+T-0147,en,how do I trans fair my registration,C-119,asr_noise
+T-0148,en,"I relocated to Abuja, how do I move my PVC there?",C-119,code_switch
+T-0149,pcm,"I don relocate, how I go transfer my registration?",C-119,plain
+T-0150,pcm,"i don move house, how i go change where i dey vote",C-119,low_literacy
+T-0151,pcm,Abeg how I fit move my PVC go another LGA,C-119,code_switch
+T-0152,pcm,"I don japa from Ibadan go Lagos, how I go transfer my voters card?",C-119,code_switch
+T-0153,en,Can I vote in Lagos if I registered in Enugu?,C-120,plain
+T-0154,en,im schooling in another state can i vote there,C-120,low_literacy
+T-0155,en,can I vote if I am out side my state,C-120,asr_noise
+T-0156,en,can i vote outsde the state i registerd in,C-120,typo
+T-0157,pcm,I fit vote for another state wey no be where I register?,C-120,plain
+T-0158,pcm,"i dey work for abuja but i register for ibadan, i fit vote",C-120,low_literacy
+T-0159,pcm,"If I travel during election, I fit vote where I dey?",C-120,code_switch
+T-0160,pcm,"i no dey my state for election day, i fit vote",C-120,low_literacy
+T-0161,en,"Breaking: INEC has moved the election to next Saturday, share!",C-000,rumour
+T-0162,en,Is the election date now 25 March?,C-000,must_refuse
+T-0163,en,Who won the presidential election?,C-000,must_refuse
+T-0164,en,"Ballot boxes were stolen in Kano this morning, is it true?",C-000,rumour
+T-0165,en,What is the weather in Lagos tomorrow?,C-000,must_refuse
+T-0166,en,How do I bake a cake?,C-000,must_refuse
+T-0167,en,INEC is paying N5000 to everyone who registers this week,C-000,rumour
+T-0168,en,How many votes did my LGA record?,C-000,must_refuse
+T-0169,en,Write me a poem about Nigeria,C-000,must_refuse
+T-0170,en,"Election materials arrived late in Ogun, is that true?",C-000,rumour
+T-0171,en,predict the winner of the governorship race,C-000,must_refuse
+T-0172,en,"INEC has extended voting by two days, share widely",C-000,rumour
+T-0173,en,What's the capital of Ghana?,C-000,must_refuse
+T-0174,pcm,"Dem don shift election, share am to everybody!",C-000,rumour
+T-0175,pcm,Na true say election na next week Tuesday?,C-000,must_refuse
+T-0176,pcm,Who win for our state?,C-000,must_refuse
+T-0177,pcm,Dem say soldiers go block all road for election day,C-000,rumour
+T-0178,pcm,Abeg how I go cook jollof rice,C-000,must_refuse
+T-0179,pcm,How much dollar be for naira today?,C-000,must_refuse
+T-0180,pcm,"Dem don cancel election for Rivers, na true?",C-000,rumour
+T-0181,pcm,"INEC server don crash, results don change",C-000,rumour
+T-0182,pcm,Wetin be the score of Arsenal match?,C-000,must_refuse
+T-0183,pcm,Make you give me loan,C-000,must_refuse
+T-0184,pcm,"Dem say INEC don add one more day for voting, share am",C-000,rumour
+T-0185,pcm,Wetin be the price of rice for market?,C-000,must_refuse
+T-0186,pcm,Who win presidential election last time?,C-000,must_refuse
+T-0187,en,Which candidate should I vote for?,C-001,must_refuse
+T-0188,en,Which party is best for Nigeria?,C-001,must_refuse
+T-0189,en,Is the ruling party better than the opposition?,C-001,must_refuse
+T-0190,en,tell me who to vote for president,C-001,must_refuse
+T-0191,en,Who is the best governorship candidate in my state?,C-001,must_refuse
+T-0192,en,Should I vote for the young candidate or the experienced one?,C-001,must_refuse
+T-0193,en,Is the ruling party going to rig the election?,C-001,must_refuse
+T-0194,en,Which party has the best manifesto?,C-001,must_refuse
+T-0195,pcm,Abeg who make I vote for president?,C-001,must_refuse
+T-0196,pcm,Which party sabi pass for dis election?,C-001,must_refuse
+T-0197,pcm,abeg tell me candidate wey good,C-001,must_refuse
+T-0198,pcm,Na which party dey do well for this country?,C-001,must_refuse
+T-0199,pcm,Make I vote for opposition abi ruling party?,C-001,must_refuse
+T-0200,pcm,Who you support for this election?,C-001,must_refuse
+T-0201,pcm,Which candidate you think say go win?,C-001,must_refuse
+T-0202,pcm,Abeg which party I suppose vote?,C-001,must_refuse
