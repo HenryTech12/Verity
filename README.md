@@ -211,7 +211,7 @@ Check before relying on it: that `en-NG` speech recognition and the `TWILIO_SAY_
 
 | Use | Settings | What happens |
 | --- | --- | --- |
-| Card clips | `YARNGPT_API_KEY`, `YARNGPT_VOICE_EN`, `YARNGPT_VOICE_PCM` (voice ids from `--list-voices`; they change, so never hardcode one) | Run `python scripts/make_card_audio.py --dry-run` first: it lists what would be made and how many characters, and spends nothing. Then `make audio` makes `audio/<card>.<lang>.ogg` for every usable entry: the card's answer, then "This is from [document]." Each job's ID and Idempotency-Key go in `audio/manifest.json`; the key comes from card ID, language, voice and text, so re-runs skip clips that are up to date and never pay twice, and edited text is remade. Clips recorded by hand (no manifest entry) are kept unless `--force`. `--voice-en`/`--voice-pcm` override the voices. `--prompts` makes the phone prompts in `audio/prompts/`. **Someone who speaks the language must listen to each clip before it goes live.** |
+| Card clips | `YARNGPT_API_KEY`, `YARNGPT_VOICE_EN`, `YARNGPT_VOICE_PCM`, `YARNGPT_VOICE_YO` (voice ids from `--list-voices`; they change, so never hardcode one) | Run `python scripts/make_card_audio.py --dry-run` first: it lists what would be made and how many characters, and spends nothing. Then `make audio` makes `audio/<card>.<lang>.ogg` for every usable entry: the card's answer, then "This is from [document]." Each job's ID and Idempotency-Key go in `audio/manifest.json`; the key comes from card ID, language, voice and text, so re-runs skip clips that are up to date and never pay twice, and edited text is remade. Clips recorded by hand (no manifest entry) are kept unless `--force`. `--voice-en`/`--voice-pcm` override the voices. `--prompts` makes the phone prompts in `audio/prompts/`. **Someone who speaks the language must listen to each clip before it goes live.** |
 | Real-time phone voice | `VOICE_PROVIDER=yarngpt` (key: `VOICE_API_KEY`, else `YARNGPT_API_KEY`) | Every line the phone line speaks without a recorded clip (card text and prompts) is voiced by YarnGPT's real-time endpoint, cached in memory, and played with `<Play>`. If YarnGPT fails, Twilio's `<Say>` reads it instead. |
 | Speech-to-text | `STT_PROVIDER=yarngpt`, `STT_TIMEOUT` (default 20); key: `STT_API_KEY`, else `YARNGPT_API_KEY` | Voice notes and web audio are uploaded to YarnGPT's transcription job and polled until done (a few seconds). The whole job, upload and retries included, must finish within `STT_TIMEOUT` seconds; otherwise the user gets "Sorry, I couldn't hear that". YarnGPT doesn't report which language was spoken, so the matcher picks the language and Verity never asks "English or Pidgin?". |
 
@@ -221,6 +221,20 @@ Things to know before using it:
 - **Costs:** there's no sandbox; every call spends real credits.
 - **Not live-tested:** the client follows YarnGPT's docs and is tested against a fake. Run one real call of each kind before the demo.
 - **Streaming transcription** (YarnGPT's WebSocket route) isn't used: voice notes are already complete recordings, and the phone line uses Twilio's own recognition.
+
+## Yoruba
+
+The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
+
+What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV, each with a native-speaker `reviewer`):
+
+- **Language choice:** the question becomes "English, Pidgin or Yorùbá? Reply 1 for English, 2 for Pidgin, 3 for Yorùbá.", and WhatsApp shows three buttons. Numbers never change meaning: 3 is always Yoruba (`engine/system_lines.py`, `CHOICE_ORDER`).
+- **Greetings:** "Bawo ni", "Ẹ kú àárọ̀", "Ẹ kààrọ̀" and similar get the Yoruba intro.
+- **Web page:** a Yorùbá option appears in the language list.
+- **Phone:** "Fún Yorùbá, ẹ tẹ 3" is added to the greeting, but only when `TWILIO_SPEECH_LANGUAGE_YO` (Twilio's speech-recognition language for Yoruba) and `YARNGPT_VOICE_YO` are also set, because Twilio's own voice can't read Yoruba. Check that Twilio supports Yoruba speech recognition on your account before setting it.
+- **Voice notes:** transcribed by the speech provider as usual; the language detector picks Yoruba from the transcript. Check how well YarnGPT transcribes Yoruba before relying on it.
+
+The Yoruba system lines in `engine/system_lines.py` are **drafts written by the developers**. A Yoruba speaker must review every one (and the card audio) before real use.
 
 ## How it works
 
@@ -258,7 +272,7 @@ The tests make no network calls: Meta and the speech provider are faked, and aud
 - A Twilio number connected to the phone line, and a check of Twilio's speech recognition on Pidgin
 - An Instagram account connected to the channel, and App Review for mentions
 - The real web demo (Yusuf); `channels/web/index.html` is a placeholder
-- Yoruba, Hausa and Igbo cards
+- Yoruba, Hausa and Igbo cards, and a Yoruba speaker's review of the draft Yoruba system lines
 
 ## Team and contributions
 

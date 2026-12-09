@@ -1,7 +1,8 @@
 """Every user-facing line that is not a card.
 
-The Pidgin (pcm) lines are DRAFTS written by the developers. A Pidgin speaker
-must review them before any real use.
+The Pidgin (pcm) and Yoruba (yo) lines are DRAFTS written by the developers. A
+Pidgin speaker and a Yoruba speaker must review them before any real use. A line
+with no entry for a language falls back to English.
 """
 
 from __future__ import annotations
@@ -11,8 +12,8 @@ from engine import LANG_NAMES
 _SPEECH_FAILED = {
     "en": "Sorry, I couldn't hear that. Please try again or type your question.",
     "pcm": "Sorry, I no hear am well. Abeg try again or type your question.",
+    "yo": "Ẹ má bínú, mi ò gbọ́ ohun tí ẹ sọ dáadáa. Ẹ jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i, tàbí kí ẹ kọ ìbéèrè yín sílẹ̀.",
 }
-_LANGUAGE_CHECK = "English or Pidgin? Reply 1 for English, 2 for Pidgin."
 
 LINES: dict[str, dict[str, str]] = {
     "speech_failed": dict(_SPEECH_FAILED),
@@ -20,77 +21,96 @@ LINES: dict[str, dict[str, str]] = {
     "audio_too_long": {
         "en": "Please ask one short question, under a minute.",
         "pcm": "Abeg ask one short question, make e no pass one minute.",
+        "yo": "Ẹ jọ̀wọ́ béèrè ìbéèrè kúkúrú kan, tí kò ju ìṣẹ́jú kan lọ.",
     },
     "invalid_input": {
         "en": "Please send a shorter question.",
         "pcm": "Abeg send shorter question.",
+        "yo": "Ẹ jọ̀wọ́ fi ìbéèrè tí ó kúrú ránṣẹ́.",
     },
     "internal": {
         "en": "Sorry, something went wrong. Please try again later.",
         "pcm": "Sorry, something no work well. Abeg try again later.",
+        "yo": "Ẹ má bínú, nǹkan kan kò ṣiṣẹ́ dáadáa. Ẹ jọ̀wọ́ gbìyànjú lẹ́yìn náà.",
     },
-    "language_check": {"en": _LANGUAGE_CHECK, "pcm": _LANGUAGE_CHECK},
-    # Body of the English/Pidgin reply-button message (WhatsApp).
-    "language_check_buttons": {
-        "en": "English or Pidgin? Tap one.",
-        "pcm": "English or Pidgin? Tap one.",
-    },
+    # The language check ("English or Pidgin? ...") is built by language_question().
     "choice_expired": {
         "en": "Please send your question again.",
         "pcm": "Abeg send your question again.",
+        "yo": "Ẹ jọ̀wọ́ fi ìbéèrè yín ránṣẹ́ lẹ́ẹ̀kan sí i.",
     },
     "intro": {
         "en": "Hi, I'm Verity. Ask me how voting works: registration, PVC, voting day.",
         "pcm": "How far, na Verity be this. Ask me how voting dey work: registration, PVC, election day.",
+        "yo": "Ẹ n lẹ́, Verity ni orúkọ mi. Ẹ béèrè lọ́wọ́ mi nípa bí ìdìbò ṣe ń lọ: ìforúkọsílẹ̀, PVC, ọjọ́ ìdìbò.",
     },
     "one_question": {
         "en": "Ask one question at a time for the best answer.",
         "pcm": "Ask one question at a time make I fit answer you well.",
+        "yo": "Ẹ béèrè ìbéèrè kan ṣoṣo ní ẹ̀ẹ̀kan, kí n lè dá yín lóhùn dáadáa.",
     },
+    # {options} is the live languages, e.g. "English or Pidgin" (language_options()).
     "language_not_live": {
-        "en": "Verity is still learning {language}. For now, please ask in English or Pidgin.",
-        "pcm": "Verity still dey learn {language}. For now, abeg ask for English or Pidgin.",
+        "en": "Verity is still learning {language}. For now, please ask in {options}.",
+        "pcm": "Verity still dey learn {language}. For now, abeg ask for {options}.",
+        "yo": "Verity ṣì ń kọ́ {language}. Fún báyìí, ẹ jọ̀wọ́ béèrè ní {options}.",
     },
     "media_unsupported": {
         "en": "I can read text and listen to voice notes. Please type or record your question.",
         "pcm": "I fit read text and hear voice note. Abeg type or record your question.",
+        "yo": "Mo lè ka ọ̀rọ̀, mo sì lè gbọ́ ohùn tí ẹ gbà sílẹ̀. Ẹ jọ̀wọ́ kọ ìbéèrè yín, tàbí kí ẹ gbà á sílẹ̀ ní ohùn.",
     },
     "rumour_prefix": {
         "en": "Here is what INEC's official guidance says:",
         "pcm": "See wetin INEC official guide talk:",
+        "yo": "Ohun tí ìtọ́sọ́nà INEC fúnra rẹ̀ sọ nìyí:",
     },
-    "source_label": {"en": "Source:", "pcm": "Source:"},
+    "source_label": {"en": "Source:", "pcm": "Source:", "yo": "Orísun:"},
     # Ends every answer card's recorded clip (Technical spec, "Card audio").
     # {document} is the card's source title. The Pidgin line is a draft.
-    "clip_source": {"en": "This is from {document}.", "pcm": "Dis one na from {document}."},
+    "clip_source": {
+        "en": "This is from {document}.",
+        "pcm": "Dis one na from {document}.",
+        "yo": "Èyí wá láti inú {document}.",
+    },
     # Phone prompts (Technical spec, "Phone line in detail"). Pre-recorded clips in
     # audio/prompts/<key>.<lang>.ogg are played instead when they exist.
     "phone_greeting": {
         "en": "Welcome to Verity. For English, press 1. For Pidgin, press 2.",
     },
+    # The greeting when the phone line also offers Yoruba (each option in its own language).
+    "phone_greeting_yo": {
+        "en": "Welcome to Verity. For English, press 1. For Pidgin, press 2. Fún Yorùbá, ẹ tẹ 3.",
+    },
     "phone_ask": {
         "en": "Please ask your question now.",
         "pcm": "Abeg ask your question now.",
+        "yo": "Ẹ jọ̀wọ́ béèrè ìbéèrè yín nísinsìnyí.",
     },
     "phone_not_heard": {
         "en": "Sorry, I didn't hear a question.",
         "pcm": "Sorry, I no hear any question.",
+        "yo": "Ẹ má bínú, mi ò gbọ́ ìbéèrè kankan.",
     },
     "phone_menu": {
         "en": "Press 1 to hear it again, 2 to ask another question, or hang up.",
         "pcm": "Press 1 make you hear am again, press 2 to ask another question, or drop the call.",
+        "yo": "Ẹ tẹ 1 láti tún un gbọ́, ẹ tẹ 2 láti béèrè ìbéèrè míì, tàbí kí ẹ pa ìpè náà.",
     },
     "phone_menu_last": {
         "en": "Press 1 to hear it again, or hang up.",
         "pcm": "Press 1 make you hear am again, or drop the call.",
+        "yo": "Ẹ tẹ 1 láti tún un gbọ́, tàbí kí ẹ pa ìpè náà.",
     },
     "phone_goodbye": {
         "en": "Thank you for calling Verity.",
         "pcm": "Thank you say you call Verity.",
+        "yo": "A dúpẹ́ pé ẹ pe Verity.",
     },
     "rate_limited": {
         "en": "Too many messages. Please wait a minute and try again.",
         "pcm": "Too many messages. Abeg wait small and try again.",
+        "yo": "Ẹ ti fi ọ̀rọ̀ púpọ̀ jù ránṣẹ́. Ẹ jọ̀wọ́ dúró fún ìṣẹ́jú kan kí ẹ tó tún gbìyànjú.",
     },
 }
 
@@ -105,6 +125,56 @@ GREETINGS = frozenset(
 
 PIDGIN_GREETINGS = frozenset({"how far", "howfar", "how far now", "wetin dey", "how you dey"})
 
+# Yoruba greetings, normalised (tone marks and dots below removed).
+YORUBA_GREETINGS = frozenset(
+    {
+        "bawo", "bawo ni", "e kaaro", "ekaaro", "e kaasan", "ekaasan", "e kaale", "ekaale",
+        "e ku aaro", "e ku osan", "e ku irole", "e ku ale", "e n le", "e nle", "enle",
+    }
+)
+GREETINGS = GREETINGS | YORUBA_GREETINGS
+
+# The languages a voter can pick (WhatsApp buttons, "reply 1, 2 or 3", the phone keypad).
+# A language's number is its place here and never changes, so "3" always means Yoruba;
+# each channel only offers the ones with live cards (offered()).
+CHOICE_ORDER = ("en", "pcm", "yo")
+CHOICE_NUMBERS = {str(i + 1): code for i, code in enumerate(CHOICE_ORDER)}
+# Language names as voters see them in a choice, each in its own language.
+CHOICE_NAMES = {"en": "English", "pcm": "Pidgin", "yo": "Yorùbá"}
+_OR = {"en": "or", "pcm": "or", "yo": "tàbí"}
+
+
+def offered(live) -> list[str]:
+    """The pickable languages that have live cards, in CHOICE_ORDER."""
+    return [code for code in CHOICE_ORDER if code in live]
+
+
+def name_list(codes, lang: str = "en") -> str:
+    """"English", "English or Pidgin", "English, Pidgin or Yorùbá"."""
+    names = [CHOICE_NAMES.get(c) or LANG_NAMES.get(c, c) for c in codes]
+    if len(names) <= 1:
+        return "".join(names)
+    return f"{', '.join(names[:-1])} {_OR.get(lang, 'or')} {names[-1]}"
+
+
+def language_options(live, lang: str = "en") -> str:
+    """The live languages for language_not_live, e.g. "English or Pidgin"."""
+    from engine import LANGS
+
+    return name_list([c for c in LANGS if c in live], lang) or "English"
+
+
+def language_question(live, buttons: bool = False) -> str:
+    """The language check: "English or Pidgin? Reply 1 for English, 2 for Pidgin."
+    With Yoruba live: "English, Pidgin or Yorùbá? Reply 1 for English, 2 for Pidgin, 3 for Yorùbá."
+    Shown in this mixed form whatever the voter wrote, because Verity can't tell yet."""
+    codes = offered(live) or ["en"]
+    question = f"{name_list(codes)}?"
+    if buttons:
+        return f"{question} Tap one."
+    numbers = {code: n for n, code in CHOICE_NUMBERS.items()}
+    return f"{question} Reply " + ", ".join(f"{numbers[c]} for {CHOICE_NAMES[c]}" for c in codes) + "."
+
 
 def line(key: str, lang: str = "en", **fmt) -> str:
     """The line for `key` in `lang`, falling back to English. `language=` codes become names."""
@@ -112,4 +182,6 @@ def line(key: str, lang: str = "en", **fmt) -> str:
     text = options.get(lang) or options["en"]
     if "language" in fmt:
         fmt["language"] = LANG_NAMES.get(fmt["language"], fmt["language"])
+    if "{options}" in text and "options" not in fmt:
+        fmt["options"] = name_list(("en", "pcm"), lang)
     return text.format(**fmt) if fmt else text

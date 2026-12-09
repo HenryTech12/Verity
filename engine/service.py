@@ -14,7 +14,7 @@ from engine.log import RequestLog
 from engine.match import Matcher, build_matcher
 from engine.normalize import load_variants, normalize
 from engine.reply import Reply, audio_path_for, decide, system_reply
-from engine.system_lines import GREETINGS, PIDGIN_GREETINGS, line
+from engine.system_lines import GREETINGS, PIDGIN_GREETINGS, YORUBA_GREETINGS, language_options, language_question, line
 from engine import speech
 from engine import langid, triage
 from engine.langid import LanguageDetector, load_detector
@@ -118,17 +118,17 @@ class Verity:
         if lang is None and normalize(text, self._engine.variants) not in GREETINGS:
             chosen = self.detect_language(text, lang_hint)
             if chosen == "ask":
-                return system_reply("language_check", lang_hint or "en", rtype="language_check")
+                return self._language_check(lang_hint or "en")
             lang = chosen
         return self._answer(text, lang, None, channel, forwarded)
 
     def _answer(self, text: str, lang: str | None, langs, channel: str, forwarded: bool) -> Reply:
         engine = self._engine
         if lang is not None and lang not in engine.store.languages():
-            return system_reply("language_not_live", "en", language=lang)
+            return self._not_live(lang)
         norm = normalize(text, engine.variants)
         if norm in GREETINGS:
-            greet_lang = "pcm" if (lang == "pcm" or (lang is None and norm in PIDGIN_GREETINGS)) else "en"
+            greet_lang = self._greeting_lang(norm, lang)
             return system_reply("intro", greet_lang, refused=False)
         match = engine.matcher.best(text, lang=lang, langs=langs)
         if forwarded:
@@ -147,6 +147,29 @@ class Verity:
         if reply.type in ("answer", "rumour") and text.count("?") >= 2:
             reply.text = f"{reply.text} {line('one_question', reply.lang)}"
         return reply
+
+    def live_languages(self) -> list[str]:
+        """Languages with live cards, in LANGS order."""
+        live = self._engine.store.languages()
+        return [code for code in LANGS if code in live]
+
+    def _language_check(self, lang: str) -> Reply:
+        """"English or Pidgin? Reply 1 ..." listing every live language a voter can pick."""
+        return Reply(type="language_check", card_id=None, lang=lang,
+                     text=language_question(self.live_languages()), refused=True)
+
+    def _not_live(self, lang: str | None) -> Reply:
+        return system_reply("language_not_live", "en", language=lang,
+                            options=language_options(self.live_languages()))
+
+    def _greeting_lang(self, norm: str, lang: str | None) -> str:
+        """The language of the intro: the given one, else the greeting's, if it is live."""
+        if lang is None:
+            if norm in PIDGIN_GREETINGS:
+                lang = "pcm"
+            elif norm in YORUBA_GREETINGS:
+                lang = "yo"
+        return lang if lang in ("pcm", "yo") and lang in self.live_languages() else "en"
 
     # -- audio -----------------------------------------------------------------
 
@@ -181,14 +204,14 @@ class Verity:
             or result.lang_confidence is None
             or result.lang_confidence < self.settings.lang_min
         ):
-            reply = system_reply("language_check", "en", rtype="language_check")
+            reply = self._language_check("en")
         elif result.lang in EN_OR_PCM:
             # Providers usually hear Pidgin as English, so let the matcher choose.
             reply = self._answer(text, None, EN_OR_PCM, channel, forwarded)
         elif result.lang in LANGS:
             reply = self._answer(text, result.lang, None, channel, forwarded)
         else:
-            reply = system_reply("language_not_live", "en", language=result.lang)
+            reply = self._not_live(result.lang)
         self._log(channel, reply.lang, reply, t0)
         return reply, text
 

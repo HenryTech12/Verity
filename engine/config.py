@@ -37,6 +37,9 @@ class Settings:
     whatsapp_max_age_seconds: int = 600
     twilio_auth_token: str = ""
     twilio_speech_language: str = "en-NG"
+    # Twilio speech-recognition language for Yoruba callers. Empty: the phone line
+    # doesn't offer Yoruba (check Twilio's supported languages before setting it).
+    twilio_speech_language_yo: str = ""
     twilio_say_language: str = "en-GB"
     voice_provider: str = ""
     voice_api_key: str = ""
@@ -45,6 +48,7 @@ class Settings:
     yarngpt_base_url: str = "https://api.yarngpt.ai"
     yarngpt_voice_en: str = ""
     yarngpt_voice_pcm: str = ""
+    yarngpt_voice_yo: str = ""
     cards_path: str = "data/cards/cards.json"
     audio_dir: str = "audio"
     spelling_variants_path: str = "data/spelling_variants.csv"
@@ -138,13 +142,13 @@ class Settings:
 
     def voice_for(self, lang: str) -> str | None:
         """The YarnGPT voice for a language: VOICE_NAMES (a comma list like
-        `en=umar,pcm=idera`) first, then YARNGPT_VOICE_EN / YARNGPT_VOICE_PCM.
+        `en=umar,pcm=idera`) first, then YARNGPT_VOICE_EN / _PCM / _YO.
         None means the provider's default."""
         for item in self.voice_names.split(","):
             key, _, value = item.partition("=")
             if key.strip() == lang and value.strip():
                 return value.strip()
-        return {"en": self.yarngpt_voice_en, "pcm": self.yarngpt_voice_pcm}.get(lang) or None
+        return {"en": self.yarngpt_voice_en, "pcm": self.yarngpt_voice_pcm, "yo": self.yarngpt_voice_yo}.get(lang) or None
 
     @property
     def stt_key(self) -> str:
