@@ -44,6 +44,17 @@ LINES: dict[str, dict[str, str]] = {
         "pcm": "How far, na Verity be this. Ask me how voting dey work: registration, PVC, election day.",
         "yo": "Ẹ n lẹ́, Verity ni orúkọ mi. Ẹ béèrè lọ́wọ́ mi nípa bí ìdìbò ṣe ń lọ: ìforúkọsílẹ̀, PVC, ọjọ́ ìdìbò.",
     },
+    # Replies to a message that is only thanks, or only "ok" (small_talk()).
+    "thanks": {
+        "en": "You're welcome. Ask me anything else about how voting works.",
+        "pcm": "No wahala. Ask me anything else about how voting dey work.",
+        "yo": "Kò tópẹ́. Ẹ lè béèrè ohunkóhun míì nípa bí ìdìbò ṣe ń lọ.",
+    },
+    "ok": {
+        "en": "Alright. Ask me anything else about how voting works.",
+        "pcm": "Okay. Ask me anything else about how voting dey work.",
+        "yo": "Ó dáa. Ẹ lè béèrè ohunkóhun míì nípa bí ìdìbò ṣe ń lọ.",
+    },
     "one_question": {
         "en": "Ask one question at a time for the best answer.",
         "pcm": "Ask one question at a time make I fit answer you well.",
@@ -133,6 +144,46 @@ YORUBA_GREETINGS = frozenset(
     }
 )
 GREETINGS = GREETINGS | YORUBA_GREETINGS
+
+# Small talk: a message made only of these words gets a fixed line, not a card, so
+# "hello hi", "hi Verity, how are you?" and "ok thanks" are understood. A message
+# needs at least one "core" word; the others may only appear around it, so a real
+# question ("how do I vote?") never counts. Words are normalised (no tone marks).
+_PIDGIN_WORDS = {"far", "howfar", "wetin", "dey", "tanks", "tank", "wahala"}
+_YORUBA_WORDS = {"bawo", "kaaro", "ekaaro", "kaasan", "ekaasan", "kaale", "ekaale", "aaro", "osan",
+                 "irole", "ale", "nle", "enle", "ese", "se"}
+_GREET_CORE = {"how", "hi", "hello", "hey", "hy", "helo", "hiya", "howdy", "morning", "afternoon", "evening",
+               "howfar", "far", "sannu", "ndewo", "kedu", "bawo", "kaaro", "ekaaro", "kaasan", "ekaasan",
+               "kaale", "ekaale", "aaro", "osan", "irole", "ale", "nle", "enle"}
+_GREET_OTHER = {"good", "are", "you", "u", "ya", "doing", "is", "it", "going", "there", "verity",
+                "dey", "wetin", "now", "na", "ni", "e", "ku", "n", "o", "oh", "sir", "ma", "dear", "bot",
+                "everyone", "all", "today", "body"}
+_THANKS_CORE = {"thanks", "thank", "thx", "tnx", "tanks", "tank", "ese", "se"}
+_OK_CORE = {"ok", "okay", "alright", "noted", "cool", "k", "kk"}
+_THANKS_OTHER = {"you", "u", "so", "much", "very", "a", "lot", "verity", "o", "oh", "sir", "ma", "e",
+                 "dear", "bro", "no", "wahala", "for", "the", "info", "information", "help"}
+SMALL_TALK_MAX_WORDS = 8
+
+
+def small_talk(norm: str) -> tuple[str, str | None] | None:
+    """("intro" | "thanks" | "ok", language or None) for a greeting, thanks or "ok"
+    made only of small-talk words; None for anything else (a real question)."""
+    words = norm.split()
+    if not words or len(words) > SMALL_TALK_MAX_WORDS:
+        return None
+    lang = "pcm" if _PIDGIN_WORDS & set(words) else ("yo" if _YORUBA_WORDS & set(words) else None)
+    if norm in GREETINGS:
+        return "intro", ("pcm" if norm in PIDGIN_GREETINGS else ("yo" if norm in YORUBA_GREETINGS else lang))
+    vocab = _GREET_CORE | _GREET_OTHER | _THANKS_CORE | _OK_CORE | _THANKS_OTHER
+    if not all(w in vocab for w in words):
+        return None
+    if any(w in _THANKS_CORE for w in words):
+        return "thanks", lang
+    if any(w in _GREET_CORE for w in words):
+        return "intro", lang
+    if any(w in _OK_CORE for w in words) and all(w in _OK_CORE | _THANKS_OTHER for w in words):
+        return "ok", lang
+    return None
 
 # The languages a voter can pick (WhatsApp buttons, "reply 1, 2 or 3", the phone keypad).
 # A language's number is its place here and never changes, so "3" always means Yoruba;
