@@ -14,7 +14,7 @@ from engine.log import RequestLog
 from engine.match import Matcher, build_matcher
 from engine.normalize import load_variants, normalize
 from engine.reply import Reply, audio_path_for, decide, system_reply
-from engine.system_lines import GREETINGS, PIDGIN_GREETINGS, YORUBA_GREETINGS, language_options, language_question, line
+from engine.system_lines import language_options, language_question, line, small_talk
 from engine import speech
 from engine import langid, triage
 from engine.langid import LanguageDetector, load_detector
@@ -115,7 +115,7 @@ class Verity:
         self, text: str, lang: str | None, lang_hint: str | None, channel: str, forwarded: bool
     ) -> Reply:
         """_answer, with the language detector choosing the language when none is given."""
-        if lang is None and normalize(text, self._engine.variants) not in GREETINGS:
+        if lang is None and small_talk(normalize(text, self._engine.variants)) is None:
             chosen = self.detect_language(text, lang_hint)
             if chosen == "ask":
                 return self._language_check(lang_hint or "en")
@@ -127,9 +127,10 @@ class Verity:
         if lang is not None and lang not in engine.store.languages():
             return self._not_live(lang)
         norm = normalize(text, engine.variants)
-        if norm in GREETINGS:
-            greet_lang = self._greeting_lang(norm, lang)
-            return system_reply("intro", greet_lang, refused=False)
+        chat = small_talk(norm)
+        if chat is not None:
+            key, chat_lang = chat
+            return system_reply(key, self._small_talk_lang(chat_lang, lang), refused=False)
         match = engine.matcher.best(text, lang=lang, langs=langs)
         if forwarded:
             # Forwards and tags first go through the rumour sorter. An event claim (or
@@ -162,13 +163,9 @@ class Verity:
         return system_reply("language_not_live", "en", language=lang,
                             options=language_options(self.live_languages()))
 
-    def _greeting_lang(self, norm: str, lang: str | None) -> str:
-        """The language of the intro: the given one, else the greeting's, if it is live."""
-        if lang is None:
-            if norm in PIDGIN_GREETINGS:
-                lang = "pcm"
-            elif norm in YORUBA_GREETINGS:
-                lang = "yo"
+    def _small_talk_lang(self, words_lang: str | None, lang: str | None) -> str:
+        """The language of a small-talk reply: the given one, else the words', if live."""
+        lang = lang or words_lang
         return lang if lang in ("pcm", "yo") and lang in self.live_languages() else "en"
 
     # -- audio -----------------------------------------------------------------
