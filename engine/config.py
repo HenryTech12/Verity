@@ -29,6 +29,7 @@ class Settings:
     stt_api_key: str = ""
     stt_model: str = ""
     stt_timeout: float = 20.0
+    whatsapp_max_age_seconds: int = 600
     twilio_auth_token: str = ""
     twilio_speech_language: str = "en-NG"
     twilio_say_language: str = "en-GB"
@@ -175,12 +176,20 @@ def _strip_comment(value: str) -> str:
     return value.strip()
 
 
+INT_SETTINGS = ("whatsapp_max_age_seconds",)
+
+
 def _coerce(name: str, value: str):
     if name in ("threshold", "lang_min", "stt_timeout"):
         try:
             return float(value)
         except ValueError as exc:
             raise ConfigError(f"{name.upper()} must be a number, got {value!r}") from exc
+    if name in INT_SETTINGS:
+        try:
+            return int(value)
+        except ValueError as exc:
+            raise ConfigError(f"{name.upper()} must be a whole number, got {value!r}") from exc
     if name == "include_drafts":
         return value.strip().lower() in ("1", "true", "yes", "on")
     return value

@@ -30,6 +30,15 @@ LINES: dict[str, dict[str, str]] = {
         "pcm": "Sorry, something no work well. Abeg try again later.",
     },
     "language_check": {"en": _LANGUAGE_CHECK, "pcm": _LANGUAGE_CHECK},
+    # Body of the English/Pidgin reply-button message (WhatsApp).
+    "language_check_buttons": {
+        "en": "English or Pidgin? Tap one.",
+        "pcm": "English or Pidgin? Tap one.",
+    },
+    "choice_expired": {
+        "en": "Please send your question again.",
+        "pcm": "Abeg send your question again.",
+    },
     "intro": {
         "en": "Hi, I'm Verity. Ask me how voting works: registration, PVC, voting day.",
         "pcm": "How far, na Verity be this. Ask me how voting dey work: registration, PVC, election day.",

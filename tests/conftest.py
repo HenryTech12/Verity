@@ -159,6 +159,10 @@ class FakeGraph:
         self.media: dict[str, tuple[bytes, str]] = {}
         self.fail_download = False
         self.fail_send = False
+        self.fail_typing = False
+        self.fail_buttons = False
+        self.read: list[str] = []
+        self.buttons: list[tuple[str, str, list]] = []
 
     def send_text(self, to, body):
         from channels.meta import GraphError
@@ -166,6 +170,22 @@ class FakeGraph:
         if self.fail_send:
             raise GraphError("send failed")
         self.texts.append((to, body))
+        return {"messages": [{"id": "wamid.out"}]}
+
+    def mark_read_typing(self, message_id):
+        from channels.meta import GraphError
+
+        if self.fail_typing:
+            raise GraphError("typing failed")
+        self.read.append(message_id)
+        return {"success": True}
+
+    def send_buttons(self, to, body, buttons):
+        from channels.meta import GraphError
+
+        if self.fail_buttons:
+            raise GraphError("buttons failed")
+        self.buttons.append((to, body, list(buttons)))
         return {"messages": [{"id": "wamid.out"}]}
 
     def upload_media(self, path, mime="audio/ogg"):
