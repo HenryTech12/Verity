@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from engine import LANGS, __version__
-from engine.cards import CardStore
+from engine.cards import NOT_OUR_AREA, CardStore
 from engine.config import Settings
 from engine.log import RequestLog
 from engine.match import Matcher, build_matcher
@@ -16,7 +16,7 @@ from engine.normalize import load_variants, normalize
 from engine.reply import Reply, audio_path_for, decide, system_reply
 from engine.system_lines import GREETINGS, PIDGIN_GREETINGS, line
 from engine import speech
-from engine import langid
+from engine import langid, triage
 from engine.langid import LanguageDetector, load_detector
 
 MAX_CHARS = 500
@@ -45,6 +45,7 @@ class Verity:
         self._lock = threading.Lock()
         self._engine = self._build()
         self.detector: LanguageDetector | None = load_detector(settings.langid_path)
+        self.sorter: triage.RumourSorter | None = triage.load_sorter(settings.triage_path)
 
     # -- loading -------------------------------------------------------------
 
@@ -61,7 +62,9 @@ class Verity:
             engine = self._build()
             self._engine = engine
             langid.clear_cache()
+            triage.clear_cache()
             self.detector = load_detector(self.settings.langid_path)
+            self.sorter = triage.load_sorter(self.settings.triage_path)
         return engine.store.live_count()
 
     @property
@@ -128,6 +131,13 @@ class Verity:
             greet_lang = "pcm" if (lang == "pcm" or (lang is None and norm in PIDGIN_GREETINGS)) else "en"
             return system_reply("intro", greet_lang, refused=False)
         match = engine.matcher.best(text, lang=lang, langs=langs)
+        if forwarded and self.sorter is not None:
+            # Forwards and tags first go through the rumour sorter. An event claim (or
+            # an unsure call) never reaches an answer card; the match only sets the language.
+            kind = triage.route(*self.sorter.classify(text))
+            if kind == triage.EVENT or (kind == triage.OFF_TOPIC and (match is None or match.card_id != NOT_OUR_AREA)):
+                return decide(None, engine.store, lang or (match.lang if match else None), forwarded,
+                              self.settings.threshold, self.settings.audio_dir)
         reply = decide(match, engine.store, lang, forwarded, self.settings.threshold, self.settings.audio_dir)
         if reply.type in ("answer", "rumour") and text.count("?") >= 2:
             reply.text = f"{reply.text} {line('one_question', reply.lang)}"

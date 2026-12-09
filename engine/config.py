@@ -41,6 +41,7 @@ class Settings:
     spelling_variants_path: str = "data/spelling_variants.csv"
     matcher: str = "tfidf"
     langid_model: str = "models/langid.joblib"
+    triage_model: str = "models/rumour_sorter.joblib"
     threshold: float | None = None
     lang_min: float | None = None
     include_drafts: bool = False
@@ -104,6 +105,12 @@ class Settings:
     def langid_path(self) -> str | None:
         """The language detector's model file, or None when LANGID_MODEL=off."""
         value = self.langid_model.strip()
+        return None if value.lower() in ("", "off", "none") else value
+
+    @property
+    def triage_path(self) -> str | None:
+        """The rumour sorter's model file, or None when TRIAGE_MODEL=off."""
+        value = self.triage_model.strip()
         return None if value.lower() in ("", "off", "none") else value
 
     @property
