@@ -98,7 +98,13 @@ def test_without_yoruba_cards_yoruba_is_not_live(verity):
     assert verity.live_languages() == ["en", "pcm"]
     r = verity.ask("Ṣé mo lè dìbò láìní PVC?", lang="yo")
     assert r.type == "info" and r.text == "Verity is still learning Yoruba. For now, please ask in English or Pidgin."
-    assert verity.ask("bawo ni").text == line("intro", "en")
+    # A Yoruba greeting says Yoruba isn't live yet, rather than an English intro.
+    for greeting in ("bawo ni", "Ẹ kú àárọ̀"):
+        r = verity.ask(greeting)
+        assert r.type == "info" and r.text == "Verity is still learning Yoruba. For now, please ask in English or Pidgin."
+    # Once a language is chosen, or for a Yoruba thank-you, nothing changes.
+    assert verity.ask("bawo ni", lang="en").text == line("intro", "en")
+    assert verity.ask("Ẹ ṣé").text == line("thanks", "en")
 
 
 def test_yoruba_cards_answer_in_yoruba(yo_verity):

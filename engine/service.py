@@ -190,6 +190,10 @@ class Verity:
         chat = small_talk(norm)
         if chat is not None:
             key, chat_lang = chat
+            if key == "intro" and lang is None and chat_lang is not None and chat_lang not in self.live_languages():
+                # "Bawo ni" while Yoruba isn't live: say so (in English, which needs no
+                # review) rather than an English intro that looks like it wasn't understood.
+                return self._not_live(chat_lang)
             return system_reply(key, self._small_talk_lang(chat_lang, lang), refused=False)
         # The free checks are done: from here the router may be asked (ROUTER=groq).
         labels = turn.labels() if turn else None
@@ -217,10 +221,16 @@ class Verity:
             return decide(None, engine.store, refuse_lang, forwarded,
                           self.settings.threshold, self.settings.audio_dir)
         reply = decide(match, engine.store, lang, forwarded, self.settings.threshold, self.settings.audio_dir)
-        if turn is not None and match is not None and reply.type != "cant_confirm":
-            turn.matched_via = "original"
-        if reply.type == "cant_confirm" and labels is not None:
+        if reply.type == "not_our_area" and labels is not None and labels.kind == "question":
+            # The original text landed on the partisan card (C-001), but the labels say it's an
+            # ordinary question ("When is election" matching "Who go win election?"). Don't
+            # call it partisan: try pass 2, else C-000. Only a "partisan" label gives C-001.
+            reply = self._after_pass_one(labels, lang, match, forwarded, turn) or decide(
+                None, engine.store, refuse_lang, forwarded, self.settings.threshold, self.settings.audio_dir)
+        elif reply.type == "cant_confirm" and labels is not None:
             reply = self._after_pass_one(labels, lang, match, forwarded, turn) or reply
+        elif turn is not None and match is not None and reply.type != "cant_confirm":
+            turn.matched_via = "original"
         if reply.type in ("answer", "rumour") and text.count("?") >= 2:
             reply.text = f"{reply.text} {line('one_question', reply.lang)}"
         return reply
