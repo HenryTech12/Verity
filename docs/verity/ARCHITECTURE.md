@@ -69,7 +69,8 @@ flowchart LR
    through the rumour sorter: an event claim (or an unsure call, below 0.6) gets C-000; an
    off-topic or partisan message gets C-001 only if the match is C-001, else C-000; a
    process question gets the matched card with the rumour prefix. With no model file,
-   forwarded messages keep the rumour prefix on the matched card.
+   every forwarded message is treated as an event claim and gets C-000 (the plan's
+   fallback, "treat forwards as event claims"); `/v1/health` shows `models.rumour_sorter`.
 5. **Decide:** below THRESHOLD gives C-000; C-001 gives the partisan refusal; otherwise the
    card's answer plus "Source: title, section." (with the rumour prefix for forwarded messages).
 6. **Output:** text, plus the card's audio clip for voice questions; on the phone, the clip

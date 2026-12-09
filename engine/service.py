@@ -131,10 +131,15 @@ class Verity:
             greet_lang = "pcm" if (lang == "pcm" or (lang is None and norm in PIDGIN_GREETINGS)) else "en"
             return system_reply("intro", greet_lang, refused=False)
         match = engine.matcher.best(text, lang=lang, langs=langs)
-        if forwarded and self.sorter is not None:
+        if forwarded:
             # Forwards and tags first go through the rumour sorter. An event claim (or
             # an unsure call) never reaches an answer card; the match only sets the language.
-            kind = triage.route(*self.sorter.classify(text))
+            # Without a model file the fallback is the spec's: "treat forwards as event
+            # claims", so every forward gets C-000 until the sorter ships.
+            if self.sorter is None:
+                kind = triage.EVENT
+            else:
+                kind = triage.route(*self.sorter.classify(text))
             if kind == triage.EVENT or (kind == triage.OFF_TOPIC and (match is None or match.card_id != NOT_OUR_AREA)):
                 return decide(None, engine.store, lang or (match.lang if match else None), forwarded,
                               self.settings.threshold, self.settings.audio_dir)
@@ -213,6 +218,10 @@ class Verity:
             "audio_missing": missing,
             "languages": store.languages(),
             "include_drafts": store.include_drafts,
+            "models": {
+                "language_detector": self.detector is not None,
+                "rumour_sorter": self.sorter is not None,
+            },
         }
 
     def _log(self, channel: str, lang: str | None, reply: Reply | None, t0: float, error: str | None = None) -> None:
