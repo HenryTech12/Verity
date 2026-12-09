@@ -3,8 +3,8 @@
     detect(text) -> (lang, confidence)
 
 Character 1-5-gram TF-IDF with logistic regression, trained by
-training/train_langid.py on FLORES-200, Eng-PidginEdu, the organisers' FAQ and
-our own cards, and saved as models/langid.joblib. It only says which language
+training/train_langid.py on Eng-PidginEdu, Wikipedia (Yoruba, Hausa, Igbo), the
+organisers' FAQ and our own cards (FLORES+ is used only to test it), and saved as models/langid.joblib. It only says which language
 a message is in; it never writes anything a user sees.
 
 Fallback: when the model file is missing (or fails to load), detect() returns
