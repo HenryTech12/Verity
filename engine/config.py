@@ -25,6 +25,11 @@ class Settings:
     whatsapp_phone_number_id: str = ""
     ig_user_id: str = ""
     ig_token: str = ""
+    ig_api_host: str = "graph.instagram.com"
+    ig_app_secret: str = ""
+    ig_handle: str = ""
+    ig_poll_seconds: int = 60
+    ig_max_posts: int = 10
     stt_provider: str = ""
     stt_api_key: str = ""
     stt_model: str = ""
@@ -151,6 +156,15 @@ class Settings:
         return self.voice_api_key or (self.yarngpt_api_key if self.voice_provider == "yarngpt" else "")
 
     @property
+    def instagram_enabled(self) -> bool:
+        return bool(self.ig_user_id and self.ig_token)
+
+    @property
+    def ig_webhook_secret(self) -> str:
+        """Instagram Login apps may sign with the Instagram app secret; else the Meta one."""
+        return self.ig_app_secret or self.meta_app_secret
+
+    @property
     def phone_enabled(self) -> bool:
         return bool(self.twilio_auth_token)
 
@@ -176,7 +190,7 @@ def _strip_comment(value: str) -> str:
     return value.strip()
 
 
-INT_SETTINGS = ("whatsapp_max_age_seconds",)
+INT_SETTINGS = ("whatsapp_max_age_seconds", "ig_poll_seconds", "ig_max_posts")
 
 
 def _coerce(name: str, value: str):
