@@ -152,6 +152,11 @@ class GraphClient(MetaHTTP):
         }
         return self._request("POST", self._messages_path, json=payload).json()
 
+    def phone_info(self) -> dict:
+        """The business number's display number and verified name (token check)."""
+        params = {"fields": "display_phone_number,verified_name"}
+        return self._request("GET", f"/{self.settings.whatsapp_phone_number_id}", params=params).json()
+
     def mark_read_typing(self, message_id: str) -> dict:
         """Blue ticks plus "typing…" (dismissed when we reply, or after 25 s).
         https://developers.facebook.com/documentation/business-messaging/whatsapp/typing-indicators/"""

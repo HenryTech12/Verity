@@ -10,6 +10,8 @@ selecting a human-checked answer card. Every channel calls the same pipeline
 flowchart LR
   P[Caller on any phone] --> TW[Twilio Voice<br/>speech recognition] --> PH[channels/phone.py]
   W[WhatsApp user] --> META[Meta Cloud API] --> WA[channels/whatsapp.py]
+  IGU[Instagram comment or mention] --> IGAPI[Instagram API<br/>poll + webhook] --> IG[channels/instagram.py]
+  IG --> S
   B[Web page] --> API[engine/api.py]
   PH --> S[Verity service]
   WA --> S
@@ -48,6 +50,7 @@ flowchart LR
 | `engine/api.py` | HTTP API, webhooks, static web page | FastAPI | Henry |
 | `channels/whatsapp.py`, `channels/meta.py` | WhatsApp webhook, dedup, rate limit, replies | FastAPI, httpx | Henry |
 | `channels/phone.py` | Twilio call flow (TwiML), signature check, audio | FastAPI | Henry |
+| `channels/instagram.py`, `channels/instagram_api.py` | Instagram: comment poller, mentions/comments webhook, ID-only seen store | FastAPI, httpx, SQLite | Henry |
 | `channels/web/` | Web demo | HTML/JS | Yusuf |
 | `eval/` | Held-out test set and evaluation script | Python | Muiz |
 | `audio/` | Card clips | Ogg Opus | Muiz |
