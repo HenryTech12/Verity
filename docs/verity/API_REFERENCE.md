@@ -125,6 +125,13 @@ No secrets.
 | `GET /webhooks/phone/audio/{card_id}/{lang}.mp3` | Twilio `<Play>` | Card clip as MP3 |
 | `GET /webhooks/phone/tts/{key}.mp3` | Twilio `<Play>` | YarnGPT-voiced line, cached in memory |
 
+### Privacy policy
+
+`GET /privacy` serves the privacy policy as HTML (for Meta's App settings > Basic > Privacy Policy URL).
+It names the speech providers from `STT_PROVIDER` and `VOICE_PROVIDER` and, if set, the contact in
+`PRIVACY_CONTACT`. `GET /data-deletion` redirects to its "Deleting your data" section (for Meta's
+User data deletion field).
+
 ### Web page
 
 `GET /web/` serves the demo page from `WEB_DIR`, if that folder exists.
@@ -149,3 +156,4 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 | 0.2.0 | 2026-12-09 | Phone: keypad language choice, 3-question limit, replay menu |
 | 0.3.0 | 2026-12-09 | WhatsApp buttons and typing indicator; Instagram webhook; `channels` in health |
 | 0.3.1 | 2026-12-09 | Without the rumour sorter model, forwards get C-000; `models` in health |
+| 0.3.2 | 2026-12-09 | `GET /privacy` privacy policy and `GET /data-deletion`; `PRIVACY_CONTACT` |

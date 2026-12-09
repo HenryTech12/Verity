@@ -174,6 +174,14 @@ Webhooks are signed with `META_APP_SECRET`. Meta only sends them to people witho
 
 `python scripts/fake_meta_webhook.py` sends correctly signed sample webhooks (WhatsApp text, forwarded text, button reply, Instagram comment and mention) to the local server. Real voice notes still need a phone.
 
+### 6. Publishing the Meta app
+
+While the Meta app is unpublished, Meta only delivers the dashboard's **Test** webhooks, not real messages, even from admins and testers. To publish, App settings > Basic needs:
+
+- **Privacy Policy URL:** `$PUBLIC_BASE_URL/privacy`. The page is served by the app (`engine/privacy.html`) and names the speech providers from `STT_PROVIDER` and `VOICE_PROVIDER`. Set `PRIVACY_CONTACT` (an email address) to show a contact line.
+- **User data deletion:** choose "Data deletion instructions URL" and enter `$PUBLIC_BASE_URL/data-deletion`.
+- An app icon (1024 x 1024) and a category.
+
 ## Phone line setup (Twilio)
 
 1. In the Twilio console, buy or choose a voice-capable number, and copy your account's **Auth Token**.

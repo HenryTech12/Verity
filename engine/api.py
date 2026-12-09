@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hmac
+import html
 import sys
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -12,7 +13,7 @@ from typing import Literal, Optional
 from fastapi import FastAPI, File, Form, Header, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -53,6 +54,38 @@ def error_response(code: str, message: str | None = None) -> JSONResponse:
 
 
 _LINE_CODES = {"invalid_input", "audio_too_long", "unsupported_audio", "speech_failed", "rate_limited", "internal"}
+
+
+PRIVACY_TEMPLATE = Path(__file__).with_name("privacy.html")
+PRIVACY_UPDATED = "9 December 2026"
+SPEECH_NAMES = {"yarngpt": "YarnGPT", "deepgram": "Deepgram"}
+
+
+def privacy_page(settings: Settings) -> str:
+    """The privacy policy, filled in from settings (speech providers and contact)."""
+    stt = settings.stt_provider.strip().lower()
+    voice = settings.voice_provider.strip().lower()
+    jobs: dict[str, list[str]] = {}
+    if stt:
+        jobs.setdefault(stt, []).append("turns voice notes into text")
+    if voice:
+        jobs.setdefault(voice, []).append("reads answers aloud")
+    speech = "".join(
+        f"  <li><strong>{html.escape(SPEECH_NAMES.get(name, name))}</strong> {' and '.join(what)}.</li>\n"
+        for name, what in jobs.items()
+    )
+    contact = settings.privacy_contact.strip()
+    contact_html = (
+        f'<p>Questions about this policy: <a href="mailto:{html.escape(contact)}">{html.escape(contact)}</a></p>\n'
+        if "@" in contact and " " not in contact
+        else (f"<p>Questions about this policy: {html.escape(contact)}</p>\n" if contact else "")
+    )
+    return (
+        PRIVACY_TEMPLATE.read_text(encoding="utf-8")
+        .replace("{{UPDATED}}", PRIVACY_UPDATED)
+        .replace("{{SPEECH}}\n", speech)
+        .replace("{{CONTACT}}\n", contact_html)
+    )
 
 
 def create_app(
@@ -143,6 +176,14 @@ def create_app(
         except CardError as exc:
             return error_response("invalid_cards", str(exc))
         return {"cards_live": count}
+
+    @app.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
+    def privacy():
+        return HTMLResponse(privacy_page(settings))
+
+    @app.get("/data-deletion", include_in_schema=False)
+    def data_deletion():
+        return RedirectResponse("/privacy#data-deletion", status_code=307)
 
     @app.get("/v1/health")
     def health():
