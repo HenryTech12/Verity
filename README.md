@@ -146,7 +146,14 @@ Voice notes need `STT_PROVIDER` (and its key) set; until Muiz picks a provider t
 3. In the number's *Voice configuration*, set "A call comes in" to **Webhook**, `https://<tunnel or server>/webhooks/phone/voice`, **HTTP POST**.
 4. Call the number.
 
-The caller hears the intro, asks a question, and hears the card's recorded clip (converted to MP3, because Twilio can't play Ogg) or, if there is no clip, Twilio reads the card text aloud. They can ask up to 5 questions per call. Speech recognition is Twilio's own (`TWILIO_SPEECH_LANGUAGE`, default `en-NG`), so no recording is made; English and Pidgin are told apart by the matcher. The caller's number is never read or stored.
+The call goes:
+
+1. **Greeting:** "Welcome to Verity. For English, press 1. For Pidgin, press 2." No key: it repeats once, then uses English.
+2. **Ask:** "Please ask your question now." Speech recognition is Twilio's own (`TWILIO_SPEECH_LANGUAGE`, default `en-NG`), so no recording is made.
+3. **Answer:** the card's recorded clip (converted to MP3, because Twilio can't play Ogg) or, with no clip, its text spoken aloud, in the language chosen at step 1. Nothing heard: "Sorry, I didn't hear a question" and one more try, then goodbye.
+4. **Menu:** "Press 1 to hear it again, 2 to ask another question, or hang up." Up to 3 questions per call; after the third, only "hear it again" is offered. No key: "Thank you for calling Verity" and the call ends.
+
+The call's state (language, question count) travels in Twilio's action URLs; nothing is stored. The caller's number is never read or stored. Prompts are played from `audio/prompts/<key>.<lang>.ogg` when those recordings exist (keys: `phone_greeting`, `phone_ask`, `phone_not_heard`, `phone_menu`, `phone_menu_last`, `phone_goodbye`), otherwise spoken. The Pidgin prompts in `engine/system_lines.py` are drafts for a native speaker to check.
 
 Check before relying on it: that `en-NG` speech recognition and the `TWILIO_SAY_LANGUAGE` voice are available on your account, and whether Twilio offers a Nigerian number (callers dialling a foreign number pay international rates).
 

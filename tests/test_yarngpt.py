@@ -221,7 +221,7 @@ def tts_phone(verity, settings):
 
 def test_phone_lines_voiced_by_yarngpt(tts_phone):
     phone, tts = tts_phone
-    root = ET.fromstring(phone.answer("I fit vote if I no get PVC", 0, "https://v.example"))
+    root = ET.fromstring(phone.answer("I fit vote if I no get PVC", 0, "https://v.example", lang="pcm"))
     play = root[0]
     assert play.tag == "Play" and play.text.startswith("https://v.example/webhooks/phone/tts/")
     key = play.text.rsplit("/", 1)[1].removesuffix(".mp3")
@@ -229,7 +229,7 @@ def test_phone_lines_voiced_by_yarngpt(tts_phone):
     assert tts.calls[0][1] == "idera"  # Pidgin answer uses the Pidgin voice
     assert root.find("Gather").find("Play") is not None
     n = len(tts.calls)
-    phone.answer("I fit vote if I no get PVC", 0, "https://v.example")
+    phone.answer("I fit vote if I no get PVC", 0, "https://v.example", lang="pcm")
     assert len(tts.calls) == n  # cached, not synthesised again
 
 
@@ -257,7 +257,7 @@ def test_phone_tts_route(settings, verity):
         url = ET.fromstring(xml).find("Gather").find("Play").text
         r = c.get(url.replace("http://testserver", ""))
         assert r.status_code == 200 and r.headers["content-type"] == "audio/mpeg"
-        assert r.content.startswith(b"ID3Hi, I'm Verity")
+        assert r.content.startswith(b"ID3Welcome to Verity")
         assert c.get("/webhooks/phone/tts/" + "0" * 32 + ".mp3").status_code == 404
 
 

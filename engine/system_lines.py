@@ -51,17 +51,30 @@ LINES: dict[str, dict[str, str]] = {
         "pcm": "See wetin INEC official guide talk:",
     },
     "source_label": {"en": "Source:", "pcm": "Source:"},
-    "phone_not_heard": {
-        "en": "Sorry, I couldn't hear that. Please ask your question again.",
-        "pcm": "Sorry, I no hear am well. Abeg ask your question again.",
+    # Phone prompts (Technical spec, "Phone line in detail"). Pre-recorded clips in
+    # audio/prompts/<key>.<lang>.ogg are played instead when they exist.
+    "phone_greeting": {
+        "en": "Welcome to Verity. For English, press 1. For Pidgin, press 2.",
     },
-    "phone_ask_again": {
-        "en": "You can ask another question now, or hang up.",
-        "pcm": "You fit ask another question now, or drop the call.",
+    "phone_ask": {
+        "en": "Please ask your question now.",
+        "pcm": "Abeg ask your question now.",
+    },
+    "phone_not_heard": {
+        "en": "Sorry, I didn't hear a question.",
+        "pcm": "Sorry, I no hear any question.",
+    },
+    "phone_menu": {
+        "en": "Press 1 to hear it again, 2 to ask another question, or hang up.",
+        "pcm": "Press 1 make you hear am again, press 2 to ask another question, or drop the call.",
+    },
+    "phone_menu_last": {
+        "en": "Press 1 to hear it again, or hang up.",
+        "pcm": "Press 1 make you hear am again, or drop the call.",
     },
     "phone_goodbye": {
-        "en": "Thank you for calling Verity. Goodbye.",
-        "pcm": "Thank you say you call Verity. Bye bye.",
+        "en": "Thank you for calling Verity.",
+        "pcm": "Thank you say you call Verity.",
     },
     "rate_limited": {
         "en": "Too many messages. Please wait a minute and try again.",

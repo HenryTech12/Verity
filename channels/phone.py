@@ -1,19 +1,27 @@
-"""Phone line over Twilio Voice.
+"""Phone line over Twilio Voice (Technical spec, "Phone line in detail").
 
-Call flow (all TwiML, no state stored on our side):
-  1. POST /webhooks/phone/voice   greet the caller and <Gather input="speech">.
-  2. POST /webhooks/phone/answer  Twilio sends the transcript (SpeechResult). Verity
-     picks a card; we <Play> its recorded clip, or <Say> the card text if there is
-     no clip. Then we gather another question, up to MAX_QUESTIONS per call.
-  3. GET  /webhooks/phone/audio/{card_id}/{lang}.mp3   the card clip as MP3,
-     because Twilio <Play> can't play Ogg Opus.
+Call flow, one TwiML step per webhook. The call's state travels in the action
+URLs (language, questions answered, misses); nothing is stored on our side, and
+the caller's number (From/Caller) is never read, logged or stored.
 
-Speech recognition is Twilio's own (no recording is made). With
-VOICE_PROVIDER=yarngpt, every line Verity speaks (card text without a recorded
-clip, and the prompts) is voiced by YarnGPT in real time, cached in memory and
-played with <Play>; if YarnGPT fails, Twilio's own <Say> voice reads it instead. The caller's number
-(From/Caller) is never read, logged or stored. English and Pidgin are told apart
-by the matcher, the same way as for WhatsApp voice notes.
+  Greeting  POST /webhooks/phone/voice     "For English, press 1. For Pidgin, press 2."
+            No key within 8 s: repeat once, then use English.
+  Ask       POST /webhooks/phone/ask       "Please ask your question now." Twilio's own
+            speech recognition listens (no recording is made).
+  Answer    POST /webhooks/phone/answer    Twilio sends the transcript; Verity answers in
+            the chosen language: the card's recorded clip, or its text spoken aloud.
+            Nothing heard: "Sorry, I didn't hear a question." First time: back to Ask.
+            Second time: Goodbye.
+  Menu      (after every answer)           "Press 1 to hear it again, 2 to ask another
+            question, or hang up." No key within 8 s: Goodbye.
+            POST /webhooks/phone/menu      handles the key.
+  Goodbye   "Thank you for calling Verity." then hang up.
+
+At most MAX_QUESTIONS questions per call. Prompts are played from pre-recorded
+clips in audio/prompts/<key>.<lang>.ogg when they exist (converted to MP3,
+because Twilio <Play> can't play Ogg Opus); otherwise, with VOICE_PROVIDER=yarngpt,
+YarnGPT voices them in real time (cached in memory), and if that fails Twilio's
+<Say> reads them.
 
 TwiML verbs and attributes follow Twilio's Voice docs
 (https://www.twilio.com/docs/voice/twiml). Check them against Twilio's current
@@ -29,14 +37,21 @@ import shutil
 import subprocess
 import sys
 import threading
+from pathlib import Path
+from urllib.parse import urlencode
 from xml.sax.saxutils import escape, quoteattr
 
-from engine.reply import render
+from engine import LANGS
+from engine.cards import CANT_CONFIRM, NOT_OUR_AREA
+from engine.reply import card_reply, render
 from engine.service import InputError
 from engine.system_lines import line
 
-MAX_QUESTIONS = 5
-GATHER_TIMEOUT = 6  # seconds of silence before Twilio gives up waiting
+MAX_QUESTIONS = 3
+PHONE_LANGS = ("en", "pcm")
+KEY_TIMEOUT = 8  # seconds to wait for a key press
+GATHER_TIMEOUT = 6  # seconds of silence before Twilio stops listening for a question
+PROMPT_KEYS = ("phone_greeting", "phone_ask", "phone_not_heard", "phone_menu", "phone_menu_last", "phone_goodbye")
 MAX_SPEECH_CHARS = 500
 TTS_CACHE_SIZE = 500
 TTS_TIMEOUT = 8.0  # Twilio waits 15 s for TwiML; leave room for the rest
@@ -101,79 +116,161 @@ class PhoneHandler:
         with self._lock:
             return self._tts_cache.get(key)
 
-    def _gather(self, prompt: str, n: int, base_url: str = "", lang: str = "en") -> str:
+    def _prompt(self, key: str, lang: str, base_url: str) -> str:
+        """A phone prompt: its recorded clip if there is one, else spoken."""
+        if self._prompt_path(key, lang) is not None:
+            return f"<Play>{escape(base_url.rstrip('/'))}/webhooks/phone/prompt/{key}/{lang}.mp3</Play>"
+        return self._speak(line(key, lang), lang, base_url)
+
+    def _prompt_path(self, key: str, lang: str) -> Path | None:
+        if key not in PROMPT_KEYS or lang not in LANGS:
+            return None
+        path = Path(self.settings.audio_dir) / "prompts" / f"{key}.{lang}.ogg"
+        return path if path.is_file() else None
+
+    @staticmethod
+    def _url(path: str, **params) -> str:
+        return f"/webhooks/phone/{path}?{urlencode(params)}" if params else f"/webhooks/phone/{path}"
+
+    def _gather_keys(self, inner: str, action: str) -> str:
+        attrs = {"input": "dtmf", "numDigits": "1", "timeout": str(KEY_TIMEOUT), "action": action, "method": "POST"}
+        return f"<Gather {self._attrs(attrs)}>{inner}</Gather>"
+
+    def _gather_speech(self, inner: str, action: str) -> str:
         attrs = {
             "input": "speech",
             "language": self.settings.twilio_speech_language,
             "speechTimeout": "auto",
             "timeout": str(GATHER_TIMEOUT),
-            "action": f"/webhooks/phone/answer?n={n}",
+            "action": action,
             "method": "POST",
         }
-        attr_text = " ".join(f"{k}={quoteattr(v)}" for k, v in attrs.items())
-        return f"<Gather {attr_text}>{self._speak(prompt, lang, base_url)}</Gather>"
+        return f"<Gather {self._attrs(attrs)}>{inner}</Gather>"
+
+    @staticmethod
+    def _attrs(attrs: dict) -> str:
+        return " ".join(f"{k}={quoteattr(v)}" for k, v in attrs.items())
+
+    @staticmethod
+    def _redirect(url: str) -> str:
+        return f'<Redirect method="POST">{escape(url)}</Redirect>'
 
     @staticmethod
     def _response(*verbs: str) -> str:
         return '<?xml version="1.0" encoding="UTF-8"?><Response>' + "".join(verbs) + "</Response>"
 
     def _goodbye(self, lang: str = "en", base_url: str = "") -> list[str]:
-        return [self._speak(line("phone_goodbye", lang), lang, base_url), "<Hangup/>"]
+        return [self._prompt("phone_goodbye", lang, base_url), "<Hangup/>"]
 
     # -- call steps --------------------------------------------------------------
 
     def voice(self, retry: bool = False, base_url: str = "") -> str:
-        """Incoming call: greet and listen for a question."""
-        if retry:
-            return self._response(*self._goodbye(base_url=base_url))
+        """Greeting: choose the language with the keypad."""
+        fallback = self._url("ask", lang="en", n=0, miss=0) if retry else self._url("voice", retry=1)
         return self._response(
-            self._gather(line("intro", "en"), 0, base_url),
-            self._speak(line("phone_not_heard", "en"), "en", base_url),
-            '<Redirect method="POST">/webhooks/phone/voice?retry=1</Redirect>',
+            self._gather_keys(self._prompt("phone_greeting", "en", base_url), self._url("language", retry=int(retry))),
+            self._redirect(fallback),
         )
 
-    def answer(self, speech: str | None, n: int, base_url: str) -> str:
-        """Twilio sent what the caller said. Reply with a card, then listen again."""
-        n = max(0, n)
+    def language(self, digits: str | None, retry: bool, base_url: str = "") -> str:
+        """The key pressed at the greeting."""
+        choice = {"1": "en", "2": "pcm"}.get((digits or "").strip())
+        if choice is None:
+            return self.voice(retry=True, base_url=base_url) if not retry else self.ask("en", 0, 0, base_url)
+        return self.ask(choice, 0, 0, base_url)
+
+    def ask(self, lang: str, n: int, miss: int, base_url: str = "") -> str:
+        """Listen for one question."""
+        lang = lang if lang in PHONE_LANGS else "en"
+        action = self._url("answer", lang=lang, n=n, miss=miss)
+        return self._response(
+            self._gather_speech(self._prompt("phone_ask", lang, base_url), action),
+            self._redirect(action),  # nothing said: /answer with no SpeechResult
+        )
+
+    def answer(self, speech: str | None, n: int, base_url: str, lang: str = "en", miss: int = 0) -> str:
+        """Twilio sent what the caller said (or nothing). Answer, then offer the menu."""
+        lang = lang if lang in PHONE_LANGS else "en"
+        n, miss = max(0, n), max(0, miss)
         speech = (speech or "").strip()
         if not speech:
-            self.verity.log.log_request("phone", None, None, None, True, 0, error="speech_failed")
-            if n + 1 >= MAX_QUESTIONS:
-                return self._response(*self._goodbye(base_url=base_url))
+            self.verity.log.log_request("phone", lang, None, None, True, 0, error="speech_failed")
+            not_heard = self._prompt("phone_not_heard", lang, base_url)
+            if miss >= 1:
+                return self._response(not_heard, *self._goodbye(lang, base_url))
+            action = self._url("answer", lang=lang, n=n, miss=miss + 1)
             return self._response(
-                self._gather(line("phone_not_heard", "en"), n + 1, base_url),
-                *self._goodbye(base_url=base_url),
+                not_heard,
+                self._gather_speech(self._prompt("phone_ask", lang, base_url), action),
+                self._redirect(action),
             )
-        lang = "en"
         try:
-            reply = self.verity.ask(speech[:MAX_SPEECH_CHARS], lang=None, channel="phone")
-            lang = reply.lang if reply.lang in ("en", "pcm") else "en"
-            out = render(reply, "phone")
-            if out["audio_path"] and reply.card_id:
-                url = f"{base_url.rstrip('/')}/webhooks/phone/audio/{reply.card_id}/{reply.lang}.mp3"
-                spoken = f"<Play>{escape(url)}</Play>"
-            else:
-                spoken = self._speak(out["fallback_text"], lang, base_url)
+            reply = self.verity.ask(speech[:MAX_SPEECH_CHARS], lang=lang, channel="phone")
+            spoken = self._spoken_reply(reply, base_url)
+            ref = f"{reply.card_id}.{reply.lang}" if reply.card_id else ""
         except InputError as exc:
-            spoken = self._speak(line(exc.code, "en"), "en", base_url)
+            spoken, ref = self._speak(line(exc.code, lang), lang, base_url), ""
         except Exception as exc:  # noqa: BLE001 - Twilio must always get TwiML back
             print(f"phone: error answering: {type(exc).__name__}: {exc}", file=sys.stderr)
             return self._response(self._say(line("internal", "en")), "<Hangup/>")
-        if n + 1 >= MAX_QUESTIONS:
-            return self._response(spoken, *self._goodbye(lang, base_url))
-        return self._response(
-            spoken,
-            self._gather(line("phone_ask_again", lang), n + 1, base_url, lang),
-            *self._goodbye(lang, base_url),
-        )
+        return self._response(spoken, *self._menu(lang, n + 1, ref, base_url))
+
+    def menu(self, digits: str | None, lang: str, n: int, ref: str, base_url: str = "") -> str:
+        """The key pressed after an answer: 1 hear it again, 2 ask another question."""
+        lang = lang if lang in PHONE_LANGS else "en"
+        digit = (digits or "").strip()
+        if digit == "1":
+            replay = self._replay(ref, base_url)
+            if replay is not None:
+                return self._response(replay, *self._menu(lang, n, ref, base_url))
+            digit = "2"  # nothing to replay (a system line): ask again instead
+        if digit == "2" and n < MAX_QUESTIONS:
+            return self.ask(lang, n, 0, base_url)
+        if digit == "2":
+            return self._response(*self._goodbye(lang, base_url))
+        return self._response(*self._menu(lang, n, ref, base_url))
+
+    def _menu(self, lang: str, n: int, ref: str, base_url: str) -> list[str]:
+        key = "phone_menu" if n < MAX_QUESTIONS else "phone_menu_last"
+        action = self._url("menu", lang=lang, n=n, ref=ref)
+        return [self._gather_keys(self._prompt(key, lang, base_url), action), *self._goodbye(lang, base_url)]
+
+    def _spoken_reply(self, reply, base_url: str) -> str:
+        out = render(reply, "phone")
+        if out["audio_path"] and reply.card_id:
+            url = f"{base_url.rstrip('/')}/webhooks/phone/audio/{reply.card_id}/{reply.lang}.mp3"
+            return f"<Play>{escape(url)}</Play>"
+        speak_lang = reply.lang if reply.lang in PHONE_LANGS else "en"
+        return self._speak(out["fallback_text"], speak_lang, base_url)
+
+    def _replay(self, ref: str, base_url: str) -> str | None:
+        """Rebuild an answer from its card ID and language (no question text kept)."""
+        card_id, _, lang = (ref or "").partition(".")
+        store = self.verity.store
+        card = store.card(card_id)
+        if card is None or lang not in LANGS:
+            return None
+        found = store.entry_for(card_id, lang)
+        if found is None:
+            return None
+        used_lang, entry = found
+        rtype = {CANT_CONFIRM: "cant_confirm", NOT_OUR_AREA: "not_our_area"}.get(card_id, "answer")
+        reply = card_reply(card, used_lang, entry, rtype, self.verity.settings.audio_dir)
+        return self._spoken_reply(reply, base_url)
 
     # -- audio -------------------------------------------------------------------
 
     def audio_mp3(self, card_id: str, lang: str) -> bytes | None:
         """The card's clip converted to MP3 for Twilio <Play>, cached in memory."""
         path = self.verity.audio_file(card_id, lang)
-        if path is None:
-            return None
+        return None if path is None else self._mp3(path)
+
+    def prompt_mp3(self, key: str, lang: str) -> bytes | None:
+        """A recorded prompt converted to MP3. Only known prompt keys are served."""
+        path = self._prompt_path(key, lang)
+        return None if path is None else self._mp3(path)
+
+    def _mp3(self, path: Path) -> bytes | None:
         key = (str(path), path.stat().st_mtime)
         with self._lock:
             cached = self._mp3_cache.get(key)
@@ -247,10 +344,52 @@ def build_router(handler: PhoneHandler):
         ok, form = await _checked_form(request)
         if not ok:
             return _forbidden()
+        q = request.query_params
         xml = await run_in_threadpool(
-            handler.answer, form.get("SpeechResult"), _int(request.query_params.get("n")), _base_url(request)
+            handler.answer, form.get("SpeechResult"), _int(q.get("n")), _base_url(request),
+            q.get("lang", "en"), _int(q.get("miss")),
         )
         return _twiml(xml)
+
+    @router.post("/webhooks/phone/language")
+    async def language(request: Request):
+        ok, form = await _checked_form(request)
+        if not ok:
+            return _forbidden()
+        xml = await run_in_threadpool(
+            handler.language, form.get("Digits"), request.query_params.get("retry") == "1", _base_url(request)
+        )
+        return _twiml(xml)
+
+    @router.post("/webhooks/phone/ask")
+    async def ask(request: Request):
+        ok, _ = await _checked_form(request)
+        if not ok:
+            return _forbidden()
+        q = request.query_params
+        xml = await run_in_threadpool(
+            handler.ask, q.get("lang", "en"), _int(q.get("n")), _int(q.get("miss")), _base_url(request)
+        )
+        return _twiml(xml)
+
+    @router.post("/webhooks/phone/menu")
+    async def menu(request: Request):
+        ok, form = await _checked_form(request)
+        if not ok:
+            return _forbidden()
+        q = request.query_params
+        xml = await run_in_threadpool(
+            handler.menu, form.get("Digits"), q.get("lang", "en"), _int(q.get("n")), q.get("ref", ""),
+            _base_url(request),
+        )
+        return _twiml(xml)
+
+    @router.get("/webhooks/phone/prompt/{key}/{lang}.mp3")
+    def prompt(key: str, lang: str):
+        data = handler.prompt_mp3(key, lang)
+        if data is None:
+            return JSONResponse(status_code=404, content={"error": {"code": "not_found", "message": "No such prompt."}})
+        return Response(content=data, media_type="audio/mpeg")
 
     @router.get("/webhooks/phone/tts/{key}.mp3")
     def tts(key: str):
