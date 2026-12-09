@@ -66,3 +66,25 @@ def test_whatsapp_enabled():
     assert Settings(**full).whatsapp_enabled
     full["whatsapp_token"] = ""
     assert not Settings(**full).whatsapp_enabled
+
+
+def test_router_settings(tmp_path, monkeypatch):
+    for name in ("ROUTER", "GROQ_API_KEY", "GROQ_MODEL", "ROUTER_TIMEOUT", "GROQ_ZDR", "ROUTER_CLEAN_THRESHOLD"):
+        monkeypatch.delenv(name, raising=False)
+    s = Settings.from_env(env_file=None)
+    assert (s.router, s.router_timeout, s.groq_zdr, s.router_on) == ("off", 2.0, False, False)
+    base = dict(threshold=0.3)
+    Settings(**base).require_engine()
+    with pytest.raises(ConfigError, match="ROUTER must be"):
+        Settings(router="openai", **base).require_engine()
+    with pytest.raises(ConfigError, match="GROQ_API_KEY") as err:
+        Settings(router="groq", **base).require_engine()
+    assert "GROQ_MODEL" in str(err.value)
+    with pytest.raises(ConfigError, match="ROUTER_TIMEOUT"):
+        Settings(router="groq", groq_api_key="k", groq_model="m", router_timeout=0, **base).require_engine()
+    Settings(router="groq", groq_api_key="k", groq_model="m", **base).require_engine()
+    env = tmp_path / ".env"
+    env.write_text("ROUTER=Groq\nGROQ_ZDR=true\nROUTER_TIMEOUT=1.5\nROUTER_CLEAN_THRESHOLD=0.4\n")
+    s = Settings.from_env(env_file=env)
+    assert (s.router, s.groq_zdr, s.router_timeout, s.clean_threshold) == ("groq", True, 1.5, 0.4)
+    assert Settings(threshold=0.3).clean_threshold == 0.3

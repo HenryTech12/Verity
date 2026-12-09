@@ -61,6 +61,27 @@ PRIVACY_UPDATED = "9 December 2026"
 SPEECH_NAMES = {"yarngpt": "YarnGPT", "deepgram": "Deepgram"}
 
 
+# What the privacy page says about Groq comes from Groq's own pages, which must be
+# checked again before ROUTER=groq goes live (they couldn't be opened from the build sandbox;
+# this wording follows search results quoting them, December 2026):
+# - https://console.groq.com/docs/your-data: inference data isn't kept by default, except
+#   logs kept for up to 30 days for reliability and abuse monitoring; Zero Data Retention
+#   (Data Controls settings) stops that.
+# - https://console.groq.com/docs/legal/services-agreement and https://trust.groq.com/faq:
+#   Groq does not use customer data to train models.
+GROQ_LINE = (
+    "  <li><strong>Groq</strong> receives the text of your question (typed, or turned into text from a\n"
+    "    voice note or a call) only to label it: what kind of message it is, its topic and its language.\n"
+    "    Verity uses the labels to pick a checked answer; Groq never writes the answers, and Verity's log\n"
+    "    keeps only the labels, never your words. Groq's terms say it does not use this data to train\n"
+    "    models. {retention}</li>\n"
+)
+GROQ_RETENTION = {
+    True: "Zero Data Retention is switched on for Verity, so Groq does not keep it.",
+    False: "Groq may keep it for up to 30 days for reliability and abuse monitoring.",
+}
+
+
 def privacy_page(settings: Settings) -> str:
     """The privacy policy, filled in from settings (speech providers and contact)."""
     stt = settings.stt_provider.strip().lower()
@@ -84,6 +105,7 @@ def privacy_page(settings: Settings) -> str:
         PRIVACY_TEMPLATE.read_text(encoding="utf-8")
         .replace("{{UPDATED}}", PRIVACY_UPDATED)
         .replace("{{SPEECH}}\n", speech)
+        .replace("{{GROQ}}\n", GROQ_LINE.format(retention=GROQ_RETENTION[settings.groq_zdr]) if settings.router_on else "")
         .replace("{{CONTACT}}\n", contact_html)
     )
 

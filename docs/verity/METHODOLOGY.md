@@ -106,6 +106,17 @@ See [EVALUATION_REPORT.md](EVALUATION_REPORT.md). In short:
 ## 8. Tools
 
 Python 3.11+, FastAPI, scikit-learn (TF-IDF), SQLite (request log), ffmpeg; Meta WhatsApp
-Cloud API, Twilio Voice, YarnGPT and Deepgram APIs. No large language model is used to
-answer questions. Parts of the code were drafted with an AI coding assistant and reviewed,
+Cloud API, Twilio Voice, YarnGPT and Deepgram APIs, and (only when `ROUTER=groq`) Groq.
+No large language model is used to answer questions. The optional Groq router (off by
+default) asks an LLM for fixed labels only: the kind of message (question, partisan, event
+claim, small talk, off topic), its area (one of the eight card topics), its language,
+whether it holds two questions, and a plain English version used only as a search query.
+Verity uses the labels to choose a checked card, C-000 or C-001; the LLM never writes text a
+voter sees. The original text is always matched first, as without the router; the plain
+English version is tried only when that fails, and its card must be in the labelled area.
+A "partisan" label gives C-001 and an "event claim" label gives C-000, for typed messages
+as well as forwards. If Groq is slow (over 2 seconds, retries included), down, rate-limited
+or returns anything other than valid labels, Verity takes exactly the path it takes with the
+router off. The router goes on for Demo Day only if it passes the comparison in
+`eval/ROUTER_COMPARISON.md`. Parts of the code were drafted with an AI coding assistant and reviewed,
 run and tested by the team (see the README's "AI assistance" section).

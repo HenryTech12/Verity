@@ -8,16 +8,18 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from engine import LANGS, __version__
-from engine.cards import NOT_OUR_AREA, CardStore
+from engine.cards import CANT_CONFIRM, NOT_OUR_AREA, CardStore
 from engine.config import Settings
 from engine.log import RequestLog
-from engine.match import Matcher, build_matcher
+from engine.match import Match, Matcher, build_matcher
 from engine.normalize import load_variants, normalize
-from engine.reply import Reply, audio_path_for, decide, system_reply
+from engine.reply import Reply, audio_path_for, card_reply, decide, system_reply
 from engine.system_lines import language_options, language_question, line, small_talk
 from engine import speech
 from engine import langid, triage
 from engine.langid import LanguageDetector, load_detector
+from engine import router
+from engine.router import Labels
 
 MAX_CHARS = 500
 EN_OR_PCM = ("en", "pcm")
@@ -37,6 +39,49 @@ class _Engine:
     matcher: Matcher
 
 
+class _Turn:
+    """One message's router state. The router is called at most once, and only when
+    a free check (small talk, a language that isn't live) hasn't answered first.
+
+    status: off (ROUTER=off), skipped (the free checks answered), ok (labels),
+    fallback (no labels: Groq failed, was slow, or returned something invalid).
+    """
+
+    def __init__(self, verity: "Verity", text: str):
+        self._verity = verity
+        self._text = text
+        self._asked = False
+        self._labels: Labels | None = None
+        self.matched_via: str | None = None
+
+    def labels(self) -> Labels | None:
+        v = self._verity
+        if not v.settings.router_on or v.groq is None:
+            return None
+        if not self._asked:
+            self._asked = True
+            self._labels, error = router.route_status(self._text, v.groq, v.settings)
+            if error:
+                v.router_error = error
+        return self._labels
+
+    @property
+    def status(self) -> str:
+        if not self._verity.settings.router_on:
+            return "off"
+        if not self._asked:
+            return "skipped"
+        return "ok" if self._labels is not None else "fallback"
+
+    @property
+    def kind(self) -> str | None:
+        return self._labels.kind if self._labels else None
+
+    @property
+    def area(self) -> str | None:
+        return self._labels.area if self._labels else None
+
+
 class Verity:
     def __init__(self, settings: Settings, log: RequestLog | None = None):
         settings.require_engine()
@@ -46,6 +91,12 @@ class Verity:
         self._engine = self._build()
         self.detector: LanguageDetector | None = load_detector(settings.langid_path)
         self.sorter: triage.RumourSorter | None = triage.load_sorter(settings.triage_path)
+        self.groq = None
+        self.router_error: str | None = None
+        if settings.router_on:
+            from engine.groq_client import GroqClient
+
+            self.groq = GroqClient(settings)
 
     # -- loading -------------------------------------------------------------
 
@@ -93,8 +144,10 @@ class Verity:
         except InputError as exc:
             self._log(channel, lang, None, t0, error=exc.code)
             raise
-        reply = self._answer_detected(text, lang, lang_hint, channel, forwarded)
-        self._log(channel, reply.lang, reply, t0)
+        turn = _Turn(self, text)
+        reply = self._answer_detected(text, lang, lang_hint, channel, forwarded, turn)
+        reply.router = turn.status
+        self._log(channel, reply.lang, reply, t0, turn=turn)
         return reply
 
     def detect_language(self, text: str, lang_hint: str | None = None) -> str | None:
@@ -112,17 +165,24 @@ class Verity:
         return "ask"
 
     def _answer_detected(
-        self, text: str, lang: str | None, lang_hint: str | None, channel: str, forwarded: bool
+        self, text: str, lang: str | None, lang_hint: str | None, channel: str, forwarded: bool,
+        turn: _Turn | None = None,
     ) -> Reply:
         """_answer, with the language detector choosing the language when none is given."""
         if lang is None and small_talk(normalize(text, self._engine.variants)) is None:
             chosen = self.detect_language(text, lang_hint)
             if chosen == "ask":
-                return self._language_check(lang_hint or "en")
+                # The router's language label, when there is one and it's live, saves asking.
+                labels = turn.labels() if turn else None
+                if labels is None or labels.lang not in self.live_languages():
+                    return self._language_check(lang_hint or "en")
+                chosen = labels.lang
             lang = chosen
-        return self._answer(text, lang, None, channel, forwarded)
+        return self._answer(text, lang, None, channel, forwarded, turn)
 
-    def _answer(self, text: str, lang: str | None, langs, channel: str, forwarded: bool) -> Reply:
+    def _answer(
+        self, text: str, lang: str | None, langs, channel: str, forwarded: bool, turn: _Turn | None = None
+    ) -> Reply:
         engine = self._engine
         if lang is not None and lang not in engine.store.languages():
             return self._not_live(lang)
@@ -131,23 +191,74 @@ class Verity:
         if chat is not None:
             key, chat_lang = chat
             return system_reply(key, self._small_talk_lang(chat_lang, lang), refused=False)
+        # The free checks are done: from here the router may be asked (ROUTER=groq).
+        labels = turn.labels() if turn else None
         match = engine.matcher.best(text, lang=lang, langs=langs)
+        refuse_lang = lang or (match.lang if match else None)
+        if labels is not None and labels.kind == "partisan":
+            return self._card_reply(NOT_OUR_AREA, "not_our_area", refuse_lang)
         if forwarded:
             # Forwards and tags first go through the rumour sorter. An event claim (or
             # an unsure call) never reaches an answer card; the match only sets the language.
             # Without a model file the fallback is the spec's: "treat forwards as event
-            # claims", so every forward gets C-000 until the sorter ships.
+            # claims", so every forward gets C-000 until the sorter ships. The router can
+            # only make this stricter: an event_claim label also gives C-000.
             if self.sorter is None:
                 kind = triage.EVENT
             else:
                 kind = triage.route(*self.sorter.classify(text))
+            if labels is not None and labels.kind == "event_claim":
+                kind = triage.EVENT
             if kind == triage.EVENT or (kind == triage.OFF_TOPIC and (match is None or match.card_id != NOT_OUR_AREA)):
-                return decide(None, engine.store, lang or (match.lang if match else None), forwarded,
+                return decide(None, engine.store, refuse_lang, forwarded,
                               self.settings.threshold, self.settings.audio_dir)
+        elif labels is not None and labels.kind == "event_claim":
+            # A typed claim about an event gets C-000 too, not just a forwarded one.
+            return decide(None, engine.store, refuse_lang, forwarded,
+                          self.settings.threshold, self.settings.audio_dir)
         reply = decide(match, engine.store, lang, forwarded, self.settings.threshold, self.settings.audio_dir)
+        if turn is not None and match is not None and reply.type != "cant_confirm":
+            turn.matched_via = "original"
+        if reply.type == "cant_confirm" and labels is not None:
+            reply = self._after_pass_one(labels, lang, match, forwarded, turn) or reply
         if reply.type in ("answer", "rumour") and text.count("?") >= 2:
             reply.text = f"{reply.text} {line('one_question', reply.lang)}"
         return reply
+
+    def _after_pass_one(
+        self, labels: Labels, lang: str | None, match: Match | None, forwarded: bool, turn: _Turn
+    ) -> Reply | None:
+        """When the original text found no card: small talk gets the intro, and a
+        question gets pass 2. None keeps C-000.
+
+        Pass 2 matches the clean English version against the English cards with the
+        same index as pass 1 (a smaller index per area scores differently), and keeps
+        the best card only if its topic is the labelled area."""
+        live = self.live_languages()
+        want = lang or (labels.lang if labels.lang in live else None) or (match.lang if match else "en")
+        if labels.kind == "small_talk":
+            return system_reply("intro", want if want in ("pcm", "yo") and want in live else "en", refused=False)
+        if labels.kind != "question":
+            return None
+        store = self._engine.store
+        threshold = self.settings.clean_threshold
+        for clean in labels.clean:
+            found = self._engine.matcher.best(clean, lang="en")
+            if found is None or found.score < threshold or found.card_id in (CANT_CONFIRM, NOT_OUR_AREA):
+                continue
+            if store.card(found.card_id).topic != labels.area:
+                continue
+            # The card's own entry in the reply language (else entry_for's English fallback).
+            reply = decide(found, self._engine.store, want, forwarded, threshold, self.settings.audio_dir)
+            if reply.type in ("answer", "rumour"):
+                turn.matched_via = "clean"
+                return reply
+        return None
+
+    def _card_reply(self, card_id: str, rtype: str, lang: str | None) -> Reply:
+        store = self._engine.store
+        used_lang, entry = store.entry_for(card_id, lang or "en")
+        return card_reply(store.card(card_id), used_lang, entry, rtype, self.settings.audio_dir)
 
     def live_languages(self) -> list[str]:
         """Languages with live cards, in LANGS order."""
@@ -189,13 +300,14 @@ class Verity:
             self._log(channel, lang, None, t0, error=exc.code)
             raise
         text = result.text[:MAX_CHARS]
+        turn = _Turn(self, text)
 
         if lang is not None:
-            reply = self._answer(text, lang, None, channel, forwarded)
+            reply = self._answer(text, lang, None, channel, forwarded, turn)
         elif result.lang is None and not speech.detects_language(self.settings.stt_provider):
             # This provider (YarnGPT) never reports the language: the text language
             # detector reads the transcript, or, without it, every live language competes.
-            reply = self._answer_detected(text, None, None, channel, forwarded)
+            reply = self._answer_detected(text, None, None, channel, forwarded, turn)
         elif (
             result.lang is None
             or result.lang_confidence is None
@@ -204,12 +316,13 @@ class Verity:
             reply = self._language_check("en")
         elif result.lang in EN_OR_PCM:
             # Providers usually hear Pidgin as English, so let the matcher choose.
-            reply = self._answer(text, None, EN_OR_PCM, channel, forwarded)
+            reply = self._answer(text, None, EN_OR_PCM, channel, forwarded, turn)
         elif result.lang in LANGS:
-            reply = self._answer(text, result.lang, None, channel, forwarded)
+            reply = self._answer(text, result.lang, None, channel, forwarded, turn)
         else:
             reply = self._not_live(result.lang)
-        self._log(channel, reply.lang, reply, t0)
+        reply.router = turn.status
+        self._log(channel, reply.lang, reply, t0, turn=turn)
         return reply, text
 
     # -- helpers ---------------------------------------------------------------
@@ -242,9 +355,18 @@ class Verity:
                 "language_detector": self.detector is not None,
                 "rumour_sorter": self.sorter is not None,
             },
+            "router": {
+                "mode": self.settings.router,
+                "model": self.settings.groq_model if self.settings.router_on else None,
+                "last_error_code": self.router_error,
+            },
         }
 
-    def _log(self, channel: str, lang: str | None, reply: Reply | None, t0: float, error: str | None = None) -> None:
+    def _log(
+        self, channel: str, lang: str | None, reply: Reply | None, t0: float, error: str | None = None,
+        turn: _Turn | None = None,
+    ) -> None:
+        """Labels only: never the message, the transcript or the router's clean version."""
         self.log.log_request(
             channel=channel,
             lang=lang,
@@ -253,4 +375,8 @@ class Verity:
             refused=reply.refused if reply else True,
             latency_ms=int((time.monotonic() - t0) * 1000),
             error=error,
+            router=turn.status if turn else None,
+            router_kind=turn.kind if turn else None,
+            router_area=turn.area if turn else None,
+            matched_via=turn.matched_via if turn else None,
         )
