@@ -185,6 +185,7 @@ def test_privacy_contact_is_escaped(settings, verity, graph):
     assert "<script>" not in page and "&lt;script&gt;" in page
 
 
-def test_data_deletion_redirects(client):
+def test_data_deletion_page(client):
     r = client.get("/data-deletion", follow_redirects=False)
-    assert r.status_code == 307 and r.headers["location"] == "/privacy#data-deletion"
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert 'id="data-deletion"' in r.text
