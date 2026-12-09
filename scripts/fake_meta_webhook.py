@@ -7,7 +7,7 @@ Usage:
 
 Samples: wa_text, wa_forwarded, wa_button, ig_comment, ig_mention.
 
-They are signed with META_APP_SECRET (Instagram ones with IG_APP_SECRET if set). The
+They are signed with META_APP_SECRET (IG_APP_SECRET only if META_APP_SECRET is empty). The
 server then tries to reply through Meta for real: WhatsApp replies go to the fake
 sender below and fail harmlessly; Instagram replies fail because the IDs are made up.
 Watch the server log. Real voice notes still need a phone.
@@ -48,7 +48,7 @@ def samples(settings) -> dict[str, tuple[str, dict]]:
                                        "interactive": {"type": "button_reply",
                                                        "button_reply": {"id": "lang_pcm", "title": "Pidgin"}}})),
         "ig_comment": ("instagram", {"object": "instagram", "entry": [{"id": settings.ig_user_id or "0", "changes": [
-            {"field": "comments", "value": {"id": f"fake-comment-{n}", "from": {"id": "1", "username": "tester"},
+            {"field": "comments", "value": {"comment_id": f"fake-comment-{n}", "from": {"id": "1", "username": "tester"},
                                             "text": "Can I vote without a PVC?", "media": {"id": "fake-media"}}}]}]}),
         "ig_mention": ("instagram", {"object": "instagram", "entry": [{"id": settings.ig_user_id or "0", "changes": [
             {"field": "mentions", "value": {"media_id": "fake-media", "comment_id": f"fake-mention-{n}"}}]}]}),
