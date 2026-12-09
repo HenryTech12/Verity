@@ -14,17 +14,21 @@ from collections import deque
 from channels.meta import GraphError, verify_signature
 from engine.service import InputError
 from engine.speech import SpeechError
-from engine.system_lines import line
+from engine.system_lines import CHOICE_NAMES, CHOICE_NUMBERS, CHOICE_ORDER, language_question, line, offered
 
 DEDUP_SECONDS = 3600
 RATE_LIMIT = 10
 RATE_WINDOW = 60
 PENDING_SECONDS = 600
 LANG_MEMORY_SECONDS = 1800
-CHOICES = {"1": "en", "2": "pcm"}
-# Reply buttons for the language question (titles: 20 characters at most).
-LANG_BUTTONS = [("lang_en", "English"), ("lang_pcm", "Pidgin")]
-BUTTON_CHOICES = {"lang_en": "en", "lang_pcm": "pcm"}
+# Replies to the language question: "1", "2", "3" (system_lines.CHOICE_NUMBERS), and
+# reply buttons with IDs lang_<code> (titles: 20 characters at most). Only languages
+# with live cards are offered or accepted (system_lines.offered).
+BUTTON_CHOICES = {f"lang_{code}": code for code in CHOICE_ORDER}
+
+
+def lang_buttons(live) -> list[tuple[str, str]]:
+    return [(f"lang_{code}", CHOICE_NAMES[code]) for code in offered(live)]
 UNSUPPORTED_MEDIA = {"image", "sticker", "video", "document", "location", "contacts"}
 
 
@@ -176,14 +180,14 @@ class WhatsAppHandler:
         # https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
         button_id = (interactive.get("button_reply") or {}).get("id")
         choice = BUTTON_CHOICES.get(button_id or "")
-        if choice is None:
+        if choice not in self.verity.live_languages():
             return
         if not self._answer_choice(sender, choice):
             self._send_line(sender, "choice_expired", choice)
 
     def _on_text(self, sender: str, body: str, forwarded: bool) -> None:
-        choice = CHOICES.get(body.strip())
-        if choice and self._answer_choice(sender, choice):
+        choice = CHOICE_NUMBERS.get(body.strip())
+        if choice in self.verity.live_languages() and self._answer_choice(sender, choice):
             return
         try:
             # Typed text is never locked to a remembered language; the choice is only
@@ -239,7 +243,8 @@ class WhatsAppHandler:
     def _send(self, sender: str, reply, spoken: bool) -> None:
         if reply.type == "language_check":
             try:
-                self.graph.send_buttons(sender, line("language_check_buttons", reply.lang or "en"), LANG_BUTTONS)
+                live = self.verity.live_languages()
+                self.graph.send_buttons(sender, language_question(live, buttons=True), lang_buttons(live))
                 return
             except Exception as exc:  # noqa: BLE001 - fall back to "reply 1 or 2"
                 print(f"whatsapp: buttons failed, sending text: {exc}", file=sys.stderr)

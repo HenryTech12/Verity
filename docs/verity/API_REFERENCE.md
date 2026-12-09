@@ -157,3 +157,4 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 | 0.3.0 | 2026-12-09 | WhatsApp buttons and typing indicator; Instagram webhook; `channels` in health |
 | 0.3.1 | 2026-12-09 | Without the rumour sorter model, forwards get C-000; `models` in health |
 | 0.3.2 | 2026-12-09 | `GET /privacy` privacy policy and `GET /data-deletion`; `PRIVACY_CONTACT` |
+| 0.4.0 | 2026-12-09 | Yoruba ready: language check and WhatsApp buttons list every live language (3 = Yoruba); Yoruba draft system lines; phone Yoruba behind `TWILIO_SPEECH_LANGUAGE_YO` and `YARNGPT_VOICE_YO` |

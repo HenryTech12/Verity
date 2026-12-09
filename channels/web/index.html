@@ -33,6 +33,7 @@
         <option value="">Auto</option>
         <option value="en">English</option>
         <option value="pcm">Pidgin</option>
+        <option value="yo" hidden disabled>Yorùbá</option>
       </select>
 
       <div><button type="submit">Ask</button></div>
@@ -43,6 +44,17 @@
   <footer>Verity answers only from official INEC sources. This prototype is not approved for operational use.</footer>
 
   <script>
+    // Yoruba is only offered once Yoruba cards are live.
+    fetch("/v1/health")
+      .then((res) => res.json())
+      .then((health) => {
+        const yo = document.querySelector('#lang option[value="yo"]');
+        if (yo && (health.languages || []).includes("yo")) {
+          yo.hidden = false;
+          yo.disabled = false;
+        }
+      })
+      .catch(() => {});
     const form = document.getElementById("ask-form");
     const answer = document.getElementById("answer");
     form.addEventListener("submit", async (event) => {
