@@ -57,6 +57,15 @@ def sign(body: bytes, secret="test-secret"):
     return "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
 
 
+def button_msg(button_id, sender=SENDER):
+    global _n
+    _n += 1
+    return {
+        "from": sender, "id": f"wamid.{_n}", "type": "interactive",
+        "interactive": {"type": "button_reply", "button_reply": {"id": button_id, "title": "x"}},
+    }
+
+
 # -- signature and handshake -------------------------------------------------
 
 
@@ -177,8 +186,9 @@ def test_language_check_flow(handler, graph, fake_stt, audio_dir, clock):
     (audio_dir / "C-901.pcm.ogg").write_bytes(b"OggS")
     fake_stt.text, fake_stt.conf = "I fit vote if I no get PVC", 0.2
     handler.handle_message(audio_msg(graph))
-    assert graph.texts[-1][1] == "English or Pidgin? Reply 1 for English, 2 for Pidgin."
-    handler.handle_message(text_msg("2"))
+    assert not graph.texts
+    assert graph.buttons[-1] == (SENDER, "English or Pidgin? Tap one.", [("lang_en", "English"), ("lang_pcm", "Pidgin")])
+    handler.handle_message(text_msg("2"))  # typing 2 still works
     assert graph.texts[-1][1].endswith("Source: TEST SOURCE (dev only).")
     assert len(graph.audios) == 1  # it was a voice question, so the clip is sent too
     # the choice is remembered for the next voice note: no second language check
@@ -307,3 +317,122 @@ def test_upload_media(gsettings, tmp_path):
     assert call["url"].endswith("/123/media")
     assert call["data"] == {"messaging_product": "whatsapp", "type": "audio/ogg"}
     assert call["files"]["file"][2] == "audio/ogg"
+
+
+# -- read receipt, buttons, stale messages -------------------------------------------
+
+
+def test_typing_indicator_sent(handler, graph):
+    handler.handle_message(text_msg("Can I vote without a PVC?", msg_id="wamid.read-me"))
+    assert graph.read == ["wamid.read-me"]
+    assert graph.texts[-1][1].endswith("Source: TEST SOURCE (dev only).")
+
+
+def test_typing_failure_does_not_stop_reply(handler, graph, capsys):
+    graph.fail_typing = True
+    handler.handle_message(text_msg("Can I vote without a PVC?"))
+    assert graph.texts[-1][1].endswith("Source: TEST SOURCE (dev only).")
+    assert "read receipt failed" in capsys.readouterr().err
+
+
+def test_no_typing_for_unsupported_media(handler, graph):
+    handler.handle_message({"from": SENDER, "id": "wamid.img", "type": "image", "image": {"id": "i"}})
+    assert graph.read == []
+
+
+@needs_ffmpeg
+def test_button_reply_answers_pending_voice_note(handler, graph, fake_stt, audio_dir):
+    (audio_dir / "C-901.pcm.ogg").write_bytes(b"OggS")
+    fake_stt.text, fake_stt.conf = "I fit vote if I no get PVC", 0.2
+    handler.handle_message(audio_msg(graph))
+    assert graph.buttons and not graph.texts
+    msg = button_msg("lang_pcm")
+    handler.handle_message(msg)
+    assert graph.read[-1] == msg["id"]
+    assert graph.texts[-1][1].endswith("Source: TEST SOURCE (dev only).")
+    assert len(graph.audios) == 1
+
+
+def test_button_without_pending_question(handler, graph):
+    handler.handle_message(button_msg("lang_en"))
+    assert graph.texts[-1][1] == "Please send your question again."
+    handler.handle_message(button_msg("something_else"))
+    assert len(graph.texts) == 1
+
+
+@needs_ffmpeg
+def test_buttons_fall_back_to_text(handler, graph, fake_stt):
+    graph.fail_buttons = True
+    fake_stt.conf = 0.2
+    handler.handle_message(audio_msg(graph))
+    assert graph.texts[-1][1] == "English or Pidgin? Reply 1 for English, 2 for Pidgin."
+
+
+def test_stale_messages_skipped(verity, graph, settings, clock):
+    now = [1_800_000_000.0]
+    h = WhatsAppHandler(verity, graph, settings, clock=clock, wall=lambda: now[0])
+    old = text_msg("Can I vote without a PVC?")
+    old["timestamp"] = str(int(now[0] - 601))
+    h.handle_message(old)
+    assert not graph.texts and not graph.read and h.stale_skipped == 1
+    fresh = text_msg("Can I vote without a PVC?")
+    fresh["timestamp"] = str(int(now[0] - 30))
+    h.handle_message(fresh)
+    assert len(graph.texts) == 1
+    off = WhatsAppHandler(verity, graph, settings.with_overrides(whatsapp_max_age_seconds=0), wall=lambda: now[0])
+    assert not off.is_stale(old)
+
+
+def test_stale_webhook_route(settings, verity, graph, capsys):
+    import json as _json
+
+    from fastapi.testclient import TestClient
+
+    from engine.api import create_app
+
+    with TestClient(create_app(settings, verity=verity, graph=graph)) as c:
+        msg = text_msg("Can I vote without a PVC?")
+        msg["timestamp"] = "1000"  # 1970
+        body = _json.dumps({"entry": [{"changes": [{"field": "messages", "value": {"messages": [msg]}}]}]}).encode()
+        r = c.post("/webhooks/whatsapp", content=body, headers={"X-Hub-Signature-256": sign(body), "Content-Type": "application/json"})
+        assert r.status_code == 200
+    assert not graph.texts
+    assert "skipped 1 stale message" in capsys.readouterr().err
+
+
+def test_graph_retry_rules(gsettings):
+    for status in (500, 503, 429):
+        http = FakeHttp([resp(status), resp(200, json={"ok": 1})])
+        assert GraphClient(gsettings, sleep=lambda s: None, http=http).send_text("234", "hi") == {"ok": 1}
+        assert len(http.calls) == 2
+    http = FakeHttp([resp(400, json={"error": {"code": 100, "error_subcode": 2018001, "message": "Bad param"}})])
+    with pytest.raises(GraphError) as e:
+        GraphClient(gsettings, sleep=lambda s: None, http=http).send_text("234", "hi")
+    assert len(http.calls) == 1
+    assert (e.value.status, e.value.code, e.value.subcode, e.value.meta_message) == (400, 100, 2018001, "Bad param")
+    assert e.value.client_error and "tok" not in str(e.value)
+
+
+def test_token_expired_prints_loud_line(gsettings, capsys):
+    http = FakeHttp([resp(401, json={"error": {"code": 190, "message": "Session has expired"}})])
+    with pytest.raises(GraphError) as e:
+        GraphClient(gsettings, sleep=lambda s: None, http=http).send_text("234", "hi")
+    assert e.value.code == 190 and len(http.calls) == 1
+    err = capsys.readouterr().err
+    assert "WHATSAPP_TOKEN is expired or invalid: create a System User token" in err
+    assert "tok" not in err.replace("token", "")
+
+
+def test_mark_read_typing_and_buttons_payloads(gsettings):
+    http = FakeHttp([resp(200, json={"success": True}), resp(200, json={"messages": [{"id": "m"}]})])
+    g = GraphClient(gsettings, sleep=lambda s: None, http=http)
+    g.mark_read_typing("wamid.X")
+    assert http.calls[0]["json"] == {
+        "messaging_product": "whatsapp", "status": "read", "message_id": "wamid.X", "typing_indicator": {"type": "text"},
+    }
+    g.send_buttons("234", "English or Pidgin?", [("lang_en", "English"), ("lang_pcm", "Pidgin")])
+    body = http.calls[1]["json"]
+    assert body["type"] == "interactive" and body["interactive"]["type"] == "button"
+    assert body["interactive"]["action"]["buttons"][1] == {"type": "reply", "reply": {"id": "lang_pcm", "title": "Pidgin"}}
+    with pytest.raises(ValueError):
+        g.send_buttons("234", "x", [("a", "This title is far too long")])

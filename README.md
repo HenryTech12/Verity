@@ -51,7 +51,8 @@ Drafts in `docs/verity/` (items marked **[TO FILL]** need the team's input):
 | H4 | Engine: normalise, cards, matcher, replies, threshold script | Henry | Done |
 | H5 | Request log, service pipeline, HTTP API | Henry | Done |
 | H6 | Speech-to-text interface (ffmpeg, limits, providers) | Henry (provider choice: Muiz) | Interface done; provider not chosen |
-| H7 | WhatsApp channel | Henry | Done, not yet connected to a Meta app |
+| H7 | WhatsApp channel (buttons, typing indicator, stale-message skip) | Henry | Done, not yet connected to a Meta app |
+| H9 | Instagram channel (comment poller; mentions webhook after App Review) | Henry | Built and tested with a fake Meta; not yet connected to an account |
 | H8 | Phone line (Twilio Voice) | Henry | Built and tested with a fake Twilio; not yet connected to a Twilio number |
 
 ## Quick start (dummy development cards)
@@ -116,10 +117,21 @@ Spreadsheet columns, in order:
 `card_id,faq_id,topic,lang,question,paraphrases,answer,source_title,source_url,source_section,checked_on,status,reviewer,audio_file`
 (paraphrases are separated by `|`; statuses are draft, checked, reviewed, live; non-English reviewed or live rows need a reviewer).
 
-## WhatsApp setup
+## Running WhatsApp and Instagram
 
-1. In a Meta developer app with the WhatsApp product, note the test number's **Phone number ID**, a **token**, and the app's **App secret**. Choose any **verify token**.
-2. Put them in `.env`:
+Run `python scripts/check_meta.py` first whenever something fails: it checks both tokens against Meta and prints OK or Meta's error (never a token).
+
+### 1. A public HTTPS address
+
+Start the server (`make run` or `make run-dev`) and open a tunnel to port 8000, for example `cloudflared tunnel --url http://localhost:8000` or `ngrok http 8000`. Save the address in `PUBLIC_BASE_URL`.
+
+**Run one worker only** (uvicorn's default). With several workers, every worker would poll Instagram.
+
+### 2. WhatsApp
+
+1. In a Meta developer app with the WhatsApp product, note the **Phone number ID**, the app's **App secret** (App settings > Basic), and choose any long **verify token**.
+2. Use a **System User token**, not the temporary 24-hour one (Business settings > System users > generate a token with `whatsapp_business_messaging` and `whatsapp_business_management`). An expired token shows up in the server log as `WHATSAPP_TOKEN is expired or invalid`.
+3. Put them in `.env`:
    ```
    META_APP_SECRET=...
    WEBHOOK_VERIFY_TOKEN=...
@@ -127,12 +139,32 @@ Spreadsheet columns, in order:
    WHATSAPP_PHONE_NUMBER_ID=...
    ```
    The WhatsApp routes only exist when all four are set.
-3. Start the server (`make run` or `make run-dev`) and open a tunnel to port 8000 (for example `cloudflared tunnel --url http://localhost:8000` or `ngrok http 8000`).
-4. In the app's WhatsApp > Configuration, set the callback URL to `https://<tunnel>/webhooks/whatsapp` and the verify token to `WEBHOOK_VERIFY_TOKEN`, then verify.
-5. Subscribe the webhook to the **`messages`** field.
-6. Add your own phone as a test recipient and send the test number a message.
+4. In WhatsApp > Configuration, set the callback URL to `$PUBLIC_BASE_URL/webhooks/whatsapp` and the verify token to `WEBHOOK_VERIFY_TOKEN`, verify, and subscribe to **`messages`**.
+5. Add every test phone as a recipient (WhatsApp > API Setup), then message the number.
 
-Voice notes need `STT_PROVIDER` (and its key) set; until Muiz picks a provider they get the "couldn't hear that" line.
+What users see: blue ticks and "typing…" straight away; the answer with its source; for a voice note, the text answer and the card's audio clip. If the language is unclear, two buttons (English, Pidgin); typing 1 or 2 also works. Messages Meta redelivers after downtime are skipped if older than `WHATSAPP_MAX_AGE_SECONDS` (default 600). Voice notes need `STT_PROVIDER` set; a transcription that takes longer than `STT_TIMEOUT` (20 s) gets the "couldn't hear that" line.
+
+### 3. Instagram (replies under comments on Verity's posts)
+
+1. Make Verity's Instagram account a **public professional** (Business or Creator) account.
+2. In the Meta app, add Instagram > **API setup with Instagram login**, add the account, and grant `instagram_business_basic` and `instagram_business_manage_comments`. Generate the account's access token there.
+3. Fill in `.env`:
+   ```
+   IG_USER_ID=...        # the account ID (check_meta.py prints the token's account)
+   IG_TOKEN=...
+   IG_HANDLE=...         # the username without @, so Verity never answers itself
+   ```
+4. That's it: with `IG_POLL_SECONDS=60` (the default) the server checks the last `IG_MAX_POSTS` posts every minute and replies under each new comment. On the very first run it marks existing comments as seen without replying, so old posts aren't flooded. For a demo, `python scripts/instagram_poll.py --once --answer-backlog` answers them.
+
+Only comment and post IDs are stored (table `ig_seen` in `LOG_DB`), so nothing is answered twice, even after a restart. Comment text and usernames are never stored. On Meta's rate limits the poller slows down, up to every 10 minutes.
+
+### 4. @mentions (after App Review)
+
+`/webhooks/instagram` receives mentions of @Verity in other people's captions and comments, and replies with the rumour wording. Meta only sends Instagram webhooks to apps that are **Live**, with **Advanced Access** and **Business Verification**, which needs App Review. Until then, test it with the **Test** button next to the field in the app's webhook settings (the signature is still checked). Callback: `$PUBLIC_BASE_URL/webhooks/instagram`, verify token `WEBHOOK_VERIFY_TOKEN`. With Instagram Login, Meta sends mentions inside the `comments` field; subscribe to `comments` (and `mentions` if your setup lists it). Webhook signatures use `IG_APP_SECRET`, or `META_APP_SECRET` if that is empty.
+
+### 5. Testing without phones
+
+`python scripts/fake_meta_webhook.py` sends correctly signed sample webhooks (WhatsApp text, forwarded text, button reply, Instagram comment and mention) to the local server. Real voice notes still need a phone.
 
 ## Phone line setup (Twilio)
 
@@ -206,9 +238,10 @@ The tests make no network calls: Meta and the speech provider are faked, and aud
 
 - Real answer cards (Yusuf), checked against official INEC sources listed in `sources/`
 - The speech-to-text provider choice and `LANG_MIN` (Muiz's bake-off)
-- The held-out test set and `eval/run_eval.py` (Muiz), and card audio (Muiz)
+- The held-out test set (Muiz), and card audio (Muiz)
 - A Twilio number connected to the phone line, and a check of Twilio's speech recognition on Pidgin
-- The Instagram channel and the real web demo (Yusuf); `channels/web/index.html` is a placeholder
+- An Instagram account connected to the channel, and App Review for mentions
+- The real web demo (Yusuf); `channels/web/index.html` is a placeholder
 - Yoruba, Hausa and Igbo cards
 
 ## Team and contributions

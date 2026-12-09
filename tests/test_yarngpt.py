@@ -117,6 +117,64 @@ def test_no_retry_after_the_deadline():
     assert len(http.calls) == 1
 
 
+def test_job_that_finishes_in_time():
+    t = [0.0]
+
+    def sleep(s):
+        t[0] += s
+
+    http = FakeHttp([
+        resp(202, json={"job_id": "j1"}),
+        resp(200, json={"status": "processing"}),
+        resp(200, json={"status": "completed", "transcript": "Can I vote?"}),
+    ])
+    c = YarnGPTClient("sk", BASE, http=http, sleep=sleep, clock=lambda: t[0], timeout=20)
+    assert c.transcribe(b"x") == "Can I vote?"
+    assert t[0] < 20
+
+
+def test_job_still_queued_at_deadline():
+    t = [0.0]
+
+    def sleep(s):
+        t[0] += s
+
+    http = FakeHttp([resp(202, json={"job_id": "j1"})] + [resp(200, json={"status": "queued"})] * 100)
+    c = YarnGPTClient("sk", BASE, http=http, sleep=sleep, clock=lambda: t[0], timeout=20)
+    with pytest.raises(YarnGPTError):
+        c.transcribe(b"x")
+    assert t[0] <= 20
+
+
+def test_5xx_retried_when_time_remains():
+    t = [0.0]
+    http = FakeHttp([
+        resp(503),
+        resp(202, json={"job_id": "j1"}),
+        resp(200, json={"status": "completed", "transcript": "ok"}),
+    ])
+    c = YarnGPTClient("sk", BASE, http=http, sleep=lambda s: None, clock=lambda: t[0], timeout=20)
+    assert c.transcribe(b"x") == "ok"
+    assert [call["method"] for call in http.calls[:2]] == ["POST", "POST"]
+    assert http.calls[0]["headers"]["Idempotency-Key"] == http.calls[1]["headers"]["Idempotency-Key"]
+
+
+@needs_ffmpeg
+def test_stt_timeout_reaches_whatsapp_as_speech_failed(verity, settings, graph, monkeypatch):
+    """A YarnGPT deadline becomes the "couldn't hear" line, not silence."""
+    from channels.whatsapp import WhatsAppHandler
+
+    def timed_out(wav, settings, lang_hint):
+        raise YarnGPTError("gave up after 20 s")
+
+    monkeypatch.setitem(speech._PROVIDERS, "yarngpt", timed_out)
+    v = verity.__class__(settings.with_overrides(stt_provider="yarngpt"))
+    h = WhatsAppHandler(v, graph, settings)
+    graph.media["m1"] = make_audio(1.0)
+    h.handle_message({"from": "2348000000000", "id": "wamid.t1", "type": "audio", "audio": {"id": "m1"}})
+    assert graph.texts[-1][1] == "Sorry, I couldn't hear that. Please try again or type your question."
+
+
 def test_stt_client_uses_stt_timeout(settings):
     s = settings.with_overrides(stt_api_key="sk", stt_timeout=7.0)
     assert YarnGPTClient.for_stt(s).timeout == 7.0
