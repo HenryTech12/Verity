@@ -57,6 +57,8 @@ def settings(tmp_path, cards_path, audio_dir):
         spelling_variants_path=str(VARIANTS_CSV),
         threshold=0.36,
         lang_min=0.6,
+        # Tests never depend on a trained model in models/: detector tests pass their own.
+        langid_model="off",
         include_drafts=True,
         log_db=str(tmp_path / "log.sqlite"),
         stt_provider="fake",

@@ -1,0 +1,98 @@
+{
+  "model": "langid",
+  "seed": 13,
+  "sources": {
+    "faq": 100,
+    "cards": 0,
+    "wikipedia": 11677,
+    "pidginedu": 14886
+  },
+  "train_size": 50869,
+  "held_out_full_sentences": {
+    "n": {
+      "en": 746,
+      "ha": 471,
+      "ig": 464,
+      "pcm": 746,
+      "yo": 250
+    },
+    "accuracy": {
+      "en": 0.9853,
+      "ha": 0.9979,
+      "ig": 0.9892,
+      "pcm": 0.996,
+      "yo": 1.0
+    },
+    "overall": 0.9925,
+    "confusion": {
+      "en->pcm": 11,
+      "ha->en": 1,
+      "ig->en": 1,
+      "ig->pcm": 2,
+      "ig->yo": 2,
+      "pcm->en": 3
+    }
+  },
+  "held_out_short_messages": {
+    "n": {
+      "en": 746,
+      "ha": 471,
+      "ig": 464,
+      "pcm": 746,
+      "yo": 250
+    },
+    "accuracy": {
+      "en": 0.8338,
+      "ha": 0.9724,
+      "ig": 0.9504,
+      "pcm": 0.8284,
+      "yo": 0.968
+    },
+    "overall": 0.8894,
+    "confusion": {
+      "en->ig": 3,
+      "en->pcm": 120,
+      "en->yo": 1,
+      "ha->en": 8,
+      "ha->pcm": 3,
+      "ha->yo": 2,
+      "ig->en": 7,
+      "ig->ha": 2,
+      "ig->pcm": 4,
+      "ig->yo": 10,
+      "pcm->en": 124,
+      "pcm->ha": 1,
+      "pcm->ig": 2,
+      "pcm->yo": 1,
+      "yo->ha": 3,
+      "yo->ig": 3,
+      "yo->pcm": 2
+    }
+  },
+  "suggested_lang_min": 0.66,
+  "flores_overlap_removed": 0,
+  "cleaning_dropped": {
+    "wikipedia:yo": 1466,
+    "wikipedia:ha": 669,
+    "wikipedia:ig": 1188,
+    "pidginedu:pairs": 557
+  },
+  "frozen_test_set": {
+    "n": {
+      "en": 101,
+      "pcm": 101
+    },
+    "accuracy": {
+      "en": 0.9307,
+      "pcm": 0.901
+    },
+    "overall": 0.9158,
+    "confusion": {
+      "en->ig": 1,
+      "en->pcm": 6,
+      "pcm->en": 10
+    }
+  },
+  "too_few_held_out": [],
+  "ships": true
+}

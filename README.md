@@ -104,6 +104,8 @@ The server refuses to start until `THRESHOLD` is set (and `LANG_MIN`, when the s
 | --- | --- | --- | --- |
 | 2026-12-02 | 0.36 | dummy development cards only, not for demo | Henry |
 
+LANG_MIN = **0.66** (10 December 2026), suggested by `training/train_langid.py` from held-out data for `models/langid.joblib` (seed 13, scikit-learn 1.10.0, pinned in `requirements.txt` because the model is a pickle). See `eval/results/langid_dev_comparison_20261210.md`.
+
 ## Card IDs
 
 | ID | Meaning |
