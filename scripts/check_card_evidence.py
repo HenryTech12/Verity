@@ -145,8 +145,9 @@ def review_sheet(cards, located) -> str:
         "context, and tick one box. Passages from the Regulations come from OCR of a scan: check every",
         "word and number on the PDF page.",
         "",
-        "When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewer` in",
-        "`data/cards/cards.csv`. The Pidgin answers are still to be written by a Pidgin speaker.",
+        "When a card is OK: set its `status` to `live`, fill `checked_on` and `reviewer` in",
+        "`data/cards/cards.csv`. Only `live` cards are shown to voters. The Pidgin answers are",
+        "still to be written by a Pidgin speaker.",
         "",
     ]
     by_topic: dict[str, list[str]] = {}
