@@ -149,9 +149,12 @@ it get C-000.
 ## 7. Deployment and operations
 
 - **Local:** `make install`, `make run-dev` (dummy cards) or `make export && make run`.
-- **Needs:** Python 3.11+ and ffmpeg; no database server or GPU. **[TO FILL: memory use measured on the host.]**
+- **Needs:** Python 3.11+ and ffmpeg; no database server or GPU. On Render (512 MB instance), the backend used about 125–205 MB of memory with the development cards loaded (Render metrics, 10 December 2026).
 - **Public:** one small server or container behind HTTPS, with `PUBLIC_BASE_URL` set.
-  **[TO FILL: where the demo is hosted.]**
+  The demo runs on Render: the backend as a web service (https://verity-wg3x.onrender.com, deployed
+  from `main`) and the web app in `verity-frontend/` as a static site
+  (https://verity-web-bje9.onrender.com, `VITE_API_BASE_URL` set to the backend). The backend's
+  `CORS_ORIGINS` lists the static site.
 - **Monitoring:** `GET /v1/health` (cards live, languages, missing audio); refusal rate and
   latency from the request log.
 - **Offline:** none; the phone line is the low-bandwidth option (works on any phone, no data).
