@@ -154,12 +154,19 @@ Start the server (`make run` or `make run-dev`) and open a tunnel to port 8000, 
    The WhatsApp routes only exist when all four are set.
 4. In WhatsApp > Configuration, set the callback URL to `$PUBLIC_BASE_URL/webhooks/whatsapp` and the verify token to `WEBHOOK_VERIFY_TOKEN`, verify, and subscribe to **`messages`**.
 5. Add every test phone as a recipient (WhatsApp > API Setup), then message the number.
+6. **Fill in the WhatsApp Business profile** (WhatsApp Manager > Phone numbers > the number > Profile). Meta's [WhatsApp Business Messaging Policy](https://business.whatsapp.com/policy) requires a profile with contact information, and forbids misrepresenting "your affiliation with a business or entity":
+   - **Description:** "Independent voter-information service. Not INEC."
+   - **Email:** the team's support email (the same as `SUPPORT_CONTACT`).
+   - **Website:** the web demo's URL.
+7. Set `SUPPORT_CONTACT` to the team's email. The policy asks for "prompt, clear, and direct escalation paths": a message made only of words like "help", "human", "agent", "complain" or "abeg I wan talk to person" gets "To reach the Verity team: {SUPPORT_CONTACT}. For official election matters, contact INEC: 0700-CALL-INEC or iccc@inec.gov.ng." It's a free check, like greetings, so it never reaches the matcher or Groq. Without `SUPPORT_CONTACT` only INEC's contacts are given.
+
+Verity only ever replies to messages people send it; it never messages anyone first.
 
 What users see: blue ticks and "typing…" straight away; the answer with its source; for a voice note, the text answer and the card's audio clip. If the language is unclear, two buttons (English, Pidgin); typing 1 or 2 also works. Messages Meta redelivers after downtime are skipped if older than `WHATSAPP_MAX_AGE_SECONDS` (default 600). Voice notes need `STT_PROVIDER` set; a transcription that takes longer than `STT_TIMEOUT` (20 s) gets the "couldn't hear that" line.
 
 ### 3. Instagram (replies under comments on Verity's posts)
 
-1. Make Verity's Instagram account a **public professional** (Business or Creator) account.
+1. Make Verity's Instagram account a **public professional** (Business or Creator) account. Its **bio** says: "Independent voter-information service. Not INEC. Answers from INEC's official documents", plus the support email.
 2. In the Meta app (owned by a business portfolio), open **Use cases > Manage messaging & content on Instagram > Customize > API setup with Unified login**. Meta recommends Unified Login for new apps, and new apps can't set up Instagram Login any more. There:
    - **Configure your app:** create a configuration with `instagram_basic` and `instagram_manage_comments` (the default one includes them), add the HTTPS redirect URL (for example `$PUBLIC_BASE_URL/`), and save.
    - **Generate access tokens:** add Verity's account as an Instagram Tester, accept the invite in Instagram on the web (Settings > Website permissions > Apps and websites > Tester Invites), then **Generate token**. This is a Business Integration System User token for `graph.facebook.com`. It's shown only once.

@@ -64,6 +64,8 @@ class Settings:
     public_base_url: str = ""
     reload_token: str = ""
     privacy_contact: str = ""
+    # How to reach the team (an email address), sent when someone asks for a person (human_help).
+    support_contact: str = ""
     # The Groq router (engine/router.py): labels only, never text a voter sees. Off by default.
     router: str = "off"
     groq_api_key: str = ""
