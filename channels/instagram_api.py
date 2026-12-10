@@ -31,7 +31,9 @@ from __future__ import annotations
 
 import time
 
-from channels.meta import MetaHTTP
+from urllib.parse import urlsplit
+
+from channels.meta import GraphError, MetaHTTP
 
 MAX_COMMENT_PAGES = 3
 # The comment author: `from{id,username}` per the IG Comment reference; `username`
@@ -39,6 +41,8 @@ MAX_COMMENT_PAGES = 3
 COMMENT_FIELDS = "id,text,timestamp,parent_id,from{id,username},username"
 # Both need instagram_manage_comments.
 WEBHOOK_FIELDS = "comments,mentions"
+# Hosts Meta serves post images from (media_url).
+CDN_HOSTS = (".cdninstagram.com", ".fbcdn.net")
 
 
 class InstagramClient(MetaHTTP):
@@ -98,6 +102,24 @@ class InstagramClient(MetaHTTP):
         fields = f"mentioned_media.media_id({media_id}){{caption}}"
         data = self._request("GET", self.user_path, params={"fields": fields}).json()
         return ((data.get("mentioned_media") or {}).get("caption")) or ""
+
+    def mentioned_media(self, media_id: str) -> dict:
+        """caption, media_type and media_url of a post whose caption mentions us."""
+        fields = f"mentioned_media.media_id({media_id}){{caption,media_type,media_url}}"
+        data = self._request("GET", self.user_path, params={"fields": fields}).json()
+        return data.get("mentioned_media") or {}
+
+    def download_image(self, url: str, max_bytes: int) -> tuple[bytes, str]:
+        """A post's image from Meta's CDN. No token is sent: media_url is a signed CDN link."""
+        host = (urlsplit(url).hostname or "").lower()
+        if urlsplit(url).scheme != "https" or not host.endswith(CDN_HOSTS):
+            raise GraphError("media_url is not on Meta's CDN")
+        resp = self.http.get(url, follow_redirects=False)
+        if resp.status_code >= 400:
+            raise GraphError(f"GET media_url failed: HTTP {resp.status_code}", resp.status_code)
+        if len(resp.content) > max_bytes:
+            raise GraphError("image too large")
+        return resp.content, resp.headers.get("content-type", "")
 
     def reply_to_mention(self, media_id: str, comment_id: str | None, message: str) -> dict:
         params = {"media_id": media_id, "message": message}

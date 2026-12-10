@@ -12,6 +12,7 @@ import time
 from collections import deque
 
 from channels.meta import GraphError, verify_signature
+from engine.ocr import OcrError
 from engine.service import InputError
 from engine.speech import SpeechError
 from engine.system_lines import CHOICE_NAMES, CHOICE_NUMBERS, CHOICE_ORDER, language_question, line, offered
@@ -137,7 +138,8 @@ class WhatsAppHandler:
         context = msg.get("context") or {}
         forwarded = bool(context.get("forwarded") or context.get("frequently_forwarded"))
         mtype = msg.get("type")
-        if mtype in ("text", "audio", "interactive"):
+        reads_image = mtype == "image" and self.verity.images_enabled()
+        if mtype in ("text", "audio", "interactive") or reads_image:
             self._typing(msg.get("id"))
         if mtype == "text":
             self._on_text(sender, ((msg.get("text") or {}).get("body") or ""), forwarded)
@@ -145,6 +147,8 @@ class WhatsAppHandler:
             self._on_audio(sender, msg.get("audio") or {}, forwarded)
         elif mtype == "interactive":
             self._on_button(sender, msg.get("interactive") or {})
+        elif reads_image:
+            self._on_image(sender, msg.get("image") or {})
         elif mtype in UNSUPPORTED_MEDIA:
             self._send_line(sender, "media_unsupported")
 
@@ -233,6 +237,30 @@ class WhatsAppHandler:
             with self._lock:
                 self._pending[sender] = (transcript, forwarded, self.clock() + PENDING_SECONDS, True)
         self._send(sender, reply, spoken=True)
+
+    def _on_image(self, sender: str, image: dict) -> None:
+        """A screenshot, poster or forwarded image: the text in it is checked like a forward."""
+        lang = self._remembered_lang(sender)
+        try:
+            data, mime = self.graph.download_media(image.get("id"))
+        except Exception as exc:  # noqa: BLE001
+            print(f"whatsapp: media download failed: {type(exc).__name__}", file=sys.stderr)
+            self._send_line(sender, "image_failed", lang)
+            return
+        try:
+            reply, _ = self.verity.ask_image(
+                data, mime or image.get("mime_type"), "whatsapp", caption=image.get("caption") or "", lang_hint=lang
+            )
+        except (OcrError, InputError) as exc:
+            self._send_line(sender, exc.code, lang)
+            return
+        except Exception as exc:  # noqa: BLE001
+            print(f"whatsapp: image question failed: {type(exc).__name__}", file=sys.stderr)
+            self._send_line(sender, "internal", lang)
+            return
+        finally:
+            data = None  # drop the image straight away
+        self._send(sender, reply, spoken=False)
 
     # -- sending ---------------------------------------------------------------
 

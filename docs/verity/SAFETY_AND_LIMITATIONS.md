@@ -11,7 +11,9 @@
   official documents; the organisers' synthetic FAQ provides the question list; test
   questions are written by the team. No real voters' messages are collected.
 - [x] **Nonpartisan.** No candidate or party names in any card; partisan questions get card
-  C-001 ("Verity only explains how voting works"). No persuasion, targeting or profiling.
+  C-001 ("Verity only explains how voting works"). A fixed pattern check (`engine/partisan.py`)
+  sends typed questions about who to vote for, who will win or which party is best to C-001
+  before matching, and never sends them to the router. No persuasion, targeting or profiling.
 - [x] **Human oversight.** Every answer is written and checked by people before it can be
   served; Verity decides nothing about any person.
 
@@ -24,6 +26,7 @@
 | **Over-refusal** (valid question refused) | Voters who then have to look elsewhere | Medium | Low | Refusal points to the official INEC route; refusal rate monitored | Low |
 | **Bias against a language or accent** | Pidgin speakers, Yoruba/Hausa/Igbo speakers, strong accents | High (speech) | Medium | Separate Pidgin index; "English or Pidgin?" check; voice and text both available; per-language evaluation | Medium: no reviewed Yoruba, Hausa or Igbo cards yet |
 | **Privacy breach** | Voters whose number or voice is exposed | Low (our side) | High | Verity stores no text, transcripts, audio, phone numbers or IDs; log has no such columns; secrets only in `.env` | Third-party retention (see §3) |
+| **Picture misread or mismatched** (a screenshot's text read wrongly, or matched to the wrong INEC statement) | Voters who forward a picture | Medium | Medium | Verity never judges a picture; it only quotes INEC or a named fact-checker, with the link. Each part of the text must pass the claim matcher's coverage check and the strict `FACTCHECK_THRESHOLD`; otherwise "we can't confirm this yet". Unsure text boxes are dropped. Photos without words (deepfakes) are not checked at all | Low |
 | **Misuse by bad actors** (screenshot out of context, fake "Verity" accounts) | The public | Medium | Medium | Every answer includes its source; official channels to be listed publicly | Medium |
 | **Adversarial manipulation** (spam, forged webhooks, prompt-style tricks) | Service availability, costs | Medium | Low–Medium | Webhook signatures checked (Meta HMAC, Twilio signature); 10 messages/minute per WhatsApp sender; duplicate messages dropped; the LLM's output is limited to fixed labels; anything else is ignored and today's path is used; the voter's text is sent as data, never as instructions | Low |
 | **Over-reliance** (treating Verity as INEC) | Voters | Medium | Medium | Footer and replies say answers come from INEC sources; refusals point to INEC; "not approved for operational use" | Medium |
@@ -54,7 +57,7 @@ duplicates. Phone callers' numbers are never read.
 
 | Service | What it receives | Notes |
 |---|---|---|
-| Meta (WhatsApp Cloud API) | Messages, voice notes, phone numbers | Inherent to using WhatsApp |
+| Meta (WhatsApp Cloud API) | Messages, voice notes, pictures, phone numbers | Inherent to using WhatsApp |
 | Twilio (phone line) | The call audio and caller's number; Twilio's speech recognition produces the transcript | No recording is requested by Verity. **[TO FILL: check Twilio's retention of call logs and speech results.]** |
 | Speech-to-text provider | The voice note audio | **YarnGPT's documentation says uploaded transcription audio is kept for 12 months and the transcript after that.** **[TO FILL: the chosen provider and its retention.]** |
 | YarnGPT text-to-speech | Card text only (no personal data) | |

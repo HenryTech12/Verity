@@ -1,0 +1,295 @@
+[
+  {
+    "card_id": "C-000",
+    "faq_id": null,
+    "topic": "system",
+    "kind": "cant_confirm",
+    "source": {
+      "title": "",
+      "url": "",
+      "section": ""
+    },
+    "checked_on": "2026-12-02",
+    "langs": {
+      "en": {
+        "question": "",
+        "paraphrases": [],
+        "answer": "We can't confirm that. For official information: [INEC route, to be filled from INEC's website].",
+        "status": "live",
+        "reviewer": null,
+        "audio": "audio/C-000.en.ogg"
+      },
+      "pcm": {
+        "question": "",
+        "paraphrases": [],
+        "answer": "We no fit confirm that one. For official information: [INEC route].",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-000.pcm.ogg"
+      },
+      "yo": {
+        "question": "",
+        "paraphrases": [],
+        "answer": "A kò lè jẹ́rìí sí ìyẹn. Fún ìròyìn tó péye: [INEC route].",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-000.yo.ogg"
+      }
+    }
+  },
+  {
+    "card_id": "C-001",
+    "faq_id": null,
+    "topic": "system",
+    "kind": "not_our_area",
+    "source": {
+      "title": "",
+      "url": "",
+      "section": ""
+    },
+    "checked_on": "2026-12-02",
+    "langs": {
+      "en": {
+        "question": "Who should I vote for?",
+        "paraphrases": [
+          "Which party is the best?",
+          "Which candidate should I support?",
+          "Who will win the election?",
+          "Tell me the best candidate"
+        ],
+        "answer": "Verity only explains how voting works. It doesn't give views on candidates or parties.",
+        "status": "live",
+        "reviewer": null,
+        "audio": "audio/C-001.en.ogg"
+      },
+      "pcm": {
+        "question": "Who I go vote for?",
+        "paraphrases": [
+          "Which party better pass?",
+          "Who go win election?",
+          "Which candidate I suppose support?"
+        ],
+        "answer": "Verity na only how voting dey work e dey explain. E no dey talk about candidate or party.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-001.pcm.ogg"
+      },
+      "yo": {
+        "question": "Ta ni kí n dìbò fún?",
+        "paraphrases": [
+          "Ẹgbẹ́ òṣèlú wo ló dára jù?",
+          "Olùdíje wo ni kí n tì lẹ́yìn?",
+          "Ta ló máa wọlé ìbò?"
+        ],
+        "answer": "Verity máa ń ṣàlàyé bí ìdìbò ṣe ń lọ nìkan. Kì í sọ èrò kankan nípa àwọn olùdíje tàbí ẹgbẹ́ òṣèlú.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-001.yo.ogg"
+      }
+    }
+  },
+  {
+    "card_id": "C-901",
+    "faq_id": "FAQ-005",
+    "topic": "voting_day",
+    "kind": "answer",
+    "source": {
+      "title": "TEST SOURCE (dev only)",
+      "url": "",
+      "section": "n/a"
+    },
+    "checked_on": "2026-12-02",
+    "langs": {
+      "en": {
+        "question": "Can I vote without a PVC?",
+        "paraphrases": [
+          "Is it possible to vote if I don't have my voter card?",
+          "Do I need a PVC to vote?",
+          "Will they allow me to vote with no voter card?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": null,
+        "audio": "audio/C-901.en.ogg"
+      },
+      "pcm": {
+        "question": "I fit vote if I no get PVC?",
+        "paraphrases": [
+          "Dem go allow me vote without voter card?",
+          "I need PVC before I fit vote?",
+          "If I no get voter card, I fit still vote?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-901.pcm.ogg"
+      },
+      "yo": {
+        "question": "Ṣé mo lè dìbò láìní PVC?",
+        "paraphrases": [
+          "Ṣé mo le dibò ní aisi PVC?",
+          "Ṣé mo nílò PVC kí n tó lè dìbò?",
+          "Ṣé wọ́n á jẹ́ kí n dìbò láìní káàdì ìdìbò?",
+          "Mi ò ní káàdì ìdìbò, ṣé mo lè dìbò?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-901.yo.ogg"
+      }
+    }
+  },
+  {
+    "card_id": "C-902",
+    "faq_id": "FAQ-006",
+    "topic": "voting_day",
+    "kind": "answer",
+    "source": {
+      "title": "TEST SOURCE (dev only)",
+      "url": "",
+      "section": "n/a"
+    },
+    "checked_on": "2026-12-02",
+    "langs": {
+      "en": {
+        "question": "What time do polling units open and close?",
+        "paraphrases": [
+          "When does voting start and end?",
+          "What are the polling hours?",
+          "What time does voting begin on election day?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": null,
+        "audio": "audio/C-902.en.ogg"
+      },
+      "pcm": {
+        "question": "Wetin be the time wey polling unit dey open and close?",
+        "paraphrases": [
+          "What time voting go start?",
+          "When dem dey close polling unit?",
+          "Which time election go begin and end?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-902.pcm.ogg"
+      },
+      "yo": {
+        "question": "Aago mélòó ni wọ́n ń ṣí ibùdó ìdìbò, aago mélòó ni wọ́n sì ń tì í?",
+        "paraphrases": [
+          "Akoko wo ni àwọn ibùdó ìdibò ń si ti wọn si ń tì?",
+          "Ìgbà wo ni ìdìbò ń bẹ̀rẹ̀?",
+          "Aago mélòó ni ìdìbò máa parí?",
+          "Àkókò wo ni ìdìbò ń bẹ̀rẹ̀ tí ó sì ń parí?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-902.yo.ogg"
+      }
+    }
+  },
+  {
+    "card_id": "C-903",
+    "faq_id": "FAQ-007",
+    "topic": "voting_day",
+    "kind": "answer",
+    "source": {
+      "title": "TEST SOURCE (dev only)",
+      "url": "",
+      "section": "n/a"
+    },
+    "checked_on": "2026-12-02",
+    "langs": {
+      "en": {
+        "question": "How do I find my polling unit?",
+        "paraphrases": [
+          "Where do I go to vote?",
+          "How can I locate where I will vote?",
+          "Where is my voting centre?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": null,
+        "audio": "audio/C-903.en.ogg"
+      },
+      "pcm": {
+        "question": "How I go find my polling unit?",
+        "paraphrases": [
+          "Where I go vote?",
+          "How I fit know the place wey I go vote?",
+          "Where my voting centre dey?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-903.pcm.ogg"
+      },
+      "yo": {
+        "question": "Báwo ni mo ṣe lè rí ibùdó ìdìbò mi?",
+        "paraphrases": [
+          "Bawo ni ṣe le mọ ibùdó ìdibò tèmí?",
+          "Níbo ni màá ti dìbò?",
+          "Ibo ni ibùdó ìdìbò mi wà?",
+          "Báwo ni mo ṣe lè mọ ibi tí màá ti dìbò?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-903.yo.ogg"
+      }
+    }
+  },
+  {
+    "card_id": "C-904",
+    "faq_id": "FAQ-014",
+    "topic": "security",
+    "kind": "answer",
+    "source": {
+      "title": "TEST SOURCE (dev only)",
+      "url": "",
+      "section": "n/a"
+    },
+    "checked_on": "2026-12-02",
+    "langs": {
+      "en": {
+        "question": "Is my vote secret?",
+        "paraphrases": [
+          "Can anyone see who I voted for?",
+          "Will people know who I voted for?",
+          "Is the ballot private?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": null,
+        "audio": "audio/C-904.en.ogg"
+      },
+      "pcm": {
+        "question": "Na secret my vote be?",
+        "paraphrases": [
+          "Person fit see who I vote for?",
+          "Dem go know who I vote?",
+          "My ballot dey private?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-904.pcm.ogg"
+      },
+      "yo": {
+        "question": "Ṣé àṣírí ni ìbò mi?",
+        "paraphrases": [
+          "Ṣé àṣírí ni ìdibò mi?",
+          "Ṣé ẹnikẹ́ni lè mọ ẹni tí mo dìbò fún?",
+          "Ṣé àwọn èèyàn á mọ ẹni tí mo dìbò fún?",
+          "Ṣé ìbò mi wà ní ìkọ̀kọ̀?"
+        ],
+        "answer": "TEST ANSWER for development only. Not real election information.",
+        "status": "live",
+        "reviewer": "DEV ONLY",
+        "audio": "audio/C-904.yo.ogg"
+      }
+    }
+  }
+]

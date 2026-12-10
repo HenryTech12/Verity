@@ -9,6 +9,7 @@ and source. It is a retrieval system, not a generative one.
 | | |
 | --- | --- |
 | System type | Retrieval: TF-IDF matcher (character 2–4-grams + word 1–2-grams) over card questions and paraphrases, with a refusal threshold |
+| Pictures | RapidOCR 3.10 (PP-OCRv6 small detection and recognition models, ONNX) on Verity's own server; reads the words only, never judges a picture |
 | Speech | Speech-to-text by an external provider (Deepgram or YarnGPT, **[TO FILL: chosen provider]**); Twilio speech recognition on the phone line; YarnGPT text-to-speech for card audio |
 | Version | 0.1.0 (engine), December 2026 |
 | Authors | Team Verity: Fakorode Henry (backend), Muiz Adeyemi (AI/ML, evaluation), Yusuf Abdulwahab (cards, frontend) |
@@ -72,7 +73,9 @@ large enough.
 Development check only (dummy cards, **not** a result): on the 6 development cards, holding
 out each of 31 paraphrases at THRESHOLD = 0.338 gave 27 correct, 3 wrong card, 1 refused.
 
-**Baseline:** **[TO FILL]**, e.g. word-only TF-IDF or exact keyword match, on the same test set.
+**Baseline:** the organisers' notebook 03 matcher (character TF-IDF over the FAQ questions in
+`data/synthetic/voter_info_faq_multilingual.csv`), run on the same test set with
+`python eval/run_eval.py --baseline`. **[TO FILL: its results.]**
 
 ## Error analysis
 
@@ -129,6 +132,15 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 | Abstention | No match gives C-002 ("We can't confirm this yet", with INEC's contacts) or C-000 |
 | Data | Publishers checked for IFCN status and terms; link-only reuse; our own summaries. See the second part of [DATASHEET.md](DATASHEET.md) |
 
+## Picture reading (optional, off unless `OCR_PROVIDER=rapidocr`)
+
+| | |
+| --- | --- |
+| What it does | Reads the words in a screenshot or poster (WhatsApp, an Instagram post that tags Verity, web). The words are then matched like a forwarded message: INEC statement or fact-check, else "we can't confirm this yet". It never produces text a voter sees and never judges a picture |
+| Model | RapidOCR 3.10.1, PP-OCRv6 small detection and recognition (ONNX, inside the package), run on Verity's server; no picture leaves it |
+| Checks done (10 December 2026) | A rendered WhatsApp-style screenshot (page banner, red "BREAKING NEWS" block, three lines of text, a time stamp, JPEG quality 60): every line read correctly, about 1 s for the first picture (models loading) and 0.5 s after; with draft S-004 exported for the test, it matched S-004 at 0.87. Memory: about 120 MB more once loaded |
+| Known limits | Photos without words (AI images, deepfakes) can't be checked. Handwriting, heavy filters, tiny or curved text are read poorly. The model is trained for Latin and Chinese scripts: Yoruba tone marks are likely dropped, so Yoruba picture text matches less well. Boxes the reader is less than 50% sure of are dropped. **[TO FILL: a test on real forwarded screenshots (with consent), with the share read correctly and matched.]** |
+
 ## The Groq router (optional, off by default)
 
 | | |
@@ -173,7 +185,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 
 ## Maintenance
 
-- Owner: Team Verity. **[TO FILL: contact for issues, e.g. a team email or GitHub issues.]**
+- Owner: Team Verity. Report issues on https://github.com/HenryTech12/Verity/issues.
 - Cards are rechecked against sources before each election cycle (`checked_on` per card).
 - After any card change: export, rerun `make threshold`, rerun the evaluation, then reload.
 - Monitoring: refusal rate and card frequency from the request log; a rising refusal rate

@@ -24,7 +24,7 @@ Every answer is a pre-written, human-checked **answer card** taken from official
 - generate answers. An LLM (Groq, only when `ROUTER=groq`) may only label messages: kind, area, language and whether there are two questions. It never writes text a voter sees;
 - call or scrape live INEC systems (voter verification, polling unit locator, IReV);
 - store message text, transcripts, audio, phone numbers, WhatsApp IDs or usernames (the log holds only time, channel, language, card ID, score, refused, latency and error code);
-- talk about candidates or parties: partisan questions get card C-001;
+- talk about candidates or parties: partisan questions get card C-001. Before matching, a fixed list of word patterns (`engine/partisan.py`, no model) catches typed questions asking who or which party to vote for or support, who will win, or who is best, so a reworded one can't land on an answer card;
 - tell people a rumour is "false": forwarded messages get the official guidance, prefixed "Here is what INEC's official guidance says:".
 
 ## Submission documents
@@ -79,6 +79,7 @@ curl -X POST localhost:8000/v1/ask -H 'Content-Type: application/json' \
 curl -X POST localhost:8000/v1/ask -H 'Content-Type: application/json' \
      -d '{"text":"Can I vote without a PVC?","forwarded":true}'
 curl -X POST localhost:8000/v1/ask/audio -F file=@question.ogg -F channel=web
+curl -X POST localhost:8000/v1/ask/image -F file=@screenshot.jpg -F channel=web   # needs OCR_PROVIDER
 ```
 
 API docs: http://localhost:8000/docs. Placeholder web page: http://localhost:8000/web/.
@@ -172,7 +173,7 @@ Start the server (`make run` or `make run-dev`) and open a tunnel to port 8000, 
 
 Verity only ever replies to messages people send it; it never messages anyone first.
 
-What users see: blue ticks and "typing…" straight away; the answer with its source; for a voice note, the text answer and the card's audio clip. If the language is unclear, two buttons (English, Pidgin); typing 1 or 2 also works. Messages Meta redelivers after downtime are skipped if older than `WHATSAPP_MAX_AGE_SECONDS` (default 600). Voice notes need `STT_PROVIDER` set; a transcription that takes longer than `STT_TIMEOUT` (20 s) gets the "couldn't hear that" line.
+What users see: blue ticks and "typing…" straight away; the answer with its source; for a voice note, the text answer and the card's audio clip. If the language is unclear, two buttons (English, Pidgin); typing 1 or 2 also works. A message that matches no card in any language ("Hu") skips the buttons and gets the "can't confirm" reply. Messages Meta redelivers after downtime are skipped if older than `WHATSAPP_MAX_AGE_SECONDS` (default 600). Voice notes need `STT_PROVIDER` set; a transcription that takes longer than `STT_TIMEOUT` (20 s) gets the "couldn't hear that" line.
 
 ### 3. Instagram (replies under comments on Verity's posts)
 
@@ -243,6 +244,7 @@ Check before relying on it: that `en-NG` speech recognition and the `TWILIO_SAY_
 | --- | --- | --- |
 | Card clips | `YARNGPT_API_KEY`, `YARNGPT_VOICE_EN`, `YARNGPT_VOICE_PCM`, `YARNGPT_VOICE_YO` (voice ids from `--list-voices`; they change, so never hardcode one) | Run `python scripts/make_card_audio.py --dry-run` first: it lists what would be made and how many characters, and spends nothing. Then `make audio` makes `audio/<card>.<lang>.ogg` for every usable entry: the card's answer, then "This is from [document]." Each job's ID and Idempotency-Key go in `audio/manifest.json`; the key comes from card ID, language, voice and text, so re-runs skip clips that are up to date and never pay twice, and edited text is remade. Clips recorded by hand (no manifest entry) are kept unless `--force`. `--voice-en`/`--voice-pcm` override the voices. `--prompts` makes the phone prompts in `audio/prompts/`. **Someone who speaks the language must listen to each clip before it goes live.** |
 | Real-time phone voice | `VOICE_PROVIDER=yarngpt` (key: `VOICE_API_KEY`, else `YARNGPT_API_KEY`) | Every line the phone line speaks without a recorded clip (card text and prompts) is voiced by YarnGPT's real-time endpoint, cached in memory, and played with `<Play>`. If YarnGPT fails, Twilio's `<Say>` reads it instead. |
+| Pictures (OCR) | `OCR_PROVIDER=rapidocr`, `OCR_TIMEOUT` (default 20) | Screenshots and posters sent on WhatsApp, or posts that tag Verity on Instagram, are read on this server; no picture leaves it, and neither the picture nor its text is stored or logged. The text is checked like a forwarded message: an INEC statement or fact-check that matches (each line and each run of up to 3 lines is also tried, since a screenshot carries other text), else "we can't confirm this yet". Verity never judges whether a picture is real. Photos with no words can't be checked. Memory: about 120 MB more, loaded with the first picture. Unset: pictures get "I can read text and listen to voice notes". |
 | Speech-to-text | `STT_PROVIDER=yarngpt`, `STT_TIMEOUT` (default 20); key: `STT_API_KEY`, else `YARNGPT_API_KEY` | Voice notes and web audio are uploaded to YarnGPT's transcription job and polled until done (a few seconds). The whole job, upload and retries included, must finish within `STT_TIMEOUT` seconds; otherwise the user gets "Sorry, I couldn't hear that". YarnGPT doesn't report which language was spoken, so the matcher picks the language and Verity never asks "English or Pidgin?". |
 
 Things to know before using it:
@@ -254,7 +256,7 @@ Things to know before using it:
 
 ## Yoruba
 
-The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
+The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Draft Yoruba rows for C-000, C-001 and the demo cards are in `data/cards/cards.csv`, waiting for a Yoruba speaker's review. For testing now, `CARDS_PATH=data/cards/dev_cards_yo.json` serves the development cards with Yoruba added (test answers only). Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
 
 What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV, each with a native-speaker `reviewer`):
 
@@ -352,7 +354,7 @@ The Fact Check API is used **only to discover links**. Its results live in `data
 
 `scripts/fetch_inec_news.py` collects new INEC press releases into `data/inec_news/` (gitignored) for the team to review. **It does nothing unless `INEC_FETCH_APPROVED=true`**, which the team sets only after the organisers confirm in writing that an automated once-a-day read of INEC's public news pages is acceptable (record who and when in `docs/verity/DATASHEET.md`). Until then it prints the manual procedure: a teammate reads the news page by hand. When approved, it reads robots.txt first and stops if it can't, uses a feed if the page offers one, fetches only new items, waits 3 seconds between requests, stops after 30, never follows redirects, and never touches voter verification, the polling-unit locator, IReV, the CVR portal or any login or form. Its User-Agent names the project and the contact in `INEC_FETCH_CONTACT`. Raw texts are deleted after 30 days.
 
-A teammate then writes S-cards from the statement itself (our own summary of at most 30 words, the statement's date and link) and exports them with `export_statements.py`.
+A teammate then writes S-cards from the statement itself (our own summary of at most 30 words, the statement's date and link) and exports them with `export_statements.py`. The link must be on inecnigeria.org or a post on INEC's official X account (`https://x.com/inecnigeria/status/…`): INEC often issues denials only on X. Drafts S-003 to S-006 (2026 denials: the neis.ng mock results, the chairman resignation rumour, a party-leadership poster, a governorship notice for six states) wait for their X post links and a check.
 
 ### Legal and rules
 
@@ -383,15 +385,17 @@ None of this is legal advice. It applies the published rules and terms conservat
 | `engine/normalize.py` | lowercase, strip tone marks, drop punctuation, apply `data/spelling_variants.csv`; used on both cards and questions |
 | `engine/cards.py` | loads and validates `cards.json`; `CardStore` decides which entries are usable (live, or any draft with `INCLUDE_DRAFTS`) |
 | `engine/match.py` | `build_matcher()` picks the matcher named by `MATCHER`. v0: per-language TF-IDF index over each card's question and paraphrases: 0.5 × character 2-4-grams + 0.5 × word 1-2-grams (Pidgin/English stop words removed, but "no" and "not" kept). Never matches C-000 |
+| `engine/partisan.py` | the partisan check: fixed word patterns on the normalized text; a typed match gets C-001 before matching or the router. Tests check every C-001 wording is caught and no answer card's wording is |
 | `engine/reply.py` | below THRESHOLD gives C-000; C-001 gives `not_our_area`; otherwise the card's answer plus `Source: title, section.`; forwarded messages get the rumour prefix |
 | `engine/system_lines.py` | every non-card line (intro, errors, language check). **The Pidgin lines are drafts that a Pidgin speaker must review.** |
 | `engine/service.py` | `Verity.ask()` / `ask_audio()`: the pipeline every channel calls |
 | `engine/factchecks.py` | INEC statement (S-) and fact-check (F-) cards: loading, expiry, and the claim matcher with its coverage check and `FACTCHECK_THRESHOLD` |
 | `engine/router.py`, `engine/groq_client.py`, `engine/redact.py` | optional Groq router (`ROUTER=groq`): personal details removed first, fixed labels, strict checks, 2-second limit, never raises |
 | `engine/speech.py` | ffmpeg to 16 kHz mono WAV, 0.3–60 s and 5 MB limits, provider registry; Deepgram and YarnGPT are registered as candidates |
+| `engine/ocr.py` | Picture reading: checks the image (JPEG, PNG or WebP, 8 MB), shrinks it to 2,000 px, reads its lines with RapidOCR on this server (`OCR_PROVIDER=rapidocr`, `OCR_TIMEOUT`), drops unsure text |
 | `engine/yarngpt.py` | YarnGPT client: transcription jobs, TTS jobs for card clips, real-time TTS for the phone |
 | `engine/log.py` | SQLite request log with no text, audio or sender columns; the router columns accept only fixed labels |
-| `engine/api.py` | FastAPI app: `/v1/ask`, `/v1/ask/audio`, `/v1/audio/{card}/{lang}`, `/v1/reload`, `/v1/health`, WhatsApp and phone webhooks, `/web` |
+| `engine/api.py` | FastAPI app: `/v1/ask`, `/v1/ask/audio`, `/v1/ask/image`, `/v1/audio/{card}/{lang}`, `/v1/reload`, `/v1/health`, WhatsApp and phone webhooks, `/web` |
 | `channels/phone.py` | Twilio Voice: TwiML call flow, Twilio signature check, card clips as MP3 for `<Play>`, optional YarnGPT voice |
 | `channels/meta.py`, `channels/whatsapp.py` | webhook signature check, Graph API client, WhatsApp handler (dedup, 10 messages/minute rate limit, "English or Pidgin?" follow-up, voice-note replies) |
 

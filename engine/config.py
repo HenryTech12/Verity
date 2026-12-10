@@ -36,6 +36,9 @@ class Settings:
     stt_api_key: str = ""
     stt_model: str = ""
     stt_timeout: float = 20.0
+    # Image reading (screenshots, posters): "rapidocr" runs on this server; empty turns it off.
+    ocr_provider: str = ""
+    ocr_timeout: float = 20.0
     whatsapp_max_age_seconds: int = 600
     twilio_auth_token: str = ""
     twilio_speech_language: str = "en-NG"
@@ -143,6 +146,14 @@ class Settings:
             )
         if not self.stt_timeout > 0:
             problems.append("STT_TIMEOUT must be a number of seconds above 0.")
+        if not self.ocr_timeout > 0:
+            problems.append("OCR_TIMEOUT must be a number of seconds above 0.")
+        if self.ocr_provider:
+            from engine import ocr  # imported here: ocr imports nothing from config
+
+            if self.ocr_provider not in ocr.providers():
+                problems.append(f"OCR_PROVIDER must be empty or one of {', '.join(ocr.providers())} "
+                                f"(got {self.ocr_provider!r}).")
         if self.router not in ROUTERS:
             problems.append(f"ROUTER must be one of {', '.join(ROUTERS)} (got {self.router!r}).")
         elif self.router == "groq":
@@ -283,7 +294,7 @@ INT_SETTINGS = ("whatsapp_max_age_seconds", "ig_poll_seconds", "ig_max_posts")
 
 
 def _coerce(name: str, value: str):
-    if name in ("threshold", "lang_min", "stt_timeout", "router_timeout", "router_clean_threshold",
+    if name in ("threshold", "lang_min", "stt_timeout", "ocr_timeout", "router_timeout", "router_clean_threshold",
                 "factcheck_threshold"):
         try:
             return float(value)

@@ -9,6 +9,11 @@ from __future__ import annotations
 
 from engine import LANG_NAMES
 
+_IMAGE_FAILED = {
+    "en": "Sorry, I couldn't read that picture. Please type what it says.",
+    "pcm": "Sorry, I no fit read that picture. Abeg type wetin e talk.",
+    "yo": "Ẹ má bínú, mi ò lè ka àwòrán yẹn. Ẹ jọ̀wọ́ kọ ohun tí ó wà níbẹ̀ sílẹ̀.",
+}
 _SPEECH_FAILED = {
     "en": "Sorry, I couldn't hear that. Please try again or type your question.",
     "pcm": "Sorry, I no hear am well. Abeg try again or type your question.",
@@ -17,6 +22,9 @@ _SPEECH_FAILED = {
 
 LINES: dict[str, dict[str, str]] = {
     "speech_failed": dict(_SPEECH_FAILED),
+    # Images (screenshots, posters): nothing readable, an unsupported file, or the reader failed.
+    "image_failed": dict(_IMAGE_FAILED),
+    "unsupported_image": dict(_IMAGE_FAILED),
     "unsupported_audio": dict(_SPEECH_FAILED),
     "audio_too_long": {
         "en": "Please ask one short question, under a minute.",

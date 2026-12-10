@@ -23,7 +23,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | `status` | draft, checked, reviewed, live; only live entries are served |
      | `reviewer` | Native-speaker reviewer (required for reviewed or live non-English entries) |
      | `audio_file` | Optional clip path (default `audio/<card_id>.<lang>.ogg`) |
-   - **Counts:** 534 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
+   - **Counts:** 552 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
      C-121 to C-369, each in English and Pidgin, all `draft`. C-129, C-133, C-230, C-292 and C-313
      were merged into other cards on 10 December 2026 because they answered the same question
      (C-129 became C-101). 260 cards have a drafted English
@@ -35,10 +35,17 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      Their Pidgin answers are empty, for a Pidgin speaker to write. C-103, C-113, C-115
      and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
      (2006-2023) were not used for answers, since the 2026 texts replace them. **[TO FILL: final counts of live entries per language.]**
+     Yoruba: 18 draft rows (C-000, C-001 and the 16 of C-101 to C-120 with an English answer),
+     added 10 December 2026. Each question is the developers' Yoruba wording; the organisers'
+     FAQ Yoruba wording is the first paraphrase, followed by 3 more (85 Yoruba wordings in all).
+     The answers are the developers' Yoruba translations of the English drafts: a Yoruba speaker
+     must check and correct each one and sign the `reviewer` column before it can go live.
      The development set has 6 cards × 2 languages, all marked live for testing.
+     `dev_cards_yo.csv` is the same set plus Yoruba rows (test answers), served on Render for
+     Yoruba testing; `make export-dev-yo` rebuilds its committed `dev_cards_yo.json`.
      The off-topic set has 20 questions (10 English, 10 Pidgin).
-   - **Missing data:** Yoruba, Hausa and Igbo entries do not exist yet; the organisers'
-     FAQ has translations of the questions in those languages but no answers.
+   - **Missing data:** Hausa and Igbo entries do not exist yet, and Yoruba only as unreviewed
+     drafts; the organisers' FAQ has translations of the questions in those languages but no answers.
    - **Synthetic, public or authorised?** The question list comes from the organisers'
      synthetic FAQ; paraphrases are written by the team; answers are paraphrased from
      public official documents. **No personal or sensitive data.**
@@ -47,8 +54,13 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
    `en` and `pcm_draft` columns), plus questions the team expects voters to ask.
    Answers: written by the team from official INEC publications and the Electoral Act 2026,
    each recorded in `sources/README.md` with its URL, download date and who downloaded it.
-   No scraping, and no use of live INEC systems. Time frame: **[TO FILL: dates the cards were written and checked]**.
-   **[TO FILL: list the source documents used.]**
+   No scraping, and no use of live INEC systems. Time frame: cards written 2–10 December 2026 (git history of `data/cards/cards.csv`);
+   **[TO FILL: dates the cards were checked.]**
+   Source documents cited by the cards (rows of `cards.csv`, 10 December 2026): Electoral Act 2026
+   (348 rows), Regulations and Guidelines for the Conduct of Elections 2026 (148), Regulations and
+   Guidelines for Political Parties 2026 (20), INEC's contact page (4) and the Policy on Election
+   Technology Acquisition and Deployment (PETAD) 2025 (4); 10 rows (C-000, C-001 and the system
+   cards) cite no document. Files, URLs and download dates are in `sources/README.md`.
 
 4. **Preprocessing.** `scripts/export_cards.py` validates every row and writes
    `cards.json`. At start-up, card texts are normalised exactly like user questions:
@@ -67,11 +79,12 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
 
 7. **Maintenance.** Owner: Yusuf Abdulwahab (card content), with Fakorode Henry (export and
    engine). Recheck every card against its source before each election cycle and whenever
-   INEC publishes new guidance; update `checked_on`. Report errors via **[TO FILL: GitHub
-   issues or team email]**. No retention issue, since the cards hold no personal data.
+   INEC publishes new guidance; update `checked_on`. Report errors via GitHub issues on
+   https://github.com/HenryTech12/Verity/issues. No retention issue, since the cards hold no personal data.
 
 8. **Known limitations and biases.**
-   - English and Pidgin only so far; no reviewed Yoruba, Hausa or Igbo answers.
+   - English and Pidgin only so far, plus unreviewed Yoruba drafts for the demo cards; no
+     reviewed Yoruba, Hausa or Igbo answers.
    - Paraphrases are written by a small team and may not reflect how different regions,
      age groups or less-educated voters phrase questions.
    - Pidgin spelling varies a lot; `spelling_variants.csv` only covers what the team has added.
