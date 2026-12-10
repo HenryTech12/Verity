@@ -34,8 +34,8 @@ Our targets:
 - **Leakage check:** `eval/run_eval.py` normalises every test question and every card
   question and paraphrase the same way the engine does, and stops if any are identical.
   On 10 December, three new paraphrases were found identical to test questions (T-0034,
-  T-0105, T-0109). The fix is to reword those card paraphrases **[TO FILL: date done]**;
-  the test set is left unchanged.
+  T-0105, T-0109). Those card wordings were changed the same day (pull request #31), the
+  test set was left unchanged, and the check then found no matches.
 - **Labels and the larger card set:** the expected cards were set when only C-101 to C-120
   existed. Main evaluation runs use those cards live; any later relabelling for a larger
   card set is recorded as a new version, done from the cards, not from model results.

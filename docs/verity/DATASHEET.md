@@ -23,14 +23,16 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | `status` | draft, checked, reviewed, live; only live entries are served |
      | `reviewer` | Native-speaker reviewer (required for reviewed or live non-English entries) |
      | `audio_file` | Optional clip path (default `audio/<card_id>.<lang>.ogg`) |
-   - **Counts:** 544 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
-     C-121 to C-369, each in English and Pidgin, all `draft`. 264 cards have a drafted English
+   - **Counts:** 534 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
+     C-121 to C-369, each in English and Pidgin, all `draft`. C-129, C-133, C-230, C-292 and C-313
+     were merged into other cards on 10 December 2026 because they answered the same question
+     (C-129 became C-101). 260 cards have a drafted English
      answer, quoted from the Electoral Act 2026, the 2026 Regulations and Guidelines for the Conduct
      of Elections, the 2026 Regulations and Guidelines for Political Parties, or INEC's 2025 election
-     technology policy (PETAD). Together they have 1,157 English and 850 Pidgin wordings (questions
-     and paraphrases). Their passages are in `data/cards/evidence.csv`, checked word for word
+     technology policy (PETAD). The sheet has 1,291 English and 960 Pidgin wordings (questions
+     and paraphrases); no wording appears on two cards. Their passages are in `data/cards/evidence.csv`, checked word for word
      by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
-     Their Pidgin answers are empty, for a Pidgin speaker to write. C-101, C-103, C-113, C-115
+     Their Pidgin answers are empty, for a Pidgin speaker to write. C-103, C-113, C-115
      and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
      (2006-2023) were not used for answers, since the 2026 texts replace them. **[TO FILL: final counts of live entries per language.]**
      The development set has 6 cards × 2 languages, all marked live for testing.
