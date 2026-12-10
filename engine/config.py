@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass, fields, replace
 from pathlib import Path
 
@@ -76,6 +77,13 @@ class Settings:
     # true only once Zero Data Retention is switched on in Groq's Data Controls settings.
     groq_zdr: bool = False
     web_dir: str = "channels/web"
+    # Browser origins allowed to call the API (CORS), e.g. Wahab's React demo.
+    # Comma-separated in CORS_ORIGINS; empty means no CORS headers at all.
+    cors_origins: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        if not isinstance(self.cors_origins, tuple):
+            object.__setattr__(self, "cors_origins", parse_cors_origins(self.cors_origins))
 
     @classmethod
     def from_env(cls, env_file: str | os.PathLike | None = ".env", **overrides) -> "Settings":
@@ -235,6 +243,30 @@ def _strip_comment(value: str) -> str:
     return value.strip()
 
 
+def parse_cors_origins(value) -> tuple[str, ...]:
+    """CORS_ORIGINS -> a tuple of origins. Raises ConfigError on "*" or anything
+    that isn't an http(s) origin (scheme://host[:port], no path)."""
+    items = value.split(",") if isinstance(value, str) else list(value)
+    origins = []
+    for item in items:
+        # Browsers send origins in lower case, and CORSMiddleware compares exactly.
+        origin = str(item).strip().rstrip("/").lower()
+        if not origin:
+            continue
+        if "*" in origin:
+            raise ConfigError("CORS_ORIGINS must list exact origins; \"*\" is not allowed.")
+        if not _ORIGIN.fullmatch(origin):
+            raise ConfigError(
+                f"CORS_ORIGINS entries must look like https://host or http://host:port (no path), got {origin!r}."
+            )
+        if origin not in origins:
+            origins.append(origin)
+    return tuple(origins)
+
+
+_ORIGIN = re.compile(r"https?://(?:[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*|\[[0-9A-Fa-f:.]+\])(?::[0-9]{1,5})?")
+
+
 INT_SETTINGS = ("whatsapp_max_age_seconds", "ig_poll_seconds", "ig_max_posts")
 
 
@@ -251,6 +283,8 @@ def _coerce(name: str, value: str):
             raise ConfigError(f"{name.upper()} must be a whole number, got {value!r}") from exc
     if name in ("router", "groq_reasoning_effort"):
         return value.strip().lower()
+    if name == "cors_origins":
+        return parse_cors_origins(value)
     if name in ("include_drafts", "groq_zdr"):
         return value.strip().lower() in ("1", "true", "yes", "on")
     return value

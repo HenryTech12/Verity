@@ -205,3 +205,90 @@ def test_data_deletion_page(client):
     r = client.get("/data-deletion", follow_redirects=False)
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
     assert 'id="data-deletion"' in r.text
+
+
+# --- CORS (Wahab's React web demo) ---------------------------------------
+
+DEMO = "http://localhost:5173"
+
+
+@pytest.fixture
+def cors_client(settings, verity, graph):
+    verity.settings = settings = settings.with_overrides(cors_origins=(DEMO,))
+    app = create_app(settings, verity=verity, graph=graph)
+    with TestClient(app, raise_server_exceptions=False) as c:
+        yield c
+
+
+def preflight(client, origin=DEMO, headers="Content-Type"):
+    return client.options("/v1/ask", headers={
+        "Origin": origin,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": headers,
+    })
+
+
+def test_cors_preflight_from_an_allowed_origin(cors_client):
+    r = preflight(cors_client)
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] == DEMO
+    assert set(r.headers["access-control-allow-methods"].split(", ")) == {"GET", "POST", "OPTIONS"}
+    # Starlette always adds the CORS-safelisted headers (Accept, Accept-Language, Content-Language).
+    allowed = {h.strip().lower() for h in r.headers["access-control-allow-headers"].split(",")}
+    assert "content-type" in allowed and "x-reload-token" not in allowed
+    assert r.headers["access-control-max-age"] == "600"
+    assert "access-control-allow-credentials" not in r.headers
+
+
+def test_cors_simple_request_from_an_allowed_origin(cors_client):
+    r = cors_client.post("/v1/ask", json={"text": "Can I vote without a PVC?"}, headers={"Origin": DEMO})
+    assert r.status_code == 200 and r.headers["access-control-allow-origin"] == DEMO
+
+
+def test_cors_disallowed_origin_gets_no_allow_origin(cors_client):
+    assert "access-control-allow-origin" not in preflight(cors_client, origin="https://evil.example").headers
+    r = cors_client.post("/v1/ask", json={"text": "hello"}, headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in r.headers
+
+
+def test_cors_preflight_for_the_reload_token_is_refused(cors_client):
+    r = cors_client.options("/v1/reload", headers={
+        "Origin": DEMO,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "X-Reload-Token",
+    })
+    assert r.status_code == 400
+    assert "x-reload-token" not in r.headers.get("access-control-allow-headers", "").lower()
+
+
+def test_no_cors_headers_when_cors_origins_is_empty(client):
+    assert preflight(client).headers.get("access-control-allow-origin") is None
+    r = client.post("/v1/ask", json={"text": "hello"}, headers={"Origin": DEMO})
+    assert r.status_code == 200 and not any(k.startswith("access-control-") for k in r.headers)
+
+
+@pytest.mark.parametrize("value", ["*", "http://localhost:5173,*", "http://localhost:5173/app", "localhost:5173", "ftp://x.com"])
+def test_bad_cors_origins_raise(value):
+    from engine.config import ConfigError, Settings
+
+    with pytest.raises(ConfigError):
+        Settings.from_env(None, cors_origins=value)
+
+
+def test_cors_origins_are_cleaned():
+    from engine.config import Settings
+
+    s = Settings.from_env(None, cors_origins=" http://localhost:5173/ , https://Demo.Example.com ,")
+    assert s.cors_origins == ("http://localhost:5173", "https://demo.example.com")
+    assert Settings.from_env(None, cors_origins="").cors_origins == ()
+
+
+def test_cors_headers_on_errors(cors_client, verity, monkeypatch):
+    r = cors_client.post("/v1/ask", json={"text": ""}, headers={"Origin": DEMO})
+    assert r.status_code == 400 and r.json()["error"]["code"] == "invalid_input"
+    assert r.headers["access-control-allow-origin"] == DEMO
+
+    monkeypatch.setattr(verity, "ask", lambda *a, **k: 1 / 0)
+    r = cors_client.post("/v1/ask", json={"text": "hello"}, headers={"Origin": DEMO})
+    assert r.status_code == 500 and r.json()["error"]["code"] == "internal"
+    assert r.headers["access-control-allow-origin"] == DEMO

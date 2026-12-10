@@ -83,6 +83,16 @@ curl -X POST localhost:8000/v1/ask/audio -F file=@question.ogg -F channel=web
 
 API docs: http://localhost:8000/docs. Placeholder web page: http://localhost:8000/web/.
 
+### Calling the API from a separate web app (CORS)
+
+Wahab's React demo runs on its own origin, so the API must list it in `CORS_ORIGINS`
+(comma-separated exact origins, no `*`, no path; `.env.example` has the Vite dev server,
+`http://localhost:5173`). On Render, add the demo's deployed origin too. Empty means no CORS.
+The browser may send `GET`/`POST` with `Content-Type`; `X-Reload-Token` is not allowed, so
+`/v1/reload` stays server-side. A reply's `audio_url` is a relative path
+(`/v1/audio/{card_id}/{lang}`): prefix it with the API base URL. It is `null` when the card has
+no clip. See [API_REFERENCE](docs/verity/API_REFERENCE.md#browser-clients-cors).
+
 Tested on Linux, Python 3.13, ffmpeg 6.1.
 
 ## Running on the real cards
