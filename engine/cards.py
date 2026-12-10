@@ -9,11 +9,14 @@ from pathlib import Path
 
 from engine import LANGS
 
-KINDS = ("answer", "cant_confirm", "not_our_area")
+KINDS = ("answer", "cant_confirm", "not_our_area", "unconfirmed_claim")
 STATUSES = ("draft", "checked", "reviewed", "live")
 ID_RE = re.compile(r"^C-\d{3}$")
 CANT_CONFIRM = "C-000"
 NOT_OUR_AREA = "C-001"
+# "We can't confirm this yet": for claims about events with no INEC statement and no published
+# fact-check (Part E). Optional: when it isn't usable in the reply language, C-000 is used.
+UNCONFIRMED = "C-002"
 
 
 class CardError(Exception):
@@ -67,6 +70,9 @@ def parse_cards(items: list) -> list[Card]:
         for lang, entry in (item.get("langs") or {}).items():
             if lang not in LANGS:
                 raise CardError(f"Card {cid}: unknown language {lang!r}")
+            if kind == "unconfirmed_claim" and (entry.get("question") or entry.get("paraphrases")):
+                # Never matched: it's only chosen after no INEC statement or fact-check matched.
+                raise CardError(f"Card {cid}: an unconfirmed_claim card has no question or paraphrases")
             status = entry.get("status")
             if status not in STATUSES:
                 raise CardError(f"Card {cid}/{lang}: unknown status {status!r}")

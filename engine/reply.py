@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -21,6 +22,7 @@ class Reply:
     source: dict | None = None
     audio_url: str | None = None
     audio_path: str | None = None  # server-side only, never sent to clients
+    phone_text: str | None = None  # server-side only: what the phone says when there's no clip
     score: float | None = None
     refused: bool = False
     # off, skipped, ok or fallback: how the Groq router took part (see engine.service._Turn).
@@ -29,6 +31,7 @@ class Reply:
     def public(self) -> dict:
         data = asdict(self)
         data.pop("audio_path")
+        data.pop("phone_text")
         return data
 
 
@@ -42,6 +45,34 @@ def audio_path_for(card_id: str, lang: str, entry: LangEntry | None, audio_dir: 
         if p.is_file():
             return p
     return None
+
+
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+_ITEM = re.compile(r",\s*(?:or|and)\s+|,\s*|\s+or\s+")
+
+
+def spoken_text(text: str) -> str:
+    """The text for the phone: drops list items a caller can't use (an email address or an
+    @handle), e.g. "call 0700-CALL-INEC, email x@y.ng, or check @inec." -> "call 0700-CALL-INEC."
+    Nothing is reworded; text with no "@" is returned unchanged."""
+    if "@" not in text:
+        return text
+    out = []
+    for sentence in _SENTENCE.split(text.strip()):
+        if "@" not in sentence:
+            out.append(sentence)
+            continue
+        head, colon, tail = sentence.rpartition(":")
+        if not colon:
+            head, tail = "", sentence
+        end = tail.rstrip()[-1:] if tail.rstrip()[-1:] in ".!?" else ""
+        items = [i.strip() for i in _ITEM.split(tail.rstrip().rstrip(".!?")) if i.strip()]
+        keep = [i for i in items if "@" not in i]
+        if not keep:
+            continue
+        listed = keep[0] if len(keep) == 1 else ", ".join(keep[:-1]) + ", or " + keep[-1]
+        out.append(f"{head}{colon} {listed}{end}" if colon else f"{listed}{end}")
+    return " ".join(out)
 
 
 def source_line(source: dict, lang: str = "en") -> str:
@@ -80,6 +111,7 @@ def card_reply(
         audio_path=str(clip) if clip else None,
         score=None if score is None else round(float(score), 4),
         refused=refused,
+        phone_text=spoken_text(text) if card.kind == "unconfirmed_claim" else None,
     )
 
 
@@ -120,5 +152,5 @@ def render(reply: Reply, channel: str) -> dict:
     if channel == "instagram":
         return {"text": reply.text}
     if channel == "phone":
-        return {"audio_path": reply.audio_path, "fallback_text": reply.text}
+        return {"audio_path": reply.audio_path, "fallback_text": reply.phone_text or reply.text}
     return reply.public()

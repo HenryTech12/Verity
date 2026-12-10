@@ -42,6 +42,7 @@ if str(ROOT) not in sys.path:
 from engine import LANGS  # noqa: E402
 from engine.cards import CardStore  # noqa: E402
 from engine.config import Settings  # noqa: E402
+from engine.reply import spoken_text  # noqa: E402
 from engine.system_lines import LINES, line  # noqa: E402
 from engine.yarngpt import YarnGPTClient, YarnGPTError  # noqa: E402
 
@@ -51,6 +52,9 @@ PROMPT_KEYS = ("phone_greeting", "phone_ask", "phone_not_heard", "phone_menu", "
 
 def clip_text(card, lang: str, entry) -> str:
     text = entry.answer.strip()
+    if card.kind == "unconfirmed_claim":
+        # C-002 is also the phone clip: the hotline only, not the email or @handle.
+        return spoken_text(text)
     if card.kind == "answer":
         document = (card.source.get("title") or "").strip()
         if document:
