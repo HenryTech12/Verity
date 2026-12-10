@@ -105,7 +105,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 - **Language confidence:** the trained language detector (`models/langid.joblib`) reports a
   confidence. Below `LANG_MIN`, Verity uses the language the user chose earlier, or asks
   "English or Pidgin?" instead of guessing. `training/train_langid.py` suggests `LANG_MIN`
-  from held-out data. **[TO FILL: detector accuracy per language and LANG_MIN, with date.]**
+  from held-out data. Held-out full sentences: en 98.5%, pcm 99.6%, yo 100%, ha 99.8%, ig 98.9%; short messages: en 83%, pcm 83%; frozen test set (report only): en 93.1%, pcm 90.1%. LANG_MIN = 0.66 (seed 13, scikit-learn 1.10.0, 10 December 2026; `eval/results/langid_20261210T033456Z.json`). Development-set comparison: `eval/results/langid_dev_comparison_20261210.md`.
 - **Rumour sorter confidence:** for forwarded messages, a class below 0.6 confidence is
   treated as an event claim, so an unsure call gets the safe "We can't confirm" card.
   The sorter ships only if no held-out event claim reaches the matcher. Until it ships
