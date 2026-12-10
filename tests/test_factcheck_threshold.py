@@ -70,6 +70,9 @@ def test_eval_scores_right_unconfirmed_and_wrong(tmp_path, capsys):
     assert "a," not in written  # no message text in results
 
 
-def test_eval_with_an_empty_test_set_says_muiz_writes_it(capsys):
-    assert rfe.main(["--test", "eval/factcheck_test.csv"], ask=lambda *a: {}) == 1
+def test_eval_with_an_empty_test_set_says_muiz_writes_it(capsys, tmp_path):
+    # An empty sheet, not the frozen eval/factcheck_test.csv (which now has rows).
+    empty = tmp_path / "factcheck_test.csv"
+    empty.write_text(",".join(rfe.COLUMNS) + "\n", encoding="utf-8")
+    assert rfe.main(["--test", str(empty)], ask=lambda *a: {}) == 1
     assert "Muiz writes it" in capsys.readouterr().out
