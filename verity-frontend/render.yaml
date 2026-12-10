@@ -1,0 +1,11 @@
+# Render static site for the web demo.
+# The backend must list this site's address in its CORS_ORIGINS setting.
+services:
+  - type: web
+    name: verity-web
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://verity-wg3x.onrender.com

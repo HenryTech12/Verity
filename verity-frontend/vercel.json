@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/v1/:path*", "destination": "https://verity-wg3x.onrender.com/v1/:path*" },
+    { "source": "/privacy", "destination": "https://verity-wg3x.onrender.com/privacy" }
+  ]
+}
