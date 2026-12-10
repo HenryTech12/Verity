@@ -41,9 +41,27 @@ refuse partisan questions.
 
 ## Training and data
 
-There is no trained model in the usual sense. The TF-IDF index is built at start-up from
-the answer cards: each card's question plus its paraphrases, per language. See
+The **answer matcher** is not a trained model: the TF-IDF index is built at start-up from
+the answer cards (each card's question plus its paraphrases, per language). See
 [DATASHEET.md](DATASHEET.md).
+
+Two small **trained helper models** decide *how* to handle a message; neither writes text:
+
+- **Language detector** (`models/langid.joblib`): character 1–5-gram TF-IDF and logistic
+  regression, trained on Eng-PidginEdu (English, Pidgin) and Wikipedia (Yoruba, Hausa, Igbo)
+  plus the organisers' FAQ and our cards. FLORES+ is used only to test it, never to train it.
+  Details and licences in [DATASHEET.md](DATASHEET.md#datasheet-language-detector-training-data).
+- **Rumour sorter** (`models/rumour_sorter.joblib`): see "Uncertainty and abstention".
+
+**Matcher v1 (not switched on).** A sentence-embedding matcher (`engine/match_embed.py`,
+`MATCHER=embed`) was built and compared with TF-IDF on development data only (the cards'
+own paraphrases held out one at a time, and `tests/dev_offtopic.csv`). On the 267 draft
+English cards (10 December 2026; Pidgin cards had no answers yet), embeddings found the
+right card more often (top-1: MiniLM-L12 33.0%, e5-small 32.3%, LaBSE 24.3%, TF-IDF 20.2%)
+but gave more wrong cards at their thresholds (564–596 vs 417 of 897). Fewer wrong cards is
+the rule that matters, they need PyTorch (too large for the demo host), and the low scores
+for every matcher mostly reflect overlapping draft cards, so production stays on TF-IDF.
+Results: `eval/results/matcher_compare_20261210T131256Z.json`.
 
 - Card set: 20 questions from the organisers' synthetic FAQ (C-101 to C-120) plus new ones
   (C-121 onwards), each in English and Pidgin. **[TO FILL: number of live cards per language.]**
@@ -75,7 +93,9 @@ out each of 31 paraphrases at THRESHOLD = 0.338 gave 27 correct, 3 wrong card, 1
 
 **Baseline:** the organisers' notebook 03 matcher (character TF-IDF over the FAQ questions in
 `data/synthetic/voter_info_faq_multilingual.csv`), run on the same test set with
-`python eval/run_eval.py --baseline`. **[TO FILL: its results.]**
+`python eval/run_eval.py --baseline` (9 December 2026): correct card English 87.5%,
+Pidgin 63.8%; it never refuses, so it answered all 42 must-refuse questions (16 partisan).
+See [EVALUATION_REPORT.md](EVALUATION_REPORT.md#3-baselines).
 
 ## Error analysis
 
