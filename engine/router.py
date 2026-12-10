@@ -17,6 +17,7 @@ from pathlib import Path
 
 from engine.config import Settings
 from engine.groq_client import GroqError
+from engine.redact import redact
 
 PROMPT_VERSION = "router_v1"
 PROMPT_PATH = Path(__file__).with_name("prompts") / f"{PROMPT_VERSION}.txt"
@@ -59,10 +60,11 @@ def prompt() -> str:
 
 
 def messages_for(text: str) -> list[dict]:
-    """The fixed prompt, then the voter's text as JSON data in its own message."""
+    """The fixed prompt, then the voter's text as JSON data in its own message, with personal
+    details (emails, phone numbers, long numbers, ID-like codes) replaced first (engine/redact.py)."""
     return [
         {"role": "system", "content": prompt()},
-        {"role": "user", "content": json.dumps({"message": text}, ensure_ascii=False)},
+        {"role": "user", "content": json.dumps({"message": redact(text)}, ensure_ascii=False)},
     ]
 
 

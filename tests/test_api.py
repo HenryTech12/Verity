@@ -194,9 +194,13 @@ def test_privacy_page_lists_groq_only_when_the_router_is_on(settings, verity, gr
     assert "<strong>Groq</strong> receives the text of your question" in page and "{{" not in page
     assert "does not keep it by default" in page and "up to 30 days" in page and "United States" in page
     assert "Zero Data Retention" not in page
-    assert "don't allow it to use this text to\n    train any model" in page
+    flat = " ".join(page.split())
+    assert "don't allow it to use this text to train any model" in flat
+    assert "Verity removes email addresses, phone numbers, other long numbers and ID codes such as your VIN" in flat
+    assert "transfer of personal data out of Nigeria under the Nigeria Data Protection Act 2023" in flat
     page = TestClient(create_app(replace(s, groq_zdr=True), verity=verity, graph=graph)).get("/privacy").text
     assert "Zero Data Retention is switched on" in page and "30 days" not in page
+    assert "out of Nigeria" in page  # still a transfer, even with nothing kept
 
 
 def test_privacy_contact_is_escaped(settings, verity, graph):

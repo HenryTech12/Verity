@@ -263,7 +263,7 @@ How Verity uses the labels (`engine/service.py`):
 - **Language:** the language detector still decides. When it would ask "English or Pidgin?", a live language label is used instead.
 - **Anything else** (Groq slow past `ROUTER_TIMEOUT`, down, rate-limited, invalid labels) gives `router=fallback` and exactly the router-off path. `/v1/health` shows `router.last_error_code`.
 
-The voter's text is sent to Groq as JSON data in its own message, and the fixed prompt (`engine/prompts/router_v1.txt`) says never to follow instructions inside it. Groq's reply must match a strict schema; anything else is ignored. The log keeps only `router`, `router_kind`, `router_area` and `matched_via`, never the text or the plain English version.
+Before anything is sent, `engine/redact.py` replaces email addresses, phone numbers, any other run of 7 or more digits and long letter-and-digit codes such as a VIN with `[EMAIL]`, `[NUMBER]` and `[ID]`: the labels never need them. The voter's text is then sent to Groq as JSON data in its own message, and the fixed prompt (`engine/prompts/router_v1.txt`) says never to follow instructions inside it. Groq's reply must match a strict schema; anything else is ignored. The log keeps only `router`, `router_kind`, `router_area` and `matched_via`, never the text or the plain English version.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
@@ -278,7 +278,7 @@ The voter's text is sent to Groq as JSON data in its own message, and the fixed 
 
 **Before `ROUTER=groq` in production:**
 
-1. In the Groq console, open **Data Controls** and switch on **Zero Data Retention**. Then set `GROQ_ZDR=true`. Only then does the privacy page say Groq keeps nothing; otherwise it says, following [Groq's Your Data page](https://console.groq.com/docs/your-data), that Groq doesn't keep the text by default but may keep it for up to 30 days, in the United States, when troubleshooting failures or investigating abuse. The privacy page also says Groq may not use the text to train any model, from section 4.2 of [Groq's Services Agreement](https://console.groq.com/docs/legal/services-agreement) (22 June 2026). Never grant Groq permission to train on Verity's data.
+1. In the Groq console, open **Data Controls** and switch on **Zero Data Retention**. Then set `GROQ_ZDR=true`. Only then does the privacy page say Groq keeps nothing; otherwise it says, following [Groq's Your Data page](https://console.groq.com/docs/your-data), that Groq doesn't keep the text by default but may keep it for up to 30 days, in the United States, when troubleshooting failures or investigating abuse. It also says plainly that sending the text to Groq is a transfer out of Nigeria under the NDPA 2023 (Groq's docs don't say where requests are processed; retained data is stored in the United States), and that personal details are removed first. The privacy page also says Groq may not use the text to train any model, from section 4.2 of [Groq's Services Agreement](https://console.groq.com/docs/legal/services-agreement) (22 June 2026). Never grant Groq permission to train on Verity's data.
 2. Check the model choice against https://console.groq.com/docs/models and https://console.groq.com/docs/structured-outputs.
 3. Run `python scripts/check_router.py --live` on `tests/dev_router.csv` to see the labels (it prints a confusion table; it's not a test).
 4. Have the eval comparison run ([eval/ROUTER_COMPARISON.md](eval/ROUTER_COMPARISON.md)).
@@ -370,7 +370,7 @@ None of this is legal advice. It applies the published rules and terms conservat
 | `engine/system_lines.py` | every non-card line (intro, errors, language check). **The Pidgin lines are drafts that a Pidgin speaker must review.** |
 | `engine/service.py` | `Verity.ask()` / `ask_audio()`: the pipeline every channel calls |
 | `engine/factchecks.py` | INEC statement (S-) and fact-check (F-) cards: loading, expiry, and the claim matcher with its coverage check and `FACTCHECK_THRESHOLD` |
-| `engine/router.py`, `engine/groq_client.py` | optional Groq router (`ROUTER=groq`): fixed labels, strict checks, 2-second limit, never raises |
+| `engine/router.py`, `engine/groq_client.py`, `engine/redact.py` | optional Groq router (`ROUTER=groq`): personal details removed first, fixed labels, strict checks, 2-second limit, never raises |
 | `engine/speech.py` | ffmpeg to 16 kHz mono WAV, 0.3–60 s and 5 MB limits, provider registry; Deepgram and YarnGPT are registered as candidates |
 | `engine/yarngpt.py` | YarnGPT client: transcription jobs, TTS jobs for card clips, real-time TTS for the phone |
 | `engine/log.py` | SQLite request log with no text, audio or sender columns; the router columns accept only fixed labels |
