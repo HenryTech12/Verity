@@ -106,6 +106,16 @@ Tested on Linux, Python 3.13, ffmpeg 6.1.
 
 The server refuses to start until `THRESHOLD` is set (and `LANG_MIN`, when the speech provider reports a language confidence), and until C-000 and C-001 have usable English entries.
 
+### On Render
+
+The Render build command exports both sheets, so `data/cards/cards.json` always matches `cards.csv` on `main`:
+
+```
+pip install -r requirements.txt && python scripts/export_cards.py --in data/cards/dev_cards.csv --out data/cards/dev_cards.json --include-drafts && python scripts/export_cards.py --in data/cards/cards.csv --out data/cards/cards.json
+```
+
+Render keeps serving the development cards until `CARDS_PATH` is changed. To switch to the real cards: C-000, C-001 and the first answer cards must be `live` (checked, with `checked_on` and `reviewer`); then set `CARDS_PATH=data/cards/cards.json`, `INCLUDE_DRAFTS=false` and the `THRESHOLD` from `make threshold` on the live cards, and add a row to the table below. Never set `INCLUDE_DRAFTS=true` with the real cards: drafts are unchecked.
+
 `MATCHER` is `tfidf` (matcher v0) or `embed` (matcher v1: `EmbeddingMatcher` in `engine/match_embed.py`, same interface as `Matcher`). Scores from the two sit on different scales, so run `make threshold` again after switching; `scripts/choose_threshold.py --matcher embed` tries v1 without changing `.env`.
 
 ### Recorded thresholds

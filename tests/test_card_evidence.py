@@ -38,3 +38,11 @@ def test_numbers_reads_digits_amounts_times_and_words():
 
 def test_norm_folds_quotes_and_space():
     assert norm("Voters’  Card\n“X”") == "voters' card \"x\""
+
+
+def test_cant_confirm_card_has_a_drafted_english_line():
+    with (ROOT / "data" / "cards" / "cards.csv").open(encoding="utf-8", newline="") as f:
+        rows = {(r["card_id"], r["lang"]): r for r in csv.DictReader(f)}
+    c000 = rows[("C-000", "en")]["answer"]
+    assert c000.startswith("We can't confirm that.")
+    assert not {"false", "fake", "lie"} & set(c000.lower().replace(".", " ").split())
