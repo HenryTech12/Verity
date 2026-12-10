@@ -1,0 +1,11 @@
+Real claim cards (drafts included; only S-002 exports: S-001 and S-003..S-006 have no URL yet), commit 9f1b19c, run by Muiz:
+warning: the dev set expects cards that aren't loaded: F-901, F-902, F-903, F-904, S-901, S-902
+Highest score for a `none` row: 0.000 (None) for 'The INEC chairman has resigned'
+Suggested FACTCHECK_THRESHOLD=0.020
+Paraphrases that still reach their card: 5/25
+  missed (C-002/C-000 instead): 'Somebody said the new voter list has fake faces made by AI' -> nothing (0.000), expected S-002
+  missed (C-002/C-000 instead): 'Is it true the preliminary voter register contains computer-generated photos?' -> nothing (0.000), expected S-002
+  missed (C-002/C-000 instead): 'Fake AI photo full the voter list wey INEC post' -> nothing (0.000), expected S-002
+
+S-002 development scores: positives 0.584-0.676 (5 of 8 pass the 75% coverage check; the other 3 score 0); every 'none' row scores 0 (coverage check).
+Recommended FACTCHECK_THRESHOLD=0.5: below every S-002 positive that passes coverage, above every 'none' row. The script's 0.02 only reflects that no 'none' row passed coverage.
