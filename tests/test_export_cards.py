@@ -58,7 +58,7 @@ def test_clean_export_of_dev_cards():
 def test_card_sheet_exports_nothing_live_but_is_valid():
     cards, report = build_cards(read_rows(SKELETON_CSV), include_drafts=False)
     assert cards == [] and report["errors"] == []
-    assert len(read_rows(SKELETON_CSV)) == 544  # C-000..C-002, C-101..C-369, en and pcm; all draft
+    assert len(read_rows(SKELETON_CSV)) == 534  # C-000..C-002, C-101..C-369 less 5 merged cards, en and pcm; all draft
 
 
 def test_bad_id_lang_status():
@@ -173,3 +173,16 @@ def test_cli_errors_write_nothing(tmp_path, capsys):
     assert main(["--in", str(bad), "--out", str(out)]) == 1
     assert "row 2 (C-901/en)" in capsys.readouterr().out
     assert not out.exists()
+
+
+def test_no_wording_is_on_two_cards():
+    """A question or paraphrase on two cards makes the matcher pick between them by chance."""
+    from engine.normalize import load_variants, normalize
+
+    variants = load_variants(ROOT / "data/spelling_variants.csv") if (ROOT / "data/spelling_variants.csv").is_file() else {}
+    owner = {}
+    for row in read_rows(SKELETON_CSV):
+        for text in [row["question"], *row["paraphrases"].split("|")]:
+            key = (row["lang"], normalize(text, variants)) if text.strip() else None
+            if key and key[1]:
+                assert owner.setdefault(key, row["card_id"]) == row["card_id"], (key, owner[key], row["card_id"])

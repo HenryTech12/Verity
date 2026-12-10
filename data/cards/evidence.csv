@@ -49,15 +49,14 @@ C-127,act,"The registration of voters, updating and revision of the Register of 
 C-128,act,this section shall stop not later than 90 days before any election covered by this
 C-128,act,there shall be continuous registration of all persons qualified to be registered voters.
 C-128,act,The registration of voters shall be at the registration centers designated for that purpose by the Commission and notified to the public.
-C-129,act,"later than 90 days to a general election, appoint a period of seven days"
-C-129,act,"appoint a period of seven days during which a copy of the voters’ register for each Local Government, Area Council or Ward shall be displayed or published for public scrutiny at every registration area and on its official website"
-C-129,act,make a claim on the form prescribed by the Commission that the name of a person registered to vote has been omitted.
+C-101,act,"later than 90 days to a general election, appoint a period of seven days"
+C-101,act,"appoint a period of seven days during which a copy of the voters’ register for each Local Government, Area Council or Ward shall be displayed or published for public scrutiny at every registration area and on its official website"
+C-101,act,make a claim on the form prescribed by the Commission that the name of a person registered to vote has been omitted.
 C-130,act,"shall within seven days, appeal against the decision to the Resident Electoral Commissioner in charge of that State whose decision shall be final."
 C-131,act,but in the case of an illiterate or disabled person such application form may be completed by the registration officer on the applicant's request.
 C-132,act,"by duress, including threats of any kind causes or induces any person or persons generally to refrain from registering as a voter or voters,"
 C-132,act,"in any way hinders another person from registering as a voter,"
 C-132,act,"than N500,000 or imprisonment for a term not more than five years."
-C-133,act,Any person shall not issue a replacement permanent voter’s card to any voter less than 90 days before polling day.
 C-134,act,The proprietary rights in any voters' card issued to any voter shall vest in the Commission.
 C-135,regs,He/she is a Nigerian Citizen
 C-135,regs,He/she is a registered voter
@@ -275,10 +274,6 @@ C-228,act,who has not resigned from his office at least three months prior to th
 C-229,act,the non-attendance of the Polling Agent at the
 C-229,act,"do the act or thing shall not, if the act or thing is otherwise done properly,"
 C-229,act,invalidate the act or thing.
-C-230,act,"The Commission shall, not later than 14 days before the day of the election, cause"
-C-230,act,day and hours fixed for the poll;
-C-230,act,persons entitled to vote; and
-C-230,act,location of the polling units.
 C-231,act,the Presiding Officer shall open the empty ballot box
 C-231,act,or present the voting device and show same to such persons as may lawfully be
 C-231,act,The ballot box shall then be placed in full view of all present and be so maintained
@@ -514,10 +509,6 @@ C-291,act,"₦2,000,000 or imprisonment for a term of 12 months or both."
 C-291,act,"Any person who conspires, aids or abets any other person to commit any of the"
 C-291,act,a candidate shall be deemed to have committed an
 C-291,act,offence if it was committed with his or her knowledge and consent.
-C-292,act,"of an election has been announced, directly or indirectly gives or"
-C-292,act,"being a voter, corruptly accepts or takes money or any other"
-C-292,act,"commits an offence and is liable on conviction to a fine of ₦500,000 or"
-C-292,act,imprisonment for a term of 12 months or both.
 C-293,act,communicate to any person information as to the name or number on the register of any voter who has or has not voted
 C-293,act,"interfere with a voter casting his or her vote, or by any other means"
 C-293,act,"₦100,000 or imprisonment for a term of three months or both."
@@ -594,10 +585,6 @@ C-312,act,APPLICATION FOR INCLUSION IN REGISTER OF VOTERS
 C-312,act,CLAIM FOR CORRECTION OF OUR INSERTION OF NAME IN PRELIMINARY
 C-312,act,OBJECTION TO NAME IN SUPPLEMENTARY LIST
 C-312,act,NOTIFICATION OF DEATH OF ANY PERSON NAMED IN THE REGISTER OF
-C-313,act,OATH/AFFIRMATION OF NEUTRALITY
-C-313,act,will be faithful to the Federal Republic of Nigeria
-C-313,act,"do right to all candidates and political parties according to law without fear or favour,"
-C-313,act,affection or ill-will.
 C-314,regs,These Regulations and Guidelines shall apply to the conduct of elections to the
 C-314,regs,(i) President and Vice President;
 C-314,regs,(ii) Governor and Deputy Governor;

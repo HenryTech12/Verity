@@ -47,7 +47,7 @@ Drafts in `docs/verity/` (items marked **[TO FILL]** need the team's input):
 | Step | What | Owner | Status |
 | --- | --- | --- | --- |
 | H1 | Repo scaffold, settings | Henry | Done |
-| H2 | Card spreadsheet (`data/cards/cards.csv`) | Henry | 264 English answers drafted from the 2026 Act, Regulations and party Regulations and the PETAD policy, all `draft`: Yusuf checks them with `data/cards/drafts/review.md`; Pidgin answers to be written |
+| H2 | Card spreadsheet (`data/cards/cards.csv`) | Henry | 260 English answers drafted from the 2026 Act, Regulations and party Regulations and the PETAD policy, all `draft`: Yusuf checks them with `data/cards/drafts/review.md`; Pidgin answers to be written |
 | H3 | Card export and validation (`scripts/export_cards.py`) | Henry | Done |
 | H4 | Engine: normalise, cards, matcher, replies, threshold script | Henry | Done |
 | H5 | Request log, service pipeline, HTTP API | Henry | Done |
