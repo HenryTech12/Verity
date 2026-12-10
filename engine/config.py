@@ -76,6 +76,10 @@ class Settings:
     groq_model: str = ""
     # Sent as `reasoning_effort` to reasoning models (gpt-oss); "none" sends nothing.
     groq_reasoning_effort: str = "low"
+    # Sent as max_completion_tokens. Groq counts the prompt plus this cap against the
+    # tokens-per-minute limit, so without it every request can exceed a small limit
+    # (6,000 a minute on the free plan) and get 429. Reasoning tokens count too.
+    groq_max_tokens: int = 512
     router_timeout: float = 2.0
     # The match threshold for the router's clean English version (pass 2). Empty: THRESHOLD.
     router_clean_threshold: float | None = None
@@ -161,6 +165,8 @@ class Settings:
                 problems.append("ROUTER=groq needs GROQ_API_KEY in .env.")
             if not self.groq_model:
                 problems.append("ROUTER=groq needs GROQ_MODEL (see .env.example for the chosen model).")
+            if not self.groq_max_tokens > 0:
+                problems.append("GROQ_MAX_TOKENS must be a whole number above 0.")
             if not self.router_timeout > 0:
                 problems.append("ROUTER_TIMEOUT must be a number of seconds above 0.")
         if self.factcheck_threshold is not None and not 0 <= self.factcheck_threshold <= 1:
@@ -290,7 +296,7 @@ def parse_cors_origins(value) -> tuple[str, ...]:
 _ORIGIN = re.compile(r"https?://(?:[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*|\[[0-9A-Fa-f:.]+\])(?::[0-9]{1,5})?")
 
 
-INT_SETTINGS = ("whatsapp_max_age_seconds", "ig_poll_seconds", "ig_max_posts")
+INT_SETTINGS = ("whatsapp_max_age_seconds", "ig_poll_seconds", "ig_max_posts", "groq_max_tokens")
 
 
 def _coerce(name: str, value: str):

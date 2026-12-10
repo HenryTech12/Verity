@@ -12,12 +12,15 @@ within ROUTER_TIMEOUT, gives None, and Verity takes today's path exactly.
 from __future__ import annotations
 
 import json
+import logging
 from dataclasses import dataclass
 from pathlib import Path
 
 from engine.config import Settings
 from engine.groq_client import GroqError
 from engine.redact import redact
+
+log = logging.getLogger(__name__)
 
 PROMPT_VERSION = "router_v2"
 PROMPT_PATH = Path(__file__).with_name("prompts") / f"{PROMPT_VERSION}.txt"
@@ -98,6 +101,9 @@ def route_status(text: str, client, settings: Settings) -> tuple[Labels | None, 
         if client.clock() > deadline:
             return None, "timeout"
     except GroqError as exc:
+        # The text holds Groq's status, error type and code only, never its message or the
+        # voter's text (engine/groq_client.py), so it is safe to log.
+        log.warning("groq router failed: %s", exc)
         return None, exc.code
     except Exception:  # noqa: BLE001 - the router must never break a reply
         return None, "error"

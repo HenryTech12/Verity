@@ -62,6 +62,7 @@ def test_request_shape():
         "question", "pvc", "pcm", False, ("How do I collect my PVC?",))
     body = sent[0]["json"]
     assert body["model"] == "openai/gpt-oss-20b" and body["temperature"] == 0
+    assert body["max_completion_tokens"] == 512
     assert body["response_format"]["type"] == "json_schema"
     assert body["response_format"]["json_schema"]["strict"] is True
     assert body["response_format"]["json_schema"]["schema"] == SCHEMA
@@ -183,6 +184,16 @@ def test_429_fails_at_once():
     client, sent, _ = make_client([(429, {"error": {"message": "slow down"}}, 0.1), ok(GOOD)])
     assert route_status("x", client, client.settings) == (None, "rate_limited")
     assert len(sent) == 1
+
+
+def test_429_logs_groqs_error_type_but_not_its_message(caplog):
+    body = {"error": {"message": "Limit 6000, requested 66000 for abeg how I fit", "type": "tokens",
+                      "code": "rate_limit_exceeded"}}
+    client, _, _ = make_client([(429, body, 0.1)])
+    with caplog.at_level("WARNING", logger="engine.router"):
+        assert route_status("abeg how I fit", client, client.settings) == (None, "rate_limited")
+    assert "429" in caplog.text and "rate_limit_exceeded" in caplog.text
+    assert "abeg" not in caplog.text and "66000" not in caplog.text
 
 
 def test_errors_never_include_the_key_or_the_message():
