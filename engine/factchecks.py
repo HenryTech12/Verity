@@ -40,6 +40,8 @@ EXPIRING_DAYS = 14
 # against a card about a death rumour; the new word ("resigned") is what makes it a different
 # claim. Pointing someone to the wrong fact-check is worse than "we can't confirm this yet".
 MIN_COVERAGE = 0.75
+# A claim needs at least two content words: "How do I vote?" (one: "vote") states no claim.
+MIN_CONTENT_WORDS = 2
 # Words that ask about a claim rather than state it; they don't count as content.
 CLAIM_FILLER = frozenset("""
     true really heard hear say says said saying rumour rumours news message messages claim claims
@@ -262,6 +264,8 @@ class FactCheckMatcher:
         with self._lock:
             indexes, words = self._indexes, self._words
         query_words = content_words(query)
+        if len(query_words) < MIN_CONTENT_WORDS:
+            return None
         best: ClaimMatch | None = None
         for candidate in candidates:
             index = indexes.get((kind, candidate))

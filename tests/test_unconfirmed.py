@@ -86,3 +86,16 @@ def test_committed_c002_is_a_draft_with_the_suggested_text():
 def test_spoken_text_leaves_other_text_alone():
     assert spoken_text("Call 0700-CALL-INEC.") == "Call 0700-CALL-INEC."
     assert spoken_text("Ask INEC: call 0700, or email a@b.ng.") == "Ask INEC: call 0700."
+
+
+def test_claim_clips_read_the_phone_line(tmp_path):
+    from engine.factchecks import FactCheckStore, parse_claim_cards
+    from scripts.make_card_audio import claim_jobs
+    from tests.test_service import F001, S001
+
+    cards = parse_claim_cards([S001], "statement") + parse_claim_cards([F001], "factcheck")
+    jobs = {name: text for name, _, _, text in claim_jobs(FactCheckStore(cards), tmp_path)}
+    assert set(jobs) == {"S-001.en.ogg", "F-001.en.ogg", "F-001.pcm.ogg"}  # S-001 has no Pidgin summary
+    assert all("http" not in t for t in jobs.values())
+    assert jobs["F-001.en.ogg"].startswith("Africa Check checked this claim on 12 December 2026 and rated it False.")
+    assert jobs["S-001.en.ogg"].endswith("You can read it on inecnigeria.org.")

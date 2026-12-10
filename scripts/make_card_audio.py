@@ -6,13 +6,17 @@ Usage:
     python scripts/make_card_audio.py --dry-run          # what would be made, and how many characters
     python scripts/make_card_audio.py [--voice-en <id>] [--voice-pcm <id>] [--only C-105] [--force]
     python scripts/make_card_audio.py --prompts          # phone prompts into audio/prompts/
+    python scripts/make_card_audio.py --claims           # INEC statement and fact-check cards
 
 Needs YARNGPT_API_KEY in .env (VOICE_API_KEY also works). Voices come from
 --voice-en/--voice-pcm, else YARNGPT_VOICE_EN/YARNGPT_VOICE_PCM (or VOICE_NAMES).
 YarnGPT has no sandbox: every clip spends credits, so run --dry-run first.
 
 The spoken text of an answer card is its answer followed by "This is from
-[document]." Refusal cards are read as they are. Nothing is translated or
+[document]." Refusal cards are read as they are. C-002 is read without its email
+address or @handle (the phone gives the hotline only). INEC statement (S-xxx) and
+fact-check (F-xxx) clips read the checked phone line filled with the card's data,
+with no URL: "... You can read it on africacheck.org."  Nothing is translated or
 reworded. Each clip is saved as audio/<card_id>.<lang>.ogg (Ogg Opus, mono, the
 format WhatsApp plays as a voice note), and its job ID and Idempotency-Key go
 into audio/manifest.json, because YarnGPT has no route that lists past jobs.
@@ -60,6 +64,24 @@ def clip_text(card, lang: str, entry) -> str:
         if document:
             text = f"{text} {line('clip_source', lang).format(document=document)}"
     return text
+
+
+def claim_jobs(claims, audio_dir, only=None):
+    """(name, item id, lang, text) for every usable INEC statement and fact-check card, in each
+    language it has a reply in. The text is the phone line (no URL), the same as the phone says."""
+    from engine.factchecks import STATEMENT
+    from engine.reply import factcheck_reply, statement_reply
+
+    for card in claims.usable_cards():
+        if only and card.id not in only:
+            continue
+        for lang in LANGS:
+            if not card.texts(lang) and lang != "en":
+                continue
+            build = statement_reply if card.kind == STATEMENT else factcheck_reply
+            reply = build(card, lang, audio_dir)
+            if reply.lang == lang:
+                yield f"{card.id}.{lang}.ogg", card.id, lang, reply.phone_text
 
 
 def idempotency_key(item_id: str, lang: str, voice: str | None, text: str) -> str:
@@ -152,6 +174,8 @@ def main(argv=None) -> int:
     parser.add_argument("--voice-pcm", help="YarnGPT voice id for Pidgin (default YARNGPT_VOICE_PCM)")
     parser.add_argument("--include-drafts", action="store_true")
     parser.add_argument("--prompts", action="store_true", help="make the phone prompts instead of card clips")
+    parser.add_argument("--claims", action="store_true",
+                        help="make clips for INEC statement and fact-check cards instead of answer cards")
     parser.add_argument("--dry-run", action="store_true", help="show what would be made; spends nothing")
     parser.add_argument("--force", action="store_true", help="remake clips even if up to date")
     parser.add_argument("--only", action="append", help="only this card ID or prompt key (repeatable)")
@@ -178,6 +202,12 @@ def main(argv=None) -> int:
     only = set(args.only or ())
     if args.prompts:
         jobs = list(prompt_jobs(only))
+    elif args.claims:
+        from engine.factchecks import FactCheckStore
+
+        claims = FactCheckStore.from_files(settings.factcheck_cards_path, settings.statement_cards_path,
+                                           include_drafts=args.include_drafts)
+        jobs = list(claim_jobs(claims, out_dir, only))
     else:
         store = CardStore.from_file(args.cards, include_drafts=args.include_drafts)
         jobs = list(card_jobs(store, only))
