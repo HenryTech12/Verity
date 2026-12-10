@@ -5,6 +5,21 @@ Format: JSON, UTF-8. Versioning: `/v1`. Timestamps: ISO 8601 (UTC).
 Auth: none for `/v1/ask`, `/v1/ask/audio`, `/v1/audio`, `/v1/health`; a secret token for
 `/v1/reload`; signatures for the WhatsApp and phone webhooks.
 
+## Browser clients (CORS)
+
+A web app on another origin (such as the React demo) can call the API from the browser
+when its origin is listed in `CORS_ORIGINS` (comma-separated, exact origins such as
+`http://localhost:5173,https://demo.example.com`; `*` and paths are refused at startup).
+Empty means no CORS headers, so browsers on other origins are blocked.
+
+- Methods: `GET`, `POST`, `OPTIONS`. Request header: `Content-Type` (plus the CORS-safelisted ones).
+  No cookies or credentials. Preflights are cached for 600 seconds.
+- `X-Reload-Token` is not allowed, so `/v1/reload` can't be called from a browser: it stays server-side.
+- Error replies (4xx and 500) carry the CORS headers too, so the browser can read our JSON error.
+- `audio_url` is a relative path, `/v1/audio/{card_id}/{lang}`: prefix it with the API base URL
+  (for example `https://verity-wg3x.onrender.com/v1/audio/C-901/pcm`). It is `null` when the card has no
+  recorded clip in that language. An `<audio>` element plays it without CORS.
+
 ## Conventions
 
 Errors are always:
@@ -52,7 +67,7 @@ Every answer endpoint returns a reply:
 | `lang` | string | Language of the reply: `en`, `pcm`, `yo`, `ha`, `ig` |
 | `text` | string | Exactly what to show or say. For answers it ends with `Source: <title>, <section>.` |
 | `source` | object or null | The card's source (answers and rumours). For `inec_statement` and `factcheck`: `{"publisher", "url", "date"}`; the web page shows the link, opening in a new tab |
-| `audio_url` | string or null | `/v1/audio/{card_id}/{lang}` when a recorded clip exists |
+| `audio_url` | string or null | Relative path `/v1/audio/{card_id}/{lang}` when a recorded clip exists (prefix it with the API base URL); `null` when the card has no clip |
 | `score` | number or null | Match score (0–1) |
 | `refused` | boolean | True for C-000, C-001 and system lines that don't answer |
 | `router` | string or null | How the Groq router took part: `off` (`ROUTER=off`), `skipped` (a free check such as small talk answered), `ok` (labels used), `fallback` (no labels: the router-off path). The eval counts fallbacks |
@@ -170,4 +185,5 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 | 0.3.2 | 2026-12-09 | `GET /privacy` privacy policy and `GET /data-deletion`; `PRIVACY_CONTACT` |
 | 0.4.0 | 2026-12-09 | Yoruba ready: language check and WhatsApp buttons list every live language (3 = Yoruba); Yoruba draft system lines; phone Yoruba behind `TWILIO_SPEECH_LANGUAGE_YO` and `YARNGPT_VOICE_YO` |
 | 0.5.0 | 2026-12-09 | Optional Groq router (`ROUTER=groq`, off by default): `router` in replies and health; labels-only log columns |
+| 0.5.1 | 2026-12-10 | CORS for browser clients (`CORS_ORIGINS`); error replies carry the CORS headers |
 | 0.6.0 | 2026-12-10 | Rumour replies: `inec_statement` and `factcheck` reply types, C-002, `claims` in health; WhatsApp link previews for them |

@@ -15,6 +15,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from engine import __version__
@@ -54,6 +55,48 @@ def error_response(code: str, message: str | None = None) -> JSONResponse:
 
 
 _LINE_CODES = {"invalid_input", "audio_too_long", "unsupported_audio", "speech_failed", "rate_limited", "internal"}
+
+
+class CatchErrors:
+    """Turns an unhandled exception into our JSON 500 inside the middleware stack.
+
+    Starlette sends `Exception` handlers from ServerErrorMiddleware, which sits
+    outside every user middleware, so a 500 made there skips CORSMiddleware and
+    the browser reports a CORS error instead of our JSON. Added before
+    CORSMiddleware, this runs inside it, so the 500 gets the CORS headers too.
+    https://www.starlette.io/exceptions/ (500 handlers run in ServerErrorMiddleware)
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        started = False
+
+        async def send_wrapper(message):
+            nonlocal started
+            if message["type"] == "http.response.start":
+                started = True
+            await send(message)
+
+        try:
+            await self.app(scope, receive, send_wrapper)
+        except Exception as exc:
+            if started:
+                raise  # too late for a JSON body: let ServerErrorMiddleware handle it
+            print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
+            await error_response("internal")(scope, receive, send)
+
+
+# https://www.starlette.io/middleware/#corsmiddleware
+# Starlette always adds the CORS-safelisted headers (Accept, Accept-Language, Content-Language).
+# Only what the browser demo needs. X-Reload-Token is deliberately absent:
+# /v1/reload stays a server-side call, never a browser one.
+CORS_METHODS = ["GET", "POST", "OPTIONS"]
+CORS_HEADERS = ["Content-Type"]
+CORS_MAX_AGE = 600
 
 
 PRIVACY_TEMPLATE = Path(__file__).with_name("privacy.html")
@@ -156,6 +199,18 @@ def create_app(
     )
     app.state.verity = verity
     app.state.settings = settings
+
+    # The last middleware added runs first, so CatchErrors sits inside CORSMiddleware.
+    app.add_middleware(CatchErrors)
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(settings.cors_origins),
+            allow_methods=CORS_METHODS,
+            allow_headers=CORS_HEADERS,
+            allow_credentials=False,
+            max_age=CORS_MAX_AGE,
+        )
 
     @app.exception_handler(InputError)
     async def _input_error(request: Request, exc: InputError):
