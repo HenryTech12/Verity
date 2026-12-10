@@ -1587,17 +1587,6 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
-### C-133: Can I get a replacement PVC a week before the election?
-
-**Answer:** A replacement permanent voter's card must not be issued to any voter less than 90 days before polling day. Apply early.
-
-**Source:** Electoral Act, 2026, s.18(2)
-
-> Any person shall not issue a replacement permanent voter’s card to any voter less than 90 days before polling day.  
-> — Electoral Act, 2026, PDF page 14
-
-[ ] OK  [ ] Fix  [ ] Drop
-
 ### C-134: Who owns the PVC?
 
 **Answer:** The voter's card remains the property of INEC: the proprietary rights in any voter's card issued to a voter belong to the Commission.
@@ -1655,6 +1644,23 @@ still to be written by a Pidgin speaker.
 [ ] OK  [ ] Fix  [ ] Drop
 
 ## registration
+
+### C-101: How do I check if I am registered to vote?
+
+**Answer:** Not later than 90 days before a general election, INEC displays the voters' register for seven days at every registration area and on its website. During that time you can claim if your name was left out, or object to a wrong entry.
+
+**Source:** Electoral Act, 2026, s.19(1)-(3)
+
+> later than 90 days to a general election, appoint a period of seven days  
+> — Electoral Act, 2026, PDF page 14
+
+> appoint a period of seven days during which a copy of the voters’ register for each Local Government, Area Council or Ward shall be displayed or published for public scrutiny at every registration area and on its official website  
+> — Electoral Act, 2026, PDF page 14
+
+> make a claim on the form prescribed by the Commission that the name of a person registered to vote has been omitted.  
+> — Electoral Act, 2026, PDF page 15
+
+[ ] OK  [ ] Fix  [ ] Drop
 
 ### C-102: What documents do I need to register?
 
@@ -1745,23 +1751,6 @@ still to be written by a Pidgin speaker.
 
 > The registration of voters shall be at the registration centers designated for that purpose by the Commission and notified to the public.  
 > — Electoral Act, 2026, PDF page 11
-
-[ ] OK  [ ] Fix  [ ] Drop
-
-### C-129: How do I check if I am registered to vote?
-
-**Answer:** Not later than 90 days before a general election, INEC displays the voters' register for seven days at every registration area and on its website. During that time you can claim if your name was left out, or object to a wrong entry.
-
-**Source:** Electoral Act, 2026, s.19(1)-(3)
-
-> later than 90 days to a general election, appoint a period of seven days  
-> — Electoral Act, 2026, PDF page 14
-
-> appoint a period of seven days during which a copy of the voters’ register for each Local Government, Area Council or Ward shall be displayed or published for public scrutiny at every registration area and on its official website  
-> — Electoral Act, 2026, PDF page 14
-
-> make a claim on the form prescribed by the Commission that the name of a person registered to vote has been omitted.  
-> — Electoral Act, 2026, PDF page 15
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -3383,7 +3372,7 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
-### C-272: Someone threatened me to support a candidate
+### C-272: Is it an offence to threaten people during a campaign?
 
 **Answer:** Nobody may threaten anyone with force or violence during a campaign to make them support or not support a party or candidate. The penalty is up to ₦5,000,000 or 12 months for a person, and ₦10,000,000 for a party, then ₦2,000,000 for later offences.
 
@@ -3529,26 +3518,6 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
-### C-292: Can I collect money from a politician?
-
-**Answer:** After an election date is announced, giving money to anyone to influence them to vote or not vote, or as a reward for voting, is an offence, and so is a voter accepting money or any inducement. The penalty is a fine of ₦500,000 or 12 months' imprisonment, or both.
-
-**Source:** Electoral Act, 2026, s.131
-
-> of an election has been announced, directly or indirectly gives or  
-> — Electoral Act, 2026, PDF page 62
-
-> being a voter, corruptly accepts or takes money or any other  
-> — Electoral Act, 2026, PDF page 63
-
-> commits an offence and is liable on conviction to a fine of ₦500,000 or  
-> — Electoral Act, 2026, PDF page 62
-
-> imprisonment for a term of 12 months or both.  
-> — Electoral Act, 2026, PDF page 55
-
-[ ] OK  [ ] Fix  [ ] Drop
-
 ### C-293: Can officials tell others that I voted?
 
 **Answer:** People at a polling unit must not tell anyone the name or register number of a voter who has or has not voted there, except as the law allows. Nobody may try to find out who you are voting for, or pass on that information. The penalty is a fine of up to ₦100,000 or three months' imprisonment, or both.
@@ -3631,26 +3600,6 @@ still to be written by a Pidgin speaker.
 
 > weapon or missile, including teargas, acid, and any inflammable substance  
 > — Electoral Act, 2026, PDF page 73
-
-[ ] OK  [ ] Fix  [ ] Drop
-
-### C-313: What oath do INEC officials take?
-
-**Answer:** INEC staff and officials swear or affirm that they will be faithful to Nigeria, discharge their duties under the Constitution, the Electoral Act and INEC's guidelines, and do right to all candidates and parties according to law, without fear or favour, affection or ill-will.
-
-**Source:** Electoral Act, 2026, Second Schedule
-
-> OATH/AFFIRMATION OF NEUTRALITY  
-> — Electoral Act, 2026, PDF page 116
-
-> will be faithful to the Federal Republic of Nigeria  
-> — Electoral Act, 2026, PDF page 116
-
-> do right to all candidates and political parties according to law without fear or favour,  
-> — Electoral Act, 2026, PDF page 116
-
-> affection or ill-will.  
-> — Electoral Act, 2026, PDF page 116
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -4121,26 +4070,6 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
-### C-230: When does INEC publish polling unit locations?
-
-**Answer:** Not later than 14 days before the election, INEC publishes a notice of the day and hours of the poll, who is entitled to vote, and the location of the polling units.
-
-**Source:** Electoral Act, 2026, s.44
-
-> The Commission shall, not later than 14 days before the day of the election, cause  
-> — Electoral Act, 2026, PDF page 24
-
-> day and hours fixed for the poll;  
-> — Electoral Act, 2026, PDF page 24
-
-> persons entitled to vote; and  
-> — Electoral Act, 2026, PDF page 24
-
-> location of the polling units.  
-> — Electoral Act, 2026, PDF page 24
-
-[ ] OK  [ ] Fix  [ ] Drop
-
 ### C-231: Will they show the empty ballot box?
 
 **Answer:** When the poll opens, before accreditation and voting, the Presiding Officer shows the empty ballot box or voting device to everyone lawfully present, then closes and seals it. The box stays in full view until the poll closes.
@@ -4312,7 +4241,7 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
-### C-307: What is a polling unit?
+### C-307: What do polling unit, Presiding Officer and returning officer mean?
 
 **Answer:** A polling unit is the place, enclosure, booth, shade or house where voting takes place. The Presiding Officer is the person INEC puts in charge of the election at a polling unit; a returning officer is in charge of the election in a constituency.
 
