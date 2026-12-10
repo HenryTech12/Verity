@@ -64,7 +64,8 @@ flowchart LR
 3. **Language:** chosen by the caller's key press on the phone; otherwise detected by the
    trained detector. Confident (at least `LANG_MIN`) and live: that language. Confident but
    not live (Yoruba, Hausa, Igbo): "Verity is still learning…". Unsure: the language the
-   WhatsApp user chose earlier, else "English or Pidgin?". With no model file every live
+   WhatsApp user chose earlier, else "English or Pidgin?", unless no card passes THRESHOLD
+   in any language ("Hu", "asdf"): then C-000 straight away, in English. With no model file every live
    language competes and the matcher chooses.
 4. **Partisan check:** a typed question matching the fixed patterns in `engine/partisan.py`
    (who or which party to vote for or support, who will win, which candidate is best) gets

@@ -98,7 +98,8 @@ Answer a spoken question. `multipart/form-data`: `file` (any audio ffmpeg reads,
 
 Response `200`: a reply object plus `"transcript"` (returned to the caller, never logged).
 If the language is unclear, `type` is `language_check` ("English or Pidgin?…"); send the
-question again with `lang`. Errors: 400, 413, 415, 502.
+question again with `lang`. When the question matches no card in any language, Verity skips
+that step and returns C-000 (`cant_confirm`) in English, or in `lang_hint` if it is live. Errors: 400, 413, 415, 502.
 
 ### `GET /v1/audio/{card_id}/{lang}`
 

@@ -193,10 +193,21 @@ class Verity:
                 # The router's language label, when there is one and it's live, saves asking.
                 labels = turn.labels() if turn else None
                 if labels is None or labels.lang not in self.live_languages():
+                    if self._matches_nothing(text):
+                        # "Hu", "asdf": no card passes the threshold in any language, so the
+                        # answer is C-000 whichever language is picked. Skip the question.
+                        live = self.live_languages()
+                        chosen = lang_hint if lang_hint in live else "en"
+                        return self._answer(text, chosen, None, channel, forwarded, turn)
                     return self._language_check(lang_hint or "en")
                 chosen = labels.lang
             lang = chosen
         return self._answer(text, lang, None, channel, forwarded, turn)
+
+    def _matches_nothing(self, text: str) -> bool:
+        """True when no answer card, in any language, passes THRESHOLD for `text`."""
+        match = self._engine.matcher.best(text)
+        return match is None or match.score < self.settings.threshold
 
     def _answer(
         self, text: str, lang: str | None, langs, channel: str, forwarded: bool, turn: _Turn | None = None
