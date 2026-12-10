@@ -38,6 +38,8 @@ STATUSES = ("draft", "checked", "live")
 FC_ID = re.compile(r"^F-\d{3}$")
 S_ID = re.compile(r"^S-\d{3}$")
 INEC_SITE = "inecnigeria.org"
+# INEC also issues statements as posts on its official X account (@inecnigeria).
+INEC_X = re.compile(r"^https://(?:www\.)?(?:x|twitter)\.com/inecnigeria/status/\d+/?$", re.IGNORECASE)
 FC_SUMMARY_WORDS = 25
 S_SUMMARY_WORDS = 30
 PARAPHRASES_EN = (3, 5)
@@ -252,8 +254,8 @@ def build(rows: list[dict], kind: str, publishers: dict[str, dict] | None = None
             if row["claim_summary_pcm"]:
                 check_summary(err, warn, "claim_summary_pcm", row["claim_summary_pcm"], FC_SUMMARY_WORDS, partisan, headline)
         else:
-            if not https_on(row["url"], INEC_SITE):
-                err(f"url must be an https link on {INEC_SITE} or one of its subdomains")
+            if not (https_on(row["url"], INEC_SITE) or INEC_X.match(row["url"] or "")):
+                err(f"url must be an https link on {INEC_SITE} (or a subdomain), or a post on INEC's X account (https://x.com/inecnigeria/status/...)")
             check_summary(err, warn, "summary_en", row["summary_en"], S_SUMMARY_WORDS, partisan)
             if row["summary_pcm"]:
                 check_summary(err, warn, "summary_pcm", row["summary_pcm"], S_SUMMARY_WORDS, partisan)

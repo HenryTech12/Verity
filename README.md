@@ -352,7 +352,7 @@ The Fact Check API is used **only to discover links**. Its results live in `data
 
 `scripts/fetch_inec_news.py` collects new INEC press releases into `data/inec_news/` (gitignored) for the team to review. **It does nothing unless `INEC_FETCH_APPROVED=true`**, which the team sets only after the organisers confirm in writing that an automated once-a-day read of INEC's public news pages is acceptable (record who and when in `docs/verity/DATASHEET.md`). Until then it prints the manual procedure: a teammate reads the news page by hand. When approved, it reads robots.txt first and stops if it can't, uses a feed if the page offers one, fetches only new items, waits 3 seconds between requests, stops after 30, never follows redirects, and never touches voter verification, the polling-unit locator, IReV, the CVR portal or any login or form. Its User-Agent names the project and the contact in `INEC_FETCH_CONTACT`. Raw texts are deleted after 30 days.
 
-A teammate then writes S-cards from the statement itself (our own summary of at most 30 words, the statement's date and link) and exports them with `export_statements.py`.
+A teammate then writes S-cards from the statement itself (our own summary of at most 30 words, the statement's date and link) and exports them with `export_statements.py`. The link must be on inecnigeria.org or a post on INEC's official X account (`https://x.com/inecnigeria/status/…`): INEC often issues denials only on X. Drafts S-003 to S-006 (2026 denials: the neis.ng mock results, the chairman resignation rumour, a party-leadership poster, a governorship notice for six states) wait for their X post links and a check.
 
 ### Legal and rules
 

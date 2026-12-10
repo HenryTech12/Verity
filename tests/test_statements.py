@@ -44,6 +44,10 @@ def test_id_format(bad):
     "https://inecnigeria.org.example.com/x",     # look-alike
     "http://inecnigeria.org/x",                  # not https
     "https://fakeinecnigeria.org/x",
+    "https://x.com/someoneelse/status/123",      # not INEC's X account
+    "https://x.com/inecnigeria",                 # the account, not a post
+    "http://x.com/inecnigeria/status/123",       # not https
+    "https://x.com.evil.example/inecnigeria/status/123",
 ])
 def test_url_off_inec_domain_is_refused(url):
     assert any("url must be" in e for e in errors(row(url=url)))
@@ -51,6 +55,14 @@ def test_url_off_inec_domain_is_refused(url):
 
 def test_inec_subdomain_is_fine():
     assert errors(row(url="https://wp1.inecnigeria.org/press-release")) == []
+
+
+@pytest.mark.parametrize("url", [
+    "https://x.com/inecnigeria/status/1989000000000000000",
+    "https://twitter.com/INECNigeria/status/1989000000000000000",
+])
+def test_a_post_on_inecs_x_account_is_fine(url):
+    assert errors(row(url=url)) == []
 
 
 def test_summary_over_30_words_is_refused():
