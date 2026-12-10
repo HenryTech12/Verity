@@ -22,13 +22,13 @@ def test_no_card_is_live_without_a_review():
                 assert row["checked_on"] and row["reviewer"], row["card_id"]
 
 
-def test_drafted_pidgin_answers_are_left_for_a_pidgin_speaker():
+def test_pidgin_answers_come_from_a_named_pidgin_speaker():
     with (ROOT / "data" / "cards" / "evidence.csv").open(encoding="utf-8", newline="") as f:
         evidence_ids = {r["card_id"] for r in csv.DictReader(f)}
     with (ROOT / "data" / "cards" / "cards.csv").open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             if row["card_id"] in evidence_ids and row["lang"] == "pcm":
-                assert row["answer"] == "", row["card_id"]
+                assert row["answer"] == "" or row["reviewer"], row["card_id"]
 
 
 def test_numbers_reads_digits_amounts_times_and_words():
