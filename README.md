@@ -256,7 +256,7 @@ Things to know before using it:
 
 ## Yoruba
 
-The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Draft Yoruba rows for C-000, C-001 and the demo cards are in `data/cards/cards.csv`, waiting for a Yoruba speaker's review. For testing now, `CARDS_PATH=data/cards/dev_cards_yo.json` serves the development cards with Yoruba added (test answers only). Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
+The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Reviewed Yoruba rows for C-000, C-001 and the demo cards are live in `data/cards/cards.csv`. For testing now, `CARDS_PATH=data/cards/dev_cards_yo.json` serves the development cards with Yoruba added (test answers only). A server whose cards have no live Yoruba rows answers Yoruba questions with "Verity is still learning Yoruba…".
 
 What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV, each with a native-speaker `reviewer`):
 
@@ -417,7 +417,7 @@ The tests make no network calls: Meta and the speech provider are faked, and aud
 - A Twilio number connected to the phone line, and a check of Twilio's speech recognition on Pidgin
 - An Instagram account connected to the channel, and App Review for mentions
 - The real web demo (Yusuf); `channels/web/index.html` is a placeholder
-- Yoruba, Hausa and Igbo cards, and a Yoruba speaker's review of the draft Yoruba system lines
+- Hausa and Igbo cards, more Yoruba cards, and a speaker's review of the draft Yoruba system lines
 - Live fact-check and INEC statement cards, `FACTCHECK_THRESHOLD`, a live C-002, and the frozen rumour test set (`eval/factcheck_test.csv`, Muiz)
 
 ## Team and contributions

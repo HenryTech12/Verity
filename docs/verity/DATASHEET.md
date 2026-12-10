@@ -42,14 +42,14 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      Yoruba: 18 rows (C-000, C-001 and the 16 of C-101 to C-120 with an English answer),
      added 10 December 2026. Each question is the developers' Yoruba wording; the organisers'
      FAQ Yoruba wording is the first paraphrase, followed by 3 more (85 Yoruba wordings in all).
-     The answers are the developers' Yoruba translations of the English drafts: a Yoruba speaker
-     must check and correct each one and sign the `reviewer` column before it can go live.
+     The answers are the developers' Yoruba translations of the English drafts. Abdulwahab Yusuf,
+     a native Yoruba speaker, reviewed all 18 against the approved English on 10 December 2026.
      The development set has 6 cards × 2 languages, all marked live for testing.
      `dev_cards_yo.csv` is the same set plus Yoruba rows (test answers), served on Render for
      Yoruba testing; `make export-dev-yo` rebuilds its committed `dev_cards_yo.json`.
      The off-topic set has 20 questions (10 English, 10 Pidgin).
-   - **Missing data:** Hausa and Igbo entries do not exist yet, and Yoruba only as unreviewed
-     drafts; the organisers' FAQ has translations of the questions in those languages but no answers.
+   - **Missing data:** Hausa and Igbo entries do not exist yet, and Yoruba covers only the 18
+     reviewed cards; the organisers' FAQ has translations of the questions in those languages but no answers.
    - **Synthetic, public or authorised?** The question list comes from the organisers'
      synthetic FAQ; paraphrases are written by the team; answers are paraphrased from
      public official documents. **No personal or sensitive data.**
@@ -88,7 +88,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
 
 8. **Known limitations and biases.**
    - Only 18 cards are live, each reviewed by one person; no Hausa or Igbo answers. The fixed
-     Pidgin and Yoruba system lines have not had a recorded speaker review.
+     Pidgin and Yoruba system lines are still drafts without a speaker review.
    - Paraphrases are written by a small team and may not reflect how different regions,
      age groups or less-educated voters phrase questions.
    - Pidgin spelling varies a lot; `spelling_variants.csv` only covers what the team has added.
