@@ -10,6 +10,7 @@ locator, IReV); only download published documents.
 | File | Title | URL | Downloaded | By |
 | --- | --- | --- | --- | --- |
 | `inec/Electoral-Act-2026.pdf` | Electoral Act, 2026 (repeals the 2022 Act; 124 pages, searchable text) | https://inecnigeria.org/documents/Electoral-Act-2026.pdf | 2026-12-09 | Henry |
+| `inec/Electoral-Act-2026.txt` | Body text of the Act PDF, margin headings removed, pages separated by form feeds (made by `scripts/extract_act_text.py`; used by `scripts/check_card_evidence.py`) | (from the PDF above) | 2026-12-10 | Henry |
 | `inec/REGULATIONS-AND-GUIDELINES-FOR-2026.pdf` | Regulations and Guidelines for the Conduct of Elections, 2026 (41 pages, scanned; searchable text in `inec/REGULATIONS-AND-GUIDELINES-FOR-2026.ocr.txt`) | https://inecnigeria.org/documents/guidelines/REGULATIONS-AND-GUIDELINES-FOR-2026.pdf | 2026-12-09 | Henry |
 | `inec/2023-Election-Procedure.pdf` | 2023 General Election Voting Procedures (8 pages; also published, byte-identical, at https://inecnigeria.org/documents/guidelines/2023-Election-Procedure-1.pdf; linked from INEC's Voter Education page as the 2023-2027 procedure manual; check each point against the 2026 Act and Regulations) | https://inecnigeria.org/documents/voter-education/2023-Election-Procedure.pdf | 2026-12-09 | Henry |
 | `inec/FRAMEWORK-FOR-IDP-VOTING-.pdf` | Framework for Voting by Internally Displaced Persons, December 2018 (check against the 2026 Act) | https://inecnigeria.org/documents/resources/downloads/FRAMEWORK-FOR-IDP-VOTING-.pdf | 2026-12-09 | Henry |

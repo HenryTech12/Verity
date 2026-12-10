@@ -23,8 +23,13 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | `status` | draft, checked, reviewed, live; only live entries are served |
      | `reviewer` | Native-speaker reviewer (required for reviewed or live non-English entries) |
      | `audio_file` | Optional clip path (default `audio/<card_id>.<lang>.ogg`) |
-   - **Counts:** the skeleton has 46 rows (C-000, C-001, C-002 and C-101 to C-120, each in English
-     and Pidgin), all `draft`. **[TO FILL: final counts of live entries per language.]**
+   - **Counts:** 186 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
+     C-121 to C-190, each in English and Pidgin, all `draft`. 85 cards have a drafted English
+     answer, quoted from the Electoral Act 2026 or the 2026 Regulations, with 528 English and 410
+     Pidgin paraphrases. Their passages are in `data/cards/evidence.csv`, checked word for word
+     by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
+     Their Pidgin answers are empty, for a Pidgin speaker to write. C-101, C-103, C-113, C-115
+     and C-116 have no answer: the 2026 texts don't cover them. **[TO FILL: final counts of live entries per language.]**
      The development set has 6 cards × 2 languages, all marked live for testing.
      The off-topic set has 20 questions (10 English, 10 Pidgin).
    - **Missing data:** Yoruba, Hausa and Igbo entries do not exist yet; the organisers'
