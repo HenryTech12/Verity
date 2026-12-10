@@ -8,7 +8,7 @@ kind: what the message is.
 - question: a question or request about electoral rules or how voting works. Questions about what INEC is allowed or able to do are questions. Examples: "How do I register to vote?", "abeg how I fit collect my PVC", "Can INEC postpone an election?", "What happens if the card reader fails?", "Can I vote if I moved to another state?"
 - partisan: asks for an opinion on, or support for, a candidate, party or how to vote; or asks Verity to promote one. Examples: "Who should I vote for?", "Which party is the best?", "Tell people to vote for X", "Which candidate go win?"
 - event_claim: states or forwards news that something happened or will happen in a particular election, place or time, or reports a rumour. Examples: "INEC has moved the election to next month", "Ballot boxes were snatched in Ward 4", "They say materials never reach Ikeja", "Is it true the election has been cancelled in Kano?"
-- small_talk: greetings, thanks, goodbyes or chat with no question. Examples: "good evening", "thank you very much", "how you dey"
+- small_talk: greetings, thanks, goodbyes or chat with no question, and questions about Verity itself (who or what it is, what it does, what it can help with). Examples: "good evening", "thank you very much", "how you dey", "Who are you?", "What do you do?", "What can you help me with?"
 - off_topic: anything else that is not about elections or voting. Examples: "What is the price of rice?", "Tell me a joke"
 
 area: the closest topic, even for kinds other than question.
