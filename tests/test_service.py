@@ -7,6 +7,8 @@ import pytest
 from engine.cards import CardError
 from engine.config import ConfigError
 from engine.log import RequestLog
+from engine.normalize import normalize
+from engine.partisan import is_partisan
 from engine.service import InputError, Verity
 from engine.speech import SpeechError
 from tests.conftest import make_audio, needs_ffmpeg, offtopic_rows
@@ -340,7 +342,8 @@ def test_fallback_gives_exactly_todays_replies(verity, routed):
         for forwarded in (False, True):
             off, fb = verity.ask(text, forwarded=forwarded), routed.ask(text, forwarded=forwarded)
             a, b = off.public(), fb.public()
-            assert (a.pop("router"), b.pop("router")) == ("off", "fallback")
+            expected = "skipped" if not forwarded and is_partisan(normalize(text)) else "fallback"
+            assert (a.pop("router"), b.pop("router")) == ("off", expected), text
             assert a == b, text
     assert routed.health()["router"] == {"mode": "groq", "model": "m", "last_error_code": "timeout"}
 

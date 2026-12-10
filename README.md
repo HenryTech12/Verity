@@ -24,7 +24,7 @@ Every answer is a pre-written, human-checked **answer card** taken from official
 - generate answers. An LLM (Groq, only when `ROUTER=groq`) may only label messages: kind, area, language and whether there are two questions. It never writes text a voter sees;
 - call or scrape live INEC systems (voter verification, polling unit locator, IReV);
 - store message text, transcripts, audio, phone numbers, WhatsApp IDs or usernames (the log holds only time, channel, language, card ID, score, refused, latency and error code);
-- talk about candidates or parties: partisan questions get card C-001;
+- talk about candidates or parties: partisan questions get card C-001. Before matching, a fixed list of word patterns (`engine/partisan.py`, no model) catches typed questions asking who or which party to vote for or support, who will win, or who is best, so a reworded one can't land on an answer card;
 - tell people a rumour is "false": forwarded messages get the official guidance, prefixed "Here is what INEC's official guidance says:".
 
 ## Submission documents
@@ -383,6 +383,7 @@ None of this is legal advice. It applies the published rules and terms conservat
 | `engine/normalize.py` | lowercase, strip tone marks, drop punctuation, apply `data/spelling_variants.csv`; used on both cards and questions |
 | `engine/cards.py` | loads and validates `cards.json`; `CardStore` decides which entries are usable (live, or any draft with `INCLUDE_DRAFTS`) |
 | `engine/match.py` | `build_matcher()` picks the matcher named by `MATCHER`. v0: per-language TF-IDF index over each card's question and paraphrases: 0.5 × character 2-4-grams + 0.5 × word 1-2-grams (Pidgin/English stop words removed, but "no" and "not" kept). Never matches C-000 |
+| `engine/partisan.py` | the partisan check: fixed word patterns on the normalized text; a typed match gets C-001 before matching or the router. Tests check every C-001 wording is caught and no answer card's wording is |
 | `engine/reply.py` | below THRESHOLD gives C-000; C-001 gives `not_our_area`; otherwise the card's answer plus `Source: title, section.`; forwarded messages get the rumour prefix |
 | `engine/system_lines.py` | every non-card line (intro, errors, language check). **The Pidgin lines are drafts that a Pidgin speaker must review.** |
 | `engine/service.py` | `Verity.ask()` / `ask_audio()`: the pipeline every channel calls |
