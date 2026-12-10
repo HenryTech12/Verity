@@ -187,3 +187,4 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 | 0.5.0 | 2026-12-09 | Optional Groq router (`ROUTER=groq`, off by default): `router` in replies and health; labels-only log columns |
 | 0.5.1 | 2026-12-10 | CORS for browser clients (`CORS_ORIGINS`); error replies carry the CORS headers |
 | 0.6.0 | 2026-12-10 | Rumour replies: `inec_statement` and `factcheck` reply types, C-002, `claims` in health; WhatsApp link previews for them |
+| 0.6.1 | 2026-12-10 | Meta policy: the intro says Verity is independent and not INEC; "help" / "talk to a person" gets the `human_help` line (`SUPPORT_CONTACT`) |

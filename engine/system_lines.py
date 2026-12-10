@@ -40,9 +40,30 @@ LINES: dict[str, dict[str, str]] = {
         "yo": "Ẹ jọ̀wọ́ fi ìbéèrè yín ránṣẹ́ lẹ́ẹ̀kan sí i.",
     },
     "intro": {
-        "en": "Hi, I'm Verity. Ask me how voting works: registration, PVC, voting day.",
-        "pcm": "How far, na Verity be this. Ask me how voting dey work: registration, PVC, election day.",
-        "yo": "Ẹ n lẹ́, Verity ni orúkọ mi. Ẹ béèrè lọ́wọ́ mi nípa bí ìdìbò ṣe ń lọ: ìforúkọsílẹ̀, PVC, ọjọ́ ìdìbò.",
+        # Meta's WhatsApp Business Messaging Policy: don't "misrepresent your affiliation with a
+        # business or entity" (https://business.whatsapp.com/policy). Verity says it is not INEC.
+        # The Yoruba sentence is a draft, like every Yoruba line: a Yoruba speaker must check it.
+        "en": "Hi, I'm Verity, an independent voter-information service, not INEC. I answer from INEC's "
+              "official documents. Ask me how voting works: registration, PVC, voting day.",
+        "pcm": "How far, na Verity be this. I be independent voter-information service, I no be INEC. "
+               "I dey answer from INEC official documents. Ask me how voting dey work: registration, PVC, "
+               "election day.",
+        "yo": "Ẹ n lẹ́, Verity ni orúkọ mi. Iṣẹ́ aládàáni fún àwọn olùdìbò ni mí, kì í ṣe INEC. Ẹ béèrè lọ́wọ́ mi nípa bí ìdìbò ṣe ń lọ: ìforúkọsílẹ̀, PVC, ọjọ́ ìdìbò.",
+    },
+    # SUPPORT_CONTACT set: the team and INEC. Unset: INEC only. INEC's contacts are as given in
+    # the team's channels brief; check them against https://inecnigeria.org/contact before launch.
+    "human_help": {
+        "en": "To reach the Verity team: {contact}. For official election matters, contact INEC: "
+              "0700-CALL-INEC or iccc@inec.gov.ng.",
+        "pcm": "To reach Verity team: {contact}. For official election matter, contact INEC: "
+               "0700-CALL-INEC or iccc@inec.gov.ng.",
+        "yo": "Láti kàn sí ẹgbẹ́ Verity: {contact}. Fún ọ̀rọ̀ ìdìbò ti ìjọba, ẹ kàn sí INEC: "
+              "0700-CALL-INEC tàbí iccc@inec.gov.ng.",
+    },
+    "human_help_inec": {
+        "en": "For official election matters, contact INEC: 0700-CALL-INEC or iccc@inec.gov.ng.",
+        "pcm": "For official election matter, contact INEC: 0700-CALL-INEC or iccc@inec.gov.ng.",
+        "yo": "Fún ọ̀rọ̀ ìdìbò ti ìjọba, ẹ kàn sí INEC: 0700-CALL-INEC tàbí iccc@inec.gov.ng.",
     },
     # Replies to a message that is only thanks, or only "ok" (small_talk()).
     "thanks": {
@@ -207,6 +228,17 @@ _THANKS_OTHER = {"you", "u", "so", "much", "very", "a", "lot", "verity", "o", "o
                  "dear", "bro", "no", "wahala", "for", "the", "info", "information", "help"}
 SMALL_TALK_MAX_WORDS = 8
 
+# Asking for a person ("help", "human", "abeg I wan talk to person"): Meta's policy wants a
+# "prompt, clear, and direct escalation path" with automated replies. A message made only of
+# these words, with at least one core word, gets human_help; anything else ("help me register")
+# is a real question.
+_HUMAN_CORE = {"help", "human", "agent", "person", "complain", "complaint", "support", "someone",
+               "somebody", "representative", "staff", "team", "care"}
+_HUMAN_OTHER = {"i", "want", "wan", "need", "to", "talk", "speak", "chat", "with", "a", "an", "the",
+                "real", "please", "pls", "plz", "abeg", "can", "me", "my", "make", "dey", "customer",
+                "service", "live", "contact", "verity", "you", "e", "get", "any", "o",
+                "oh", "sir", "ma", "do", "have", "i'd", "id", "like", "for", "some"}
+
 
 def small_talk(norm: str) -> tuple[str, str | None] | None:
     """("intro" | "thanks" | "ok", language or None) for a greeting, thanks or "ok"
@@ -227,6 +259,14 @@ def small_talk(norm: str) -> tuple[str, str | None] | None:
     if any(w in _OK_CORE for w in words) and all(w in _OK_CORE | _THANKS_OTHER for w in words):
         return "ok", lang
     return None
+
+
+def wants_human(norm: str) -> bool:
+    """True for a message made only of words asking for a person ("help", "I want to talk to
+    someone", "abeg I wan talk to person")."""
+    words = norm.split()
+    return (0 < len(words) <= SMALL_TALK_MAX_WORDS and any(w in _HUMAN_CORE for w in words)
+            and all(w in _HUMAN_CORE | _HUMAN_OTHER for w in words))
 
 # The languages a voter can pick (WhatsApp buttons, "reply 1, 2 or 3", the phone keypad).
 # A language's number is its place here and never changes, so "3" always means Yoruba;

@@ -17,7 +17,7 @@ from engine.normalize import load_variants, normalize
 from engine.factchecks import FACTCHECK, STATEMENT, ClaimMatch, FactCheckMatcher, FactCheckStore
 from engine.reply import (Reply, audio_path_for, card_reply, decide, factcheck_reply, statement_reply,
                           system_reply)
-from engine.system_lines import language_options, language_question, line, small_talk
+from engine.system_lines import language_options, language_question, line, small_talk, wants_human
 from engine import speech
 from engine import langid, triage
 from engine.langid import LanguageDetector, load_detector
@@ -185,7 +185,8 @@ class Verity:
         turn: _Turn | None = None,
     ) -> Reply:
         """_answer, with the language detector choosing the language when none is given."""
-        if lang is None and small_talk(normalize(text, self._engine.variants)) is None:
+        norm = normalize(text, self._engine.variants)
+        if lang is None and small_talk(norm) is None and not wants_human(norm):
             chosen = self.detect_language(text, lang_hint)
             if chosen == "ask":
                 # The router's language label, when there is one and it's live, saves asking.
@@ -203,6 +204,8 @@ class Verity:
         if lang is not None and lang not in engine.store.languages():
             return self._not_live(lang)
         norm = normalize(text, engine.variants)
+        if wants_human(norm):
+            return self._human_help(lang)
         chat = small_talk(norm)
         if chat is not None:
             key, chat_lang = chat
@@ -383,6 +386,14 @@ class Verity:
     def _not_live(self, lang: str | None) -> Reply:
         return system_reply("language_not_live", "en", language=lang,
                             options=language_options(self.live_languages()))
+
+    def _human_help(self, lang: str | None) -> Reply:
+        """How to reach the team and INEC: a fixed line, never the matcher, Groq or a card."""
+        contact = self.settings.support_contact.strip()
+        reply_lang = lang if lang in self.live_languages() else "en"
+        if contact:
+            return system_reply("human_help", reply_lang, refused=False, contact=contact)
+        return system_reply("human_help_inec", reply_lang, refused=False)
 
     def _small_talk_lang(self, words_lang: str | None, lang: str | None) -> str:
         """The language of a small-talk reply: the given one, else the words', if live."""
