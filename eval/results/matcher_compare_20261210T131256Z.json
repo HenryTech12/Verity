@@ -1,0 +1,57 @@
+{
+  "cards": "data/cards/cards.json",
+  "results": [
+    {
+      "matcher": "tfidf",
+      "held_out_paraphrases": 897,
+      "top1_pct": 20.2,
+      "top1_by_lang": {
+        "en": 20.2
+      },
+      "threshold": 0.514,
+      "recall_at_threshold_pct": 11.8,
+      "wrong_answers_at_threshold": 417,
+      "ms_per_question": 3.2,
+      "build_seconds": 0.2
+    },
+    {
+      "matcher": "intfloat/multilingual-e5-small",
+      "held_out_paraphrases": 897,
+      "top1_pct": 32.3,
+      "top1_by_lang": {
+        "en": 32.3
+      },
+      "threshold": 0.881,
+      "recall_at_threshold_pct": 31.9,
+      "wrong_answers_at_threshold": 594,
+      "ms_per_question": 0.1,
+      "build_seconds": 51.1
+    },
+    {
+      "matcher": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "held_out_paraphrases": 897,
+      "top1_pct": 33.0,
+      "top1_by_lang": {
+        "en": 33.0
+      },
+      "threshold": 0.6,
+      "recall_at_threshold_pct": 32.1,
+      "wrong_answers_at_threshold": 564,
+      "ms_per_question": 0.2,
+      "build_seconds": 22.3
+    },
+    {
+      "matcher": "sentence-transformers/LaBSE",
+      "held_out_paraphrases": 897,
+      "top1_pct": 24.3,
+      "top1_by_lang": {
+        "en": 24.3
+      },
+      "threshold": 0.688,
+      "recall_at_threshold_pct": 21.1,
+      "wrong_answers_at_threshold": 596,
+      "ms_per_question": 0.3,
+      "build_seconds": 70.9
+    }
+  ]
+}
