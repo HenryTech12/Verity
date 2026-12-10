@@ -1,8 +1,8 @@
 """Every user-facing line that is not a card.
 
-The Pidgin (pcm) and Yoruba (yo) lines are DRAFTS written by the developers. A
-Pidgin speaker and a Yoruba speaker must review them before any real use. A line
-with no entry for a language falls back to English.
+The Pidgin (pcm) and Yoruba (yo) lines were written by the developers and reviewed
+by Abdulwahab Yusuf on 10 December 2026. A new or changed line needs a fresh review. A line with no entry for a language
+falls back to English.
 """
 
 from __future__ import annotations
@@ -50,7 +50,6 @@ LINES: dict[str, dict[str, str]] = {
     "intro": {
         # Meta's WhatsApp Business Messaging Policy: don't "misrepresent your affiliation with a
         # business or entity" (https://business.whatsapp.com/policy). Verity says it is not INEC.
-        # The Yoruba sentence is a draft, like every Yoruba line: a Yoruba speaker must check it.
         "en": "Hi, I'm Verity, an independent voter-information service, not INEC. I answer from INEC's "
               "official documents. Ask me how voting works: registration, PVC, voting day.",
         "pcm": "How far, na Verity be this. I be independent voter-information service, I no be INEC. "
@@ -107,7 +106,7 @@ LINES: dict[str, dict[str, str]] = {
     },
     "source_label": {"en": "Source:", "pcm": "Source:", "yo": "Orísun:"},
     # Ends every answer card's recorded clip (Technical spec, "Card audio").
-    # {document} is the card's source title. The Pidgin line is a draft.
+    # {document} is the card's source title.
     "clip_source": {
         "en": "This is from {document}.",
         "pcm": "Dis one na from {document}.",
@@ -150,7 +149,7 @@ LINES: dict[str, dict[str, str]] = {
     # Rumours (Part E). Verity reports INEC's statement or a fact-checker's own verdict, with its
     # date and link; it never gives a verdict of its own. {rating} is the publisher's rating word,
     # exactly as published, and always in quotes in text. {date} is written out ("12 December
-    # 2026"). The Pidgin and Yoruba lines are drafts for the Pidgin and Yoruba reviewers.
+    # 2026").
     "factcheck_reply": {
         "en": '{publisher} checked this claim on {date} and rated it "{rating}". Read their check: {url}',
         "pcm": '{publisher} don check this claim for {date}, dem rate am "{rating}". Read wetin dem write: {url}',
