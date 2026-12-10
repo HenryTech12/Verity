@@ -55,9 +55,13 @@ def test_clean_export_of_dev_cards():
             assert entry["answer"] == "TEST ANSWER for development only. Not real election information."
 
 
-def test_card_sheet_exports_nothing_live_but_is_valid():
-    cards, report = build_cards(read_rows(SKELETON_CSV), include_drafts=False)
-    assert cards == [] and report["errors"] == []
+def test_card_sheet_exports_only_checked_cards_and_is_valid():
+    rows = read_rows(SKELETON_CSV)
+    cards, report = build_cards(rows, include_drafts=False)
+    live = [r for r in rows if r["status"] == "live"]
+    assert report["errors"] == []
+    assert {c["card_id"] for c in cards} == {r["card_id"] for r in live}
+    assert all(r["checked_on"] and r["reviewer"] for r in live)
     assert len(read_rows(SKELETON_CSV)) == 534  # C-000..C-002, C-101..C-369 less 5 merged cards, en and pcm; all draft
 
 
@@ -147,11 +151,12 @@ def test_cli_writes_dev_json(tmp_path, capsys):
     assert "en: 6 live" in capsys.readouterr().out
 
 
-def test_cli_skeleton_warns(tmp_path, capsys):
+def test_cli_exports_the_card_sheet(tmp_path, capsys):
     out = tmp_path / "cards.json"
     assert main(["--in", str(SKELETON_CSV), "--out", str(out)]) == 0
     text = capsys.readouterr().out
-    assert "Exported 0 cards" in text and "C-000" in text and "C-001" in text
+    live = {r["card_id"] for r in read_rows(SKELETON_CSV) if r["status"] == "live"}
+    assert f"Exported {len(live)} cards" in text
 
 
 def test_cli_rejects_wrong_header(tmp_path, capsys):
