@@ -1,0 +1,3 @@
+# Offline team tools only (never needed by the server or the tests).
+-r requirements.txt
+beautifulsoup4>=4.12  # scripts/fetch_inec_news.py: main text of INEC press releases

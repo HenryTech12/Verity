@@ -142,13 +142,15 @@ class GraphClient(MetaHTTP):
     def _messages_path(self) -> str:
         return f"/{self.settings.whatsapp_phone_number_id}/messages"
 
-    def send_text(self, to: str, body: str) -> dict:
+    def send_text(self, to: str, body: str, preview_url: bool = False) -> dict:
+        """preview_url=True shows a preview of the first link in the body (fact-check and INEC
+        statement replies): https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/text-messages"""
         payload = {
             "messaging_product": "whatsapp",
             "recipient_type": "individual",
             "to": to,
             "type": "text",
-            "text": {"preview_url": False, "body": body},
+            "text": {"preview_url": bool(preview_url), "body": body},
         }
         return self._request("POST", self._messages_path, json=payload).json()
 

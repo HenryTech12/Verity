@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -9,7 +10,8 @@ from engine.cards import CANT_CONFIRM, NOT_OUR_AREA, Card, CardStore, LangEntry
 from engine.match import Match
 from engine.system_lines import line
 
-TYPES = ("answer", "rumour", "cant_confirm", "not_our_area", "language_check", "info", "error")
+TYPES = ("answer", "rumour", "factcheck", "inec_statement", "cant_confirm", "not_our_area", "language_check",
+         "info", "error")
 
 
 @dataclass
@@ -21,6 +23,9 @@ class Reply:
     source: dict | None = None
     audio_url: str | None = None
     audio_path: str | None = None  # server-side only, never sent to clients
+    phone_text: str | None = None  # server-side only: what the phone says when there's no clip
+    # server-side only: the Instagram text, when it differs (no links: they aren't clickable in comments)
+    instagram_text: str | None = None
     score: float | None = None
     refused: bool = False
     # off, skipped, ok or fallback: how the Groq router took part (see engine.service._Turn).
@@ -29,6 +34,8 @@ class Reply:
     def public(self) -> dict:
         data = asdict(self)
         data.pop("audio_path")
+        data.pop("phone_text")
+        data.pop("instagram_text")
         return data
 
 
@@ -42,6 +49,34 @@ def audio_path_for(card_id: str, lang: str, entry: LangEntry | None, audio_dir: 
         if p.is_file():
             return p
     return None
+
+
+_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+_ITEM = re.compile(r",\s*(?:or|and)\s+|,\s*|\s+or\s+")
+
+
+def spoken_text(text: str) -> str:
+    """The text for the phone: drops list items a caller can't use (an email address or an
+    @handle), e.g. "call 0700-CALL-INEC, email x@y.ng, or check @inec." -> "call 0700-CALL-INEC."
+    Nothing is reworded; text with no "@" is returned unchanged."""
+    if "@" not in text:
+        return text
+    out = []
+    for sentence in _SENTENCE.split(text.strip()):
+        if "@" not in sentence:
+            out.append(sentence)
+            continue
+        head, colon, tail = sentence.rpartition(":")
+        if not colon:
+            head, tail = "", sentence
+        end = tail.rstrip()[-1:] if tail.rstrip()[-1:] in ".!?" else ""
+        items = [i.strip() for i in _ITEM.split(tail.rstrip().rstrip(".!?")) if i.strip()]
+        keep = [i for i in items if "@" not in i]
+        if not keep:
+            continue
+        listed = keep[0] if len(keep) == 1 else ", ".join(keep[:-1]) + ", or " + keep[-1]
+        out.append(f"{head}{colon} {listed}{end}" if colon else f"{listed}{end}")
+    return " ".join(out)
 
 
 def source_line(source: dict, lang: str = "en") -> str:
@@ -80,6 +115,62 @@ def card_reply(
         audio_path=str(clip) if clip else None,
         score=None if score is None else round(float(score), 4),
         refused=refused,
+        phone_text=spoken_text(text) if card.kind == "unconfirmed_claim" else None,
+    )
+
+
+def _claim_audio(card_id: str, lang: str, audio_dir) -> Path | None:
+    return audio_path_for(card_id, lang, None, audio_dir)
+
+
+def claim_summary(card, lang: str) -> str:
+    """Our summary for the reply, without a closing full stop (the line adds one)."""
+    return card.summary_for(lang)[1].rstrip(" .")
+
+
+def factcheck_reply(card, lang: str, audio_dir, score: float | None = None) -> Reply:
+    """A fact-checker's verdict, reported as theirs: "{publisher} checked this claim on {date}
+    and rated it "{rating}". Read their check: {url}". No rumour prefix."""
+    from engine.factchecks import long_date
+
+    fmt = {"publisher": card.publisher, "date": long_date(card.date), "rating": card.rating,
+           "url": card.url, "site": card.site}
+    note = line("factcheck_share_note", lang)
+    text = f"{line('factcheck_reply', lang, **fmt)} {note}"
+    phone = f"{line('factcheck_reply_phone', lang, **fmt)} {note}"
+    search = line("factcheck_search", lang, publisher=card.publisher, summary=claim_summary(card, lang))
+    # Instagram: the phone line (no link), with the rating in quotes as in every text reply.
+    instagram = f"{line('factcheck_reply_phone', lang, **dict(fmt, rating=chr(34) + card.rating + chr(34)))} {search} {note}"
+    clip = _claim_audio(card.id, lang, audio_dir)
+    return Reply(
+        type="factcheck", card_id=card.id, lang=lang, text=text,
+        source={"title": card.publisher, "url": card.url, "section": card.date},
+        audio_url=f"/v1/audio/{card.id}/{lang}" if clip else None,
+        audio_path=str(clip) if clip else None,
+        score=None if score is None else round(float(score), 4), refused=False, phone_text=phone,
+        instagram_text=instagram,
+    )
+
+
+def statement_reply(card, lang: str, audio_dir, score: float | None = None, also=None) -> Reply:
+    """What INEC said: "INEC said on {date}: {summary}. Read the statement: {url}", plus at
+    most one "{publisher} has also checked this claim: {url}" line when `also` is a fact-check."""
+    from engine.factchecks import long_date
+
+    lang, _ = card.summary_for(lang)  # no Pidgin summary: the whole reply is in English
+    fmt = {"date": long_date(card.date), "summary": claim_summary(card, lang), "url": card.url}
+    text = line("inec_statement_reply", lang, **fmt)
+    if also is not None:
+        text = f"{text} {line('factcheck_also', lang, publisher=also.publisher, url=also.url)}"
+    clip = _claim_audio(card.id, lang, audio_dir)
+    return Reply(
+        type="inec_statement", card_id=card.id, lang=lang, text=text,
+        source={"title": "INEC press release", "url": card.url, "section": card.date},
+        audio_url=f"/v1/audio/{card.id}/{lang}" if clip else None,
+        audio_path=str(clip) if clip else None,
+        score=None if score is None else round(float(score), 4), refused=False,
+        phone_text=line("inec_statement_reply_phone", lang, **fmt),
+        instagram_text=line("inec_statement_reply_phone", lang, **fmt),
     )
 
 
@@ -118,7 +209,7 @@ def render(reply: Reply, channel: str) -> dict:
     if channel == "whatsapp":
         return {"text": reply.text, "audio_path": reply.audio_path}
     if channel == "instagram":
-        return {"text": reply.text}
+        return {"text": reply.instagram_text or reply.text}
     if channel == "phone":
-        return {"audio_path": reply.audio_path, "fallback_text": reply.text}
+        return {"audio_path": reply.audio_path, "fallback_text": reply.phone_text or reply.text}
     return reply.public()

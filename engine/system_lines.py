@@ -118,6 +118,49 @@ LINES: dict[str, dict[str, str]] = {
         "pcm": "Thank you say you call Verity.",
         "yo": "A dúpẹ́ pé ẹ pe Verity.",
     },
+    # Rumours (Part E). Verity reports INEC's statement or a fact-checker's own verdict, with its
+    # date and link; it never gives a verdict of its own. {rating} is the publisher's rating word,
+    # exactly as published, and always in quotes in text. {date} is written out ("12 December
+    # 2026"). The Pidgin and Yoruba lines are drafts for the Pidgin and Yoruba reviewers.
+    "factcheck_reply": {
+        "en": '{publisher} checked this claim on {date} and rated it "{rating}". Read their check: {url}',
+        "pcm": '{publisher} don check this claim for {date}, dem rate am "{rating}". Read wetin dem write: {url}',
+        "yo": '{publisher} ṣàyẹ̀wò ọ̀rọ̀ yìí ní {date}, wọ́n sì pè é ní "{rating}". Ẹ ka àyẹ̀wò wọn: {url}',
+    },
+    # The phone (and the clip): no URL.
+    "factcheck_reply_phone": {
+        "en": "{publisher} checked this claim on {date} and rated it {rating}. You can read it on {site}.",
+        "pcm": "{publisher} don check this claim for {date}, dem rate am {rating}. You fit read am for {site}.",
+        "yo": "{publisher} ṣàyẹ̀wò ọ̀rọ̀ yìí ní {date}, wọ́n sì pè é ní {rating}. Ẹ lè kà á lórí {site}.",
+    },
+    "factcheck_share_note": {
+        "en": "Before you share any election news, check INEC's official channels.",
+        "pcm": "Before you share any election news, check INEC official channels.",
+        "yo": "Kí ẹ tó pín ìròyìn ìdìbò kankan, ẹ yẹ àwọn ìkànnì INEC fúnra rẹ̀ wò.",
+    },
+    # At most one extra line, after an INEC statement or an answer card.
+    "factcheck_also": {
+        "en": "{publisher} has also checked this claim: {url}",
+        "pcm": "{publisher} don also check this claim: {url}",
+        "yo": "{publisher} náà ti ṣàyẹ̀wò ọ̀rọ̀ yìí: {url}",
+    },
+    # Instagram replies carry no link (links in comments aren't clickable).
+    "factcheck_search": {
+        "en": "Search {publisher} for '{summary}'.",
+        "pcm": "Search {publisher} for '{summary}'.",
+        "yo": "Ẹ wá '{summary}' lórí {publisher}.",
+    },
+    # {summary} is our own summary of what INEC said (statement_cards.csv).
+    "inec_statement_reply": {
+        "en": "INEC said on {date}: {summary}. Read the statement: {url}",
+        "pcm": "INEC talk for {date}: {summary}. Read the statement: {url}",
+        "yo": "INEC sọ ní {date}: {summary}. Ẹ ka ìkéde náà: {url}",
+    },
+    "inec_statement_reply_phone": {
+        "en": "INEC said on {date}: {summary}. You can read it on inecnigeria.org.",
+        "pcm": "INEC talk for {date}: {summary}. You fit read am for inecnigeria.org.",
+        "yo": "INEC sọ ní {date}: {summary}. Ẹ lè kà á lórí inecnigeria.org.",
+    },
     "rate_limited": {
         "en": "Too many messages. Please wait a minute and try again.",
         "pcm": "Too many messages. Abeg wait small and try again.",

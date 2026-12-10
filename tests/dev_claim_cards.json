@@ -1,0 +1,176 @@
+{
+  "_note": "DEVELOPMENT ONLY: invented TEST claim cards for choosing FACTCHECK_THRESHOLD and for tests. Not real election information; never load these on a server.",
+  "factchecks": [
+    {
+      "id": "F-901",
+      "kind": "factcheck",
+      "status": "live",
+      "publisher": "TEST FACT-CHECKER (dev only)",
+      "site": "example.org",
+      "url": "https://example.org/dev-check-1",
+      "date": "2026-12-01",
+      "rating": "TEST RATING",
+      "summary": {
+        "en": "TEST CLAIM: a message says the governorship election has been moved to next month",
+        "pcm": ""
+      },
+      "paraphrases": {
+        "en": [
+          "The governorship election has been postponed to next month",
+          "INEC has moved the governorship election",
+          "Governorship election shifted to next month"
+        ],
+        "pcm": [
+          "Dem don shift governorship election go next month"
+        ]
+      },
+      "topic": "misinformation",
+      "checked_on": "2026-12-01",
+      "reviewer": "DEV ONLY",
+      "expires_on": null
+    },
+    {
+      "id": "F-902",
+      "kind": "factcheck",
+      "status": "live",
+      "publisher": "TEST FACT-CHECKER (dev only)",
+      "site": "example.org",
+      "url": "https://example.org/dev-check-2",
+      "date": "2026-12-01",
+      "rating": "TEST RATING",
+      "summary": {
+        "en": "TEST CLAIM: a post says voters must pay a fee to collect their PVC",
+        "pcm": ""
+      },
+      "paraphrases": {
+        "en": [
+          "You have to pay money to collect your PVC",
+          "PVC collection now costs a fee",
+          "INEC is charging voters for PVC collection"
+        ],
+        "pcm": [
+          "Dem dey collect money before you fit carry PVC"
+        ]
+      },
+      "topic": "misinformation",
+      "checked_on": "2026-12-01",
+      "reviewer": "DEV ONLY",
+      "expires_on": null
+    },
+    {
+      "id": "F-903",
+      "kind": "factcheck",
+      "status": "live",
+      "publisher": "TEST FACT-CHECKER (dev only)",
+      "site": "example.org",
+      "url": "https://example.org/dev-check-3",
+      "date": "2026-12-01",
+      "rating": "TEST RATING",
+      "summary": {
+        "en": "TEST CLAIM: a message says BVAS machines will not be used in the election",
+        "pcm": ""
+      },
+      "paraphrases": {
+        "en": [
+          "BVAS will not be used for the election",
+          "INEC has dropped BVAS machines",
+          "No BVAS on election day"
+        ],
+        "pcm": [
+          "Dem no go use BVAS for election"
+        ]
+      },
+      "topic": "misinformation",
+      "checked_on": "2026-12-01",
+      "reviewer": "DEV ONLY",
+      "expires_on": null
+    },
+    {
+      "id": "F-904",
+      "kind": "factcheck",
+      "status": "live",
+      "publisher": "TEST FACT-CHECKER (dev only)",
+      "site": "example.org",
+      "url": "https://example.org/dev-check-4",
+      "date": "2026-12-01",
+      "rating": "TEST RATING",
+      "summary": {
+        "en": "TEST CLAIM: a video says ballot papers were found thumbprinted before voting started",
+        "pcm": ""
+      },
+      "paraphrases": {
+        "en": [
+          "Thumbprinted ballot papers found before voting",
+          "Ballot papers already thumbprinted before election day",
+          "Video shows pre-marked ballot papers"
+        ],
+        "pcm": [
+          "Dem don thumbprint ballot paper before voting start"
+        ]
+      },
+      "topic": "misinformation",
+      "checked_on": "2026-12-01",
+      "reviewer": "DEV ONLY",
+      "expires_on": null
+    }
+  ],
+  "statements": [
+    {
+      "id": "S-901",
+      "kind": "statement",
+      "status": "live",
+      "publisher": "INEC",
+      "site": "inecnigeria.org",
+      "url": "https://inecnigeria.org/dev-only-test-1",
+      "date": "2026-12-01",
+      "rating": null,
+      "summary": {
+        "en": "TEST STATEMENT: the rumour that its chairman had died was baseless",
+        "pcm": ""
+      },
+      "paraphrases": {
+        "en": [
+          "INEC chairman is dead",
+          "INEC boss died in London hospital",
+          "The INEC chairman has died"
+        ],
+        "pcm": [
+          "INEC chairman don die",
+          "INEC chairman don die for London"
+        ]
+      },
+      "topic": "misinformation",
+      "checked_on": "2026-12-01",
+      "reviewer": "DEV ONLY",
+      "expires_on": null
+    },
+    {
+      "id": "S-902",
+      "kind": "statement",
+      "status": "live",
+      "publisher": "INEC",
+      "site": "inecnigeria.org",
+      "url": "https://inecnigeria.org/dev-only-test-2",
+      "date": "2026-12-01",
+      "rating": null,
+      "summary": {
+        "en": "TEST STATEMENT: the voter registration portal had not been shut down",
+        "pcm": ""
+      },
+      "paraphrases": {
+        "en": [
+          "INEC has shut down voter registration",
+          "Voter registration portal closed for good",
+          "Registration has been stopped"
+        ],
+        "pcm": [
+          "Dem don close voter registration"
+        ]
+      },
+      "topic": "misinformation",
+      "checked_on": "2026-12-01",
+      "reviewer": "DEV ONLY",
+      "expires_on": null
+    }
+  ]
+}

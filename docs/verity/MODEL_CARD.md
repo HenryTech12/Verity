@@ -32,8 +32,9 @@ refuse partisan questions.
 - persuasion, campaigning or microtargeting of any kind;
 - checking an individual's registration status or polling unit (Verity never calls live INEC systems);
 - deciding anyone's eligibility, or giving legal advice about a specific case;
-- fact-checking arbitrary claims: for a forwarded message, Verity gives the official
-  guidance on the topic, not a verdict on the message;
+- fact-checking arbitrary claims: Verity never gives its own verdict. For a rumour it reports
+  an INEC statement or a published check by a verified fact-checker, with its date and link,
+  or says it can't confirm yet (C-002);
 - operational deployment in a real election without the approvals in
   [SAFETY_AND_LIMITATIONS.md](SAFETY_AND_LIMITATIONS.md).
 
@@ -117,6 +118,17 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 - **Router (ROUTER=groq):** any failure, delay over `ROUTER_TIMEOUT` or invalid label
   means no labels, and Verity takes the path it takes with the router off.
 
+## Claim matching (rumours)
+
+| | |
+| --- | --- |
+| What it does | Matches a rumour to an INEC statement card or a published fact-check card, and replies "INEC said on {date}…" or "{publisher} checked this claim on {date} and rated it "{rating}"…", with the link. This is Track 1's "claim matching" within Track 3's rules |
+| Method | The answer cards' TF-IDF index (no change to `engine/match.py`), one index per kind and language, plus a coverage check (at least two content words, 75% of them in the card) |
+| Threshold | `FACTCHECK_THRESHOLD`, from `scripts/choose_factcheck_threshold.py`. Unset: no claim card is used. Development cards: 0.89, 0 wrong, 6 of 17 paraphrases matched. **[TO FILL: value chosen on the real cards, with date.]** |
+| Evaluation | `eval/run_factcheck_eval.py` on the frozen `eval/factcheck_test.csv` (Muiz). Target: **0 wrong claim cards** and no own verdict words. **[TO FILL: results.]** |
+| Abstention | No match gives C-002 ("We can't confirm this yet", with INEC's contacts) or C-000 |
+| Data | Publishers checked for IFCN status and terms; link-only reuse; our own summaries. See the second part of [DATASHEET.md](DATASHEET.md) |
+
 ## The Groq router (optional, off by default)
 
 | | |
@@ -149,6 +161,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 
 - **Nonpartisan:** no candidate or party names in any card; partisan questions are refused
   with C-001; rumour replies give the official guidance without calling anything "false".
+  Fact-check replies quote the publisher's own rating, in quotes and attributed to them.
 - **No invented rules:** answers come only from cited official sources; nothing is generated.
 - **No live systems:** Verity never calls INEC portals (voter verification, polling unit
   locator, IReV).

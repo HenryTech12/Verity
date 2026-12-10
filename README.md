@@ -275,6 +275,79 @@ The voter's text is sent to Groq as JSON data in its own message, and the fixed 
 
 **Ship rule.** `ROUTER=groq` goes on for Demo Day only if, compared with `router-off`, on the same cards and the same `THRESHOLD`: correct cards go **up**; unsupported answers stay at **0**; correct refusals on must-refuse rows **don't drop**; and the run had **no fallbacks**.
 
+## Rumours and fact-checks
+
+A voter forwards a rumour, or types "Is it true that…?". Verity never decides itself whether a claim is true or false. It does one of these, in this order:
+
+1. **The rules answer it.** If the message is a process question that an answer card covers, that card is the reply, as today.
+2. **INEC has issued a statement about it** (an S-card, `data/inec_statements/statement_cards.csv`): "INEC said on {date}: {summary}. Read the statement: {link}". At most one published fact-check of the same claim is added as "{publisher} has also checked this claim: {link}".
+3. **A verified fact-checker has published a check** (an F-card, `data/factchecks/factcheck_cards.csv`): "{publisher} checked this claim on {date} and rated it "{rating}". Read their check: {link}", then "Before you share any election news, check INEC's official channels." The rating is the publisher's own word, in quotes; Verity's own lines never say "true", "false", "fake" or "lie".
+4. **Nothing found:** C-002, "We can't confirm this yet…", with INEC's official contacts, if C-002 is live in the reply language. Otherwise C-000, exactly as today.
+
+With no live S- or F-cards and no live C-002, Verity behaves exactly as before this feature.
+
+**Channels.** WhatsApp sends the link with a preview (`preview_url: true`). Instagram replies carry no link (comment replies don't document link support): they say "Search {publisher} for '…'" instead. The phone line plays the clip ending "…you can read it on africacheck.org" (or "…on inecnigeria.org"), never a URL. The web page shows the link, opening in a new tab.
+
+**Matching** (`engine/factchecks.py`) uses the same normalisation and TF-IDF index as the answer cards, with a separate index for each kind and language, and two extra checks: the message must have at least two content words, and at least 75% of them must appear in the matched card's texts (so "The INEC chairman has resigned" doesn't match a check about the chairman dying). The score must reach `FACTCHECK_THRESHOLD`; **while it's unset, no claim card is used** and Verity warns at start-up. Expired cards (`expires_on`) are dropped at the next day's lookup.
+
+### Running it (offline, by the team)
+
+```bash
+pip install -r requirements-tools.txt          # beautifulsoup4 for the INEC fetcher
+
+# 1. Find published fact-checks (needs GOOGLE_FACTCHECK_API_KEY in .env)
+python scripts/fetch_factchecks.py --dry-run   # shows the requests: verified publishers only
+python scripts/fetch_factchecks.py             # writes data/factchecks/tmp/review_YYYYMMDD.csv
+
+# 2. A teammate opens each link, reads the publisher's own page, and writes a card
+#    in data/factchecks/factcheck_cards.csv (our own 25-word summary, the rating word, the date).
+python scripts/export_factchecks.py            # validates, writes factcheck_cards.json
+python scripts/export_statements.py            # the same for INEC statement cards
+
+# 3. Choose the threshold on the development set (never the test set)
+python scripts/choose_factcheck_threshold.py --cards-json tests/dev_claim_cards.json
+#    then set FACTCHECK_THRESHOLD in .env, and POST /v1/reload
+
+# 4. Clips for the phone line
+python scripts/make_card_audio.py --claims
+
+# 5. Measure on the frozen test set (Muiz writes eval/factcheck_test.csv)
+python eval/run_factcheck_eval.py --url http://localhost:8000
+```
+
+The Fact Check API is used **only to discover links**. Its results live in `data/factchecks/tmp/` (gitignored), and every run deletes review files older than 24 hours (`--cleanup` deletes them all now). The sheet keeps only the review URL, publisher, site, review date, rating and claim date: never the claim text, the claimant or the article.
+
+**During elections,** run steps 1–2 once a day, and check `claims.expiring_soon` in `/v1/health`.
+
+**Adding a publisher.** Add a row to `data/factchecks/publishers.csv` only after a teammate has confirmed the publisher's IFCN signatory status on the IFCN page (`ifcn_status=verified`, `ifcn_checked_on`, `checked_by`), read its terms (`terms_url`, `terms_checked_on`) and recorded any permission it needs (`permission=granted:YYYY-MM-DD`). The fetcher queries only verified publishers, and the export refuses cards from any publisher that isn't fully recorded.
+
+### INEC statement cards
+
+`scripts/fetch_inec_news.py` collects new INEC press releases into `data/inec_news/` (gitignored) for the team to review. **It does nothing unless `INEC_FETCH_APPROVED=true`**, which the team sets only after the organisers confirm in writing that an automated once-a-day read of INEC's public news pages is acceptable (record who and when in `docs/verity/DATASHEET.md`). Until then it prints the manual procedure: a teammate reads the news page by hand. When approved, it reads robots.txt first and stops if it can't, uses a feed if the page offers one, fetches only new items, waits 3 seconds between requests, stops after 30, never follows redirects, and never touches voter verification, the polling-unit locator, IReV, the CVR portal or any login or form. Its User-Agent names the project and the contact in `INEC_FETCH_CONTACT`. Raw texts are deleted after 30 days.
+
+A teammate then writes S-cards from the statement itself (our own summary of at most 30 words, the statement's date and link) and exports them with `export_statements.py`.
+
+### Legal and rules
+
+These come from the hackathon's general rules (`docs/01_technical_briefs/00_general_challenge_rules.md`) and from each source's own terms.
+
+| Source or rule | What it says | What we do |
+| --- | --- | --- |
+| Hackathon rule 2 | "No testing of, or access to, live electoral systems or institutional infrastructure. Disqualifying." | We never touch INEC's systems (voter verification, polling-unit locator, IReV, CVR portal, any login or form). Reading INEC's public news pages automatically stays **off until the organisers confirm in writing** that it's acceptable. Until then, a teammate reads the news page by hand |
+| Hackathon rule 3 | "Data: synthetic, public or explicitly authorised only… No scraping of personal data." | Only public pages. We drop claimants, never name private individuals, and never store voters' messages |
+| Hackathon rule 4 | Tools "flag, assist or inform. They do not declare results" | Verity reports INEC's statement or a fact-checker's verdict, with its date and link. It never gives a verdict of its own |
+| Google APIs Terms of Service, section 5(e) | You will not "scrape, build databases, or otherwise create permanent copies of such content", nor "keep cached copies longer than permitted by the cache header" | The Fact Check API is used **only to discover** links. Its results live in a temporary review file that is deleted automatically. Each card is written by a person **from the fact-checker's own page**, not copied from the API |
+| Google APIs Terms of Service, section 5(a) | Content through the API "may be subject to intellectual property rights… you may not use it unless you are licensed to do so by the owner" | We use only facts (publisher, date, rating word, link) and our own summary. We never use the article text or headline |
+| Dubawa's terms | Dubawa holds the copyright, and forbids "creating an unauthorized electronic database of all or part of Dubawa's intellectual property" | Dubawa cards can't go live until Dubawa's written permission is recorded (`permission` column). Until then, Dubawa may only be named in general advice ("check Dubawa or Africa Check") |
+| ICIR (FactCheckHub) terms | No commercial use of content; don't "mirror any portion of the website or its content on another server" | Link only, with our own summary. Record that the reuse is non-commercial |
+| Other publishers (Africa Check, CableCheck, AFP) | Each has its own terms | Before a publisher's cards can go live, a teammate reads its terms and records the URL in `publishers.csv`. Use the link-only approach by default |
+| INEC website content | INEC's portals say their content is owned by INEC and protected by intellectual-property law | Summaries in our own words, plus links. Raw page text stays on the developer's machine for review only, is never committed, and is deleted after 30 days |
+| WhatsApp Business Messaging Policy | You must not "misrepresent your affiliation with a business or entity" | Every INEC statement reply says "INEC said…", with a link to INEC. Verity never speaks as INEC, and its intro and profile say it is independent |
+
+None of this is legal advice. It applies the published rules and terms conservatively.
+
+**AI use.** No LLM writes or checks the fact-check and statement cards: summaries and paraphrases are written by the team from the publisher's or INEC's own page. If `scripts/draft_factcheck_paraphrases.py` is added and used later, its paraphrases are drafted by Groq and edited by the team before any card is checked; it doesn't exist yet. The AI-assistance note at the end of this README still applies to the code.
+
 ## How it works
 
 | Module | Job |
@@ -286,6 +359,7 @@ The voter's text is sent to Groq as JSON data in its own message, and the fixed 
 | `engine/reply.py` | below THRESHOLD gives C-000; C-001 gives `not_our_area`; otherwise the card's answer plus `Source: title, section.`; forwarded messages get the rumour prefix |
 | `engine/system_lines.py` | every non-card line (intro, errors, language check). **The Pidgin lines are drafts that a Pidgin speaker must review.** |
 | `engine/service.py` | `Verity.ask()` / `ask_audio()`: the pipeline every channel calls |
+| `engine/factchecks.py` | INEC statement (S-) and fact-check (F-) cards: loading, expiry, and the claim matcher with its coverage check and `FACTCHECK_THRESHOLD` |
 | `engine/router.py`, `engine/groq_client.py` | optional Groq router (`ROUTER=groq`): fixed labels, strict checks, 2-second limit, never raises |
 | `engine/speech.py` | ffmpeg to 16 kHz mono WAV, 0.3–60 s and 5 MB limits, provider registry; Deepgram and YarnGPT are registered as candidates |
 | `engine/yarngpt.py` | YarnGPT client: transcription jobs, TTS jobs for card clips, real-time TTS for the phone |
@@ -313,6 +387,7 @@ The tests make no network calls: Meta and the speech provider are faked, and aud
 - An Instagram account connected to the channel, and App Review for mentions
 - The real web demo (Yusuf); `channels/web/index.html` is a placeholder
 - Yoruba, Hausa and Igbo cards, and a Yoruba speaker's review of the draft Yoruba system lines
+- Live fact-check and INEC statement cards, `FACTCHECK_THRESHOLD`, a live C-002, and the frozen rumour test set (`eval/factcheck_test.csv`, Muiz)
 
 ## Team and contributions
 

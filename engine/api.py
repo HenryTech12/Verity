@@ -57,7 +57,7 @@ _LINE_CODES = {"invalid_input", "audio_too_long", "unsupported_audio", "speech_f
 
 
 PRIVACY_TEMPLATE = Path(__file__).with_name("privacy.html")
-PRIVACY_UPDATED = "9 December 2026"
+PRIVACY_UPDATED = "10 December 2026"
 SPEECH_NAMES = {"yarngpt": "YarnGPT", "deepgram": "Deepgram"}
 
 
