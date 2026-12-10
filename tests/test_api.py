@@ -169,6 +169,12 @@ def test_privacy_page(settings, verity, graph):
         assert f" {word} " not in page.lower()
 
 
+def test_privacy_page_mentions_fact_check_links(client):
+    page = client.get("/privacy").text
+    assert ("Some replies link to fact-checks published by independent fact-checking organisations; opening a\n"
+            "link takes you to their website.") in page
+
+
 def test_privacy_page_without_speech_or_contact(settings, verity, graph):
     from dataclasses import replace
 

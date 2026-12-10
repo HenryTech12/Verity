@@ -1,0 +1,6 @@
+# INEC statement cards (S-xxx): what INEC said in a press release on inecnigeria.org, in our own
+# words (at most 30 words), with its date and link. Export: python scripts/export_statements.py
+# S-001 is a DRAFT for the demo: the team must find INEC's December 2024 press release on the rumour
+# about its chairman, check the date, URL and wording on INEC's site, and fill them in before it goes live.
+s_id,status,statement_date,url,summary_en,summary_pcm,paraphrases_en,paraphrases_pcm,topic,checked_on,reviewer,expires_on
+S-001,draft,,,"the rumour that its chairman had died was baseless, and people should disregard it",,INEC chairman is dead|INEC boss died in London hospital|The INEC chairman has died|Is the INEC chairman dead?,INEC chairman don die|INEC chairman don die for London|INEC oga don die,misinformation,,,

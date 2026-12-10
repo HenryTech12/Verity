@@ -100,7 +100,7 @@ CORS_MAX_AGE = 600
 
 
 PRIVACY_TEMPLATE = Path(__file__).with_name("privacy.html")
-PRIVACY_UPDATED = "9 December 2026"
+PRIVACY_UPDATED = "10 December 2026"
 SPEECH_NAMES = {"yarngpt": "YarnGPT", "deepgram": "Deepgram"}
 
 

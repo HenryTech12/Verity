@@ -58,7 +58,7 @@ def test_clean_export_of_dev_cards():
 def test_skeleton_exports_nothing_but_is_valid():
     cards, report = build_cards(read_rows(SKELETON_CSV), include_drafts=False)
     assert cards == [] and report["errors"] == []
-    assert len(read_rows(SKELETON_CSV)) == 44
+    assert len(read_rows(SKELETON_CSV)) == 46  # 22 cards + C-002 (Part E), en and pcm
 
 
 def test_bad_id_lang_status():

@@ -2,18 +2,21 @@
 
 from __future__ import annotations
 
+import sys
 import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from engine import LANGS, __version__
-from engine.cards import CANT_CONFIRM, NOT_OUR_AREA, CardStore
+from engine.cards import CANT_CONFIRM, NOT_OUR_AREA, UNCONFIRMED, CardStore
 from engine.config import Settings
 from engine.log import RequestLog
 from engine.match import Match, Matcher, build_matcher
 from engine.normalize import load_variants, normalize
-from engine.reply import Reply, audio_path_for, card_reply, decide, system_reply
+from engine.factchecks import FACTCHECK, STATEMENT, ClaimMatch, FactCheckMatcher, FactCheckStore
+from engine.reply import (Reply, audio_path_for, card_reply, decide, factcheck_reply, statement_reply,
+                          system_reply)
 from engine.system_lines import language_options, language_question, line, small_talk
 from engine import speech
 from engine import langid, triage
@@ -37,6 +40,10 @@ class _Engine:
     store: CardStore
     variants: dict
     matcher: Matcher
+    # INEC statements and published fact-checks (Part E); claim_matcher is None without
+    # usable claim cards or without FACTCHECK_THRESHOLD.
+    claims: FactCheckStore
+    claim_matcher: FactCheckMatcher | None
 
 
 class _Turn:
@@ -105,7 +112,16 @@ class Verity:
         store.check_ready()
         variants = load_variants(self.settings.spelling_variants_path)
         matcher = build_matcher(self.settings.matcher, store, variants=variants)
-        return _Engine(store=store, variants=variants, matcher=matcher)
+        claims = FactCheckStore.from_files(self.settings.factcheck_cards_path, self.settings.statement_cards_path,
+                                           include_drafts=self.settings.include_drafts)
+        claim_matcher = None
+        if claims.cards:
+            if self.settings.factcheck_threshold is None:
+                print("warning: claim cards are present but FACTCHECK_THRESHOLD is not set, so none are used "
+                      "(run scripts/choose_factcheck_threshold.py)", file=sys.stderr)
+            else:
+                claim_matcher = FactCheckMatcher(claims, variants=variants)
+        return _Engine(store=store, variants=variants, matcher=matcher, claims=claims, claim_matcher=claim_matcher)
 
     def reload(self) -> int:
         """Rebuild from disk. On error the old engine stays live and the error is raised."""
@@ -213,13 +229,14 @@ class Verity:
                 kind = triage.route(*self.sorter.classify(text))
             if labels is not None and labels.kind == "event_claim":
                 kind = triage.EVENT
-            if kind == triage.EVENT or (kind == triage.OFF_TOPIC and (match is None or match.card_id != NOT_OUR_AREA)):
+            if kind == triage.EVENT:
+                return self._event_claim(text, lang, langs, refuse_lang, forwarded)
+            if kind == triage.OFF_TOPIC and (match is None or match.card_id != NOT_OUR_AREA):
                 return decide(None, engine.store, refuse_lang, forwarded,
                               self.settings.threshold, self.settings.audio_dir)
         elif labels is not None and labels.kind == "event_claim":
-            # A typed claim about an event gets C-000 too, not just a forwarded one.
-            return decide(None, engine.store, refuse_lang, forwarded,
-                          self.settings.threshold, self.settings.audio_dir)
+            # A typed claim about an event is handled like a forwarded one.
+            return self._event_claim(text, lang, langs, refuse_lang, forwarded)
         reply = decide(match, engine.store, lang, forwarded, self.settings.threshold, self.settings.audio_dir)
         if reply.type == "not_our_area" and labels is not None and labels.kind == "question":
             # The original text landed on the partisan card (C-001), but the labels say it's an
@@ -231,9 +248,92 @@ class Verity:
             reply = self._after_pass_one(labels, lang, match, forwarded, turn) or reply
         elif turn is not None and match is not None and reply.type != "cant_confirm":
             turn.matched_via = "original"
+        if reply.type == "cant_confirm":
+            # No answer card: a typed "is it true INEC chairman died?" may still match an INEC
+            # statement or a published fact-check. Otherwise C-000, as before.
+            reply = self._claim_reply(text, lang, langs) or reply
+        elif reply.type == "not_our_area" and labels is None and match is not None:
+            # The partisan card came from the matcher alone (election words: "Is it true the
+            # governorship election has been moved?"). A claim card that passes its own strict
+            # threshold and scores higher is the better reply. A "partisan" label always gives C-001.
+            claim = self._claim_reply(text, lang, langs)
+            if claim is not None and claim.score is not None and claim.score > match.score:
+                reply = claim
+        elif reply.type == "rumour":
+            # A forwarded rumour about the rules: the answer card, plus at most one line
+            # when a published fact-check of the same claim also passes FACTCHECK_THRESHOLD.
+            also = self._claim_best(text, FACTCHECK, lang, langs)
+            if also is not None:
+                reply.instagram_text = reply.text
+                reply.text = f"{reply.text} {line('factcheck_also', reply.lang, publisher=also.card.publisher, url=also.card.url)}"
         if reply.type in ("answer", "rumour") and text.count("?") >= 2:
             reply.text = f"{reply.text} {line('one_question', reply.lang)}"
         return reply
+
+    # -- rumours: INEC statements, published fact-checks, "can't confirm yet" ----------------
+
+    def _claim_best(self, text: str, kind: str, lang: str | None, langs=None) -> ClaimMatch | None:
+        """The best usable claim card of `kind` that passes FACTCHECK_THRESHOLD, or None."""
+        matcher = self._engine.claim_matcher
+        if matcher is None:
+            return None
+        found = matcher.best(text, kind, lang=lang, langs=langs)
+        if found is None or found.score < self.settings.factcheck_threshold:
+            return None
+        return found
+
+    def _claim_reply(self, text: str, lang: str | None, langs=None) -> Reply | None:
+        """INEC first: an S-card (plus at most one "also checked" line for an F-card of the same
+        claim), else an F-card. None when nothing passes the threshold.
+
+        The reply is in `lang` (given, or from the language detector), else English: claim
+        indexes are small, so which language's index scores higher says little about the
+        message's language, and the claim summaries are written in English first."""
+        statement = self._claim_best(text, STATEMENT, lang, langs)
+        factcheck = self._claim_best(text, FACTCHECK, lang, langs)
+        audio_dir = self.settings.audio_dir
+        reply_lang = lang or "en"
+        if statement is not None:
+            return statement_reply(statement.card, reply_lang, audio_dir, statement.score,
+                                   also=factcheck.card if factcheck else None)
+        if factcheck is not None:
+            return factcheck_reply(factcheck.card, reply_lang, audio_dir, factcheck.score)
+        return None
+
+    def _event_claim(self, text: str, lang: str | None, langs, refuse_lang: str | None, forwarded: bool) -> Reply:
+        """A claim about an event: what INEC or a fact-checker published, else "we can't confirm
+        this yet" (C-002) when it's live in the reply language, else C-000. Never a verdict of ours."""
+        found = self._claim_reply(text, lang, langs)
+        if found is not None:
+            return found
+        store = self._engine.store
+        want = refuse_lang or "en"
+        if store.usable(UNCONFIRMED, want):
+            return card_reply(store.card(UNCONFIRMED), want, store.card(UNCONFIRMED).langs[want],
+                              "cant_confirm", self.settings.audio_dir)
+        return decide(None, store, refuse_lang, forwarded, self.settings.threshold, self.settings.audio_dir)
+
+    def replay(self, card_id: str, lang: str) -> Reply | None:
+        """Rebuild a reply from its card ID and language alone (the phone's "hear it again")."""
+        if lang not in LANGS:
+            return None
+        engine = self._engine
+        claim = engine.claims.card(card_id)
+        if claim is not None:
+            if not engine.claims.usable(claim):
+                return None
+            if claim.kind == STATEMENT:
+                return statement_reply(claim, lang, self.settings.audio_dir)
+            return factcheck_reply(claim, lang, self.settings.audio_dir)
+        store = engine.store
+        card = store.card(card_id)
+        found = store.entry_for(card_id, lang) if card else None
+        if found is None:
+            return None
+        used_lang, entry = found
+        rtype = {CANT_CONFIRM: "cant_confirm", UNCONFIRMED: "cant_confirm",
+                 NOT_OUR_AREA: "not_our_area"}.get(card_id, "answer")
+        return card_reply(card, used_lang, entry, rtype, self.settings.audio_dir)
 
     def _after_pass_one(
         self, labels: Labels, lang: str | None, match: Match | None, forwarded: bool, turn: _Turn
@@ -342,6 +442,9 @@ class Verity:
         store = self._engine.store
         if lang not in LANGS:
             return None
+        claim = self._engine.claims.card(card_id)
+        if claim is not None:
+            return audio_path_for(claim.id, lang, None, self.settings.audio_dir)
         card = store.card(card_id)
         if card is None or lang not in card.langs:
             return None
@@ -361,6 +464,7 @@ class Verity:
             "audio_missing": missing,
             "languages": store.languages(),
             "include_drafts": store.include_drafts,
+            "claims": self._claims_health(),
             "models": {
                 "language_detector": self.detector is not None,
                 "rumour_sorter": self.sorter is not None,
@@ -370,6 +474,24 @@ class Verity:
                 "model": self.settings.groq_model if self.settings.router_on else None,
                 "last_error_code": self.router_error,
             },
+        }
+
+    def _claims_health(self) -> dict:
+        """Live INEC statement and fact-check cards per language, those expiring within 14 days,
+        and the clips still missing (the phone and voice notes need one per card and language)."""
+        claims = self._engine.claims
+        counts = claims.counts()
+        missing = sorted(
+            f"{card.id}.{lang}" for card in claims.usable_cards() for lang in LANGS
+            if card.texts(lang) and audio_path_for(card.id, lang, None, self.settings.audio_dir) is None
+        )
+        return {
+            "threshold": self.settings.factcheck_threshold,
+            "in_use": self._engine.claim_matcher is not None,
+            "statements_live": counts["statements"],
+            "factchecks_live": counts["factchecks"],
+            "expiring_soon": counts["expiring_soon"],
+            "audio_missing": missing,
         }
 
     def _log(

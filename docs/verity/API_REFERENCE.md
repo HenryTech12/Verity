@@ -62,11 +62,11 @@ Every answer endpoint returns a reply:
 
 | Field | Type | Description |
 |---|---|---|
-| `type` | string | `answer`, `rumour` (forwarded message), `cant_confirm` (C-000), `not_our_area` (C-001, partisan), `language_check`, `info` (greeting, language not live), `error` |
+| `type` | string | `answer`, `rumour` (forwarded message), `inec_statement` (S-card), `factcheck` (F-card), `cant_confirm` (C-000 or C-002), `not_our_area` (C-001, partisan), `language_check`, `info` (greeting, language not live), `error` |
 | `card_id` | string or null | The card used; null for system lines |
 | `lang` | string | Language of the reply: `en`, `pcm`, `yo`, `ha`, `ig` |
 | `text` | string | Exactly what to show or say. For answers it ends with `Source: <title>, <section>.` |
-| `source` | object or null | The card's source (answers and rumours only) |
+| `source` | object or null | The card's source (answers and rumours). For `inec_statement` and `factcheck`: `{"publisher", "url", "date"}`; the web page shows the link, opening in a new tab |
 | `audio_url` | string or null | Relative path `/v1/audio/{card_id}/{lang}` when a recorded clip exists (prefix it with the API base URL); `null` when the card has no clip |
 | `score` | number or null | Match score (0–1) |
 | `refused` | boolean | True for C-000, C-001 and system lines that don't answer |
@@ -116,6 +116,7 @@ Response `200`: `{"cards_live": 6}`. Errors: 401; 400 `invalid_cards` (previous 
 {"status": "ok", "version": "0.1.0", "cards_live": 6, "audio_missing": 12, "languages": ["en", "pcm"], "include_drafts": true,
  "models": {"language_detector": false, "rumour_sorter": false},
  "router": {"mode": "off", "model": null, "last_error_code": null},
+ "claims": {"threshold": 0.89, "in_use": true, "statements_live": {}, "factchecks_live": {"en": 2}, "expiring_soon": [], "audio_missing": []},
  "channels": {"whatsapp": true, "instagram": true, "instagram_poller": {"running": true, "last_poll": "2026-12-09T12:00:00+00:00"}}}
 ```
 
@@ -125,6 +126,9 @@ forwarded message and Instagram tag gets C-000.
 `router` gives `ROUTER`, the Groq model when it's on, and the last router error code
 (`timeout`, `network`, `rate_limited`, `http_<status>`, `bad_response`, `invalid_labels`).
 No key and no text.
+
+`claims` gives `FACTCHECK_THRESHOLD` (null: no claim card is used), whether claim cards are in
+use, live S- and F-cards per language, card IDs expiring within 14 days, and the clips still missing (`F-001.en`).
 
 `audio_missing` counts usable card entries with no clip. `channels` says which channels are
 configured, whether the Instagram poller thread is running, and when it last polled (UTC).
@@ -165,7 +169,7 @@ The HTTP API has no rate limit yet (add one at the proxy before public use).
 
 ## Privacy notes
 
-Logged per request: time (UTC), channel, language, card ID, score, refused, latency in ms,
+Logged per request (claim replies log the `S-`/`F-` card ID or `C-002`): time (UTC), channel, language, card ID, score, refused, latency in ms,
 error code. **Not logged:** question text, transcripts, audio, phone numbers, WhatsApp IDs.
 There is nothing personal to delete. Log retention: **[TO FILL]**.
 
@@ -182,3 +186,4 @@ There is nothing personal to delete. Log retention: **[TO FILL]**.
 | 0.4.0 | 2026-12-09 | Yoruba ready: language check and WhatsApp buttons list every live language (3 = Yoruba); Yoruba draft system lines; phone Yoruba behind `TWILIO_SPEECH_LANGUAGE_YO` and `YARNGPT_VOICE_YO` |
 | 0.5.0 | 2026-12-09 | Optional Groq router (`ROUTER=groq`, off by default): `router` in replies and health; labels-only log columns |
 | 0.5.1 | 2026-12-10 | CORS for browser clients (`CORS_ORIGINS`); error replies carry the CORS headers |
+| 0.6.0 | 2026-12-10 | Rumour replies: `inec_statement` and `factcheck` reply types, C-002, `claims` in health; WhatsApp link previews for them |

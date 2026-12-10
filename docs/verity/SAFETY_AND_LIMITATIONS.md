@@ -4,7 +4,9 @@
 
 - [x] **No live or institutional system accessed or tested.** Verity never calls or scrapes INEC
   portals (voter verification, polling unit locator, IReV). Card answers come from
-  published documents, downloaded and listed in `sources/`.
+  published documents, downloaded and listed in `sources/`. The INEC news fetcher
+  (`scripts/fetch_inec_news.py`) is **off** until the organisers confirm in writing that an
+  automated read of INEC's public news pages is acceptable.
 - [x] **Only synthetic, public or authorised data.** Cards are written by the team from public
   official documents; the organisers' synthetic FAQ provides the question list; test
   questions are written by the team. No real voters' messages are collected.
@@ -27,6 +29,12 @@
 | **Over-reliance** (treating Verity as INEC) | Voters | Medium | Medium | Footer and replies say answers come from INEC sources; refusals point to INEC; "not approved for operational use" | Medium |
 | **Groq slow or down** (ROUTER=groq) | Voters waiting for a reply | Medium | Low | 2-second limit for the whole call, retries included; any failure or invalid label gives exactly the reply the router-off path gives; `/v1/health` shows the last error code; the log counts fallbacks | Low |
 | **Wrong router label** (ROUTER=groq) | Voters refused a question Verity could answer | Medium | Low | A label can only lead to C-000, C-001 or a checked card: the original text is matched first, so a wrong area never blocks today's answer; ships only if the eval comparison shows more correct cards and no drop in correct refusals | Low |
+| **Wrong fact-check match** (a published check of a different claim) | A voter who believes a rumour was checked when it wasn't | Low–Medium | High | Separate, strict `FACTCHECK_THRESHOLD` (unset means no claim card is used); at least 75% of the message's content words must appear in the card; frozen test set (`eval/factcheck_test.csv`) with a target of **0** wrong cards | Low |
+| **Stale fact-check or statement** | Voters given an old check for a changed situation | Medium | Medium | Every reply shows the publisher's or INEC's date; cards have `expires_on` and stop being used after it; `/v1/health` lists cards expiring within 14 days; daily review during elections | Low–Medium |
+| **An old INEC statement used for a new rumour** | Voters, INEC | Low–Medium | Medium | Every statement reply starts "INEC said on {date}"; statement cards expire; the matcher requires the rumour's content words to appear in the card | Low–Medium |
+| **A fact-checker's own error** | Voters | Low | Medium | Only IFCN-verified publishers; Verity shows their verdict, date and link, never its own; they own corrections, and the team updates or retires the card | Low |
+| **Rumours with no check yet** | Voters looking for an answer | High | Low | C-002 "We can't confirm this yet" with INEC's official contacts (or C-000); never a guess | Low |
+| **Automated reading of INEC's website** (hackathon rule 2) | The team (disqualification) | Low | High | `fetch_inec_news.py` stays off until the organisers confirm in writing; it reads only public news pages, obeys robots.txt, is rate-limited and never touches voter, results or login systems | Low |
 | **Wrong pronunciation in generated audio** | Listeners, especially in Pidgin | Medium | Medium | Clips are listened to before use; text is always sent alongside on WhatsApp | Low–Medium |
 
 ## 3. Privacy and data protection
@@ -65,6 +73,10 @@ repository).
 ## 4. Known limitations
 
 - Only answers questions that have a card. Anything else gets "we can't confirm that".
+- Claim cards cover only rumours that INEC or a verified fact-checker has already addressed;
+  coverage of Pidgin rumours is thin. Everything else gets C-002 or C-000.
+- Fact-check replies quote the publisher's own rating word (for example "False"), in quotes
+  and attributed. Verity's own lines never use verdict words.
 - Typed claims about events: with the router off, only forwards go through the rumour
   check, so a typed claim ("INEC has moved the election") can reach an answer card if it
   shares words with one. With `ROUTER=groq`, an `event_claim` label gives C-000 for typed
