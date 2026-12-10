@@ -14,7 +14,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | --- | --- |
      | `card_id` | `C-000` can't confirm; `C-001` partisan refusal; `C-002` a rumour with no INEC statement or published check yet (no question or paraphrases); `C-1NN` the organisers' FAQ-0NN; `C-121+` new questions; `C-9xx` dummy development cards |
      | `faq_id` | The organisers' FAQ ID, if any |
-     | `topic` | registration, pvc, voting_day, accessibility, results, security, misinformation, observers, system |
+     | `topic` | registration, pvc, voting_day, accessibility, results, security, misinformation, observers, elections, system |
      | `lang` | en, pcm (Nigerian Pidgin), yo, ha, ig |
      | `question`, `paraphrases` | How voters might ask (paraphrases separated by `\|`); these are what the matcher compares against |
      | `answer` | The reply text, 60 words maximum |
@@ -23,13 +23,16 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | `status` | draft, checked, reviewed, live; only live entries are served |
      | `reviewer` | Native-speaker reviewer (required for reviewed or live non-English entries) |
      | `audio_file` | Optional clip path (default `audio/<card_id>.<lang>.ogg`) |
-   - **Counts:** 186 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
-     C-121 to C-190, each in English and Pidgin, all `draft`. 85 cards have a drafted English
-     answer, quoted from the Electoral Act 2026 or the 2026 Regulations, with 528 English and 410
-     Pidgin paraphrases. Their passages are in `data/cards/evidence.csv`, checked word for word
+   - **Counts:** 544 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
+     C-121 to C-369, each in English and Pidgin, all `draft`. 264 cards have a drafted English
+     answer, quoted from the Electoral Act 2026, the 2026 Regulations and Guidelines for the Conduct
+     of Elections, the 2026 Regulations and Guidelines for Political Parties, or INEC's 2025 election
+     technology policy (PETAD). Together they have 1,157 English and 850 Pidgin wordings (questions
+     and paraphrases). Their passages are in `data/cards/evidence.csv`, checked word for word
      by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
      Their Pidgin answers are empty, for a Pidgin speaker to write. C-101, C-103, C-113, C-115
-     and C-116 have no answer: the 2026 texts don't cover them. **[TO FILL: final counts of live entries per language.]**
+     and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
+     (2006-2023) were not used for answers, since the 2026 texts replace them. **[TO FILL: final counts of live entries per language.]**
      The development set has 6 cards × 2 languages, all marked live for testing.
      The off-topic set has 20 questions (10 English, 10 Pidgin).
    - **Missing data:** Yoruba, Hausa and Igbo entries do not exist yet; the organisers'

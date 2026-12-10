@@ -134,7 +134,7 @@ Python 3.11+, FastAPI, scikit-learn (TF-IDF), SQLite (request log), ffmpeg; Meta
 Cloud API, Twilio Voice, YarnGPT and Deepgram APIs, and (only when `ROUTER=groq`) Groq.
 No large language model is used to answer questions. The optional Groq router (off by
 default) asks an LLM for fixed labels only: the kind of message (question, partisan, event
-claim, small talk, off topic), its area (one of the eight card topics), its language,
+claim, small talk, off topic), its area (one of the nine card topics), its language,
 whether it holds two questions, and a plain English version used only as a search query.
 Verity uses the labels to choose a checked card, C-000 or C-001; the LLM never writes text a
 voter sees. The original text is always matched first, as without the router; the plain

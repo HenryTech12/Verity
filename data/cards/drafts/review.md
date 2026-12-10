@@ -40,16 +40,1321 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 [ ] OK  [ ] Fix  [ ] Drop
 
+### C-196: Does INEC record disability when I register?
+
+**Answer:** Yes. The National Register of Voters includes everyone entitled to vote, with disability status broken down by type of disability.
+
+**Source:** Electoral Act, 2026, s.9(1)(b)
+
+> with disability status disaggregated by type of disability.  
+> — Electoral Act, 2026, PDF page 10
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-209: Can displaced people vote?
+
+**Answer:** If an emergency affects an election, INEC must, as far as practicable, make sure people displaced by the emergency are not denied their vote.
+
+**Source:** Electoral Act, 2026, s.24(1)
+
+> In the event of an emergency affecting an election, the Commission shall, as far  
+> — Electoral Act, 2026, PDF page 16
+
+> as practicable, ensure that persons displaced as a result of the emergency are  
+> — Electoral Act, 2026, PDF page 16
+
+> not disenfranchised.  
+> — Electoral Act, 2026, PDF page 16
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-311: Who is a vulnerable voter?
+
+**Answer:** The Act defines vulnerable persons as women, children, people living in extreme poverty, persons with disability, the sick and the elderly, refugees, internally displaced persons, migrants, people in detention, and ethnic and religious minorities. Persons with special needs are those who need help for medical, mental, emotional, physical or psychological disabilities.
+
+**Source:** Electoral Act, 2026, s.155
+
+> “vulnerable person” means a woman, child or person living under extreme  
+> — Electoral Act, 2026, PDF page 75
+
+> poverty, person with disability, the sick and the elderly, refugee, internally  
+> — Electoral Act, 2026, PDF page 75
+
+> displaced person, migrant, person in detention or ethnic and religious  
+> — Electoral Act, 2026, PDF page 75
+
+> “person with special needs” means a person who requires assistance for  
+> — Electoral Act, 2026, PDF page 74
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-323: I am deaf, how will I vote?
+
+**Answer:** The APO III checks whether you have a disability and need assistive devices, and directs you to the priority queue. If you cannot communicate because of a hearing or speech impairment, you are given written election-day instructions (Form EC 30 PWD). The APO II provides assistive voting materials where available.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 21(c)-(e)
+
+> Check whether the voter is a person with disability and needs  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 10 (OCR text: confirm against the PDF)
+
+> PWD to the Election Day written instruction (Form EC 30 PWD) for  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> Provide voters with disability the appropriate voting assistive  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-327: Can a polling official help me vote?
+
+**Answer:** A voter who is visually impaired or has another disability may be helped by a person of their choice, but not by an election official, polling agent or security officer on duty. Visually impaired voters may use assistive devices such as the Braille Ballot Guide or a magnifying glass, where available.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 27
+
+> assisted to vote by a person chosen by him/her, other than an Election Official,  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 13 (OCR text: confirm against the PDF)
+
+> a polling agent or a security personnel on election duty.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 13 (OCR text: confirm against the PDF)
+
+> Assistive Voting Devices such as the Braille Ballot Guide or  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 13 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+## elections
+
+### C-174: When are general elections held?
+
+**Answer:** Presidential and National Assembly elections hold on the third Saturday of January of a general election year, or as INEC decides. Governorship and State House of Assembly elections hold three weeks later. INEC confirms the actual dates.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 2
+
+> Election to the office of President and Vice President as well as National Assembly shall hold on the Third Saturday of January of any General Election year or as may be determined by the Commission, while election to the Office of Governor and Deputy Governor and the State Houses of Assembly shall hold three (3) weeks thereafter.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-175: How early does INEC announce the election date?
+
+**Answer:** INEC must publish a notice stating the date of an election not later than 300 days before election day.
+
+**Source:** Electoral Act, 2026, s.28(1)
+
+> not later than 300 days before the day appointed for holding of an election under this Act, publish a notice in each State of the Federation and the Federal Capital Territory  
+> — Electoral Act, 2026, PDF page 18
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-176: When does campaigning end?
+
+**Answer:** Broadcasting, publishing or circulating material promoting or opposing a party or candidate within 24 hours before polling day, or on polling day, is an offence.
+
+**Source:** Electoral Act, 2026, s.100(1)
+
+> within 24 hours immediately preceding or on polling day commits an offence under this Act.  
+> — Electoral Act, 2026, PDF page 44
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-177: Is it legal to campaign based on religion?
+
+**Answer:** Campaigning or broadcasting based on religious, tribal or sectional reasons to promote or oppose a party or candidate is an offence under the Electoral Act.
+
+**Source:** Electoral Act, 2026, s.101
+
+> engages in campaigning or broadcasting based on religious, tribal, or sectional reason for the purpose of promoting or opposing a particular political party or the election of a particular candidate  
+> — Electoral Act, 2026, PDF page 45
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-191: What does INEC do?
+
+**Answer:** Besides running elections, INEC has power to conduct voter and civic education, promote knowledge of sound democratic election processes, and conduct any referendum required by the Constitution or an Act of the National Assembly.
+
+**Source:** Electoral Act, 2026, s.2
+
+> (a) conduct voter and civic education;  
+> — Electoral Act, 2026, PDF page 7
+
+> (b) promote knowledge of sound democratic election processes; and  
+> — Electoral Act, 2026, PDF page 7
+
+> (c) conduct any referendum required to be conducted under the  
+> — Electoral Act, 2026, PDF page 7
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-192: Where is INEC's headquarters?
+
+**Answer:** INEC's National Headquarters is in the Federal Capital Territory (FCT). INEC also has an office in each state, the FCT and each local government area.
+
+**Source:** Electoral Act, 2026, s.1(2); s.6(1)
+
+> The National Headquarters of the Commission shall be situated in the Federal  
+> — Electoral Act, 2026, PDF page 7
+
+> There is established in each State of the Federation, Federal Capital Territory and Local Government Area, an office of the Commission  
+> — Electoral Act, 2026, PDF page 8
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-193: What is a Resident Electoral Commissioner?
+
+**Answer:** A Resident Electoral Commissioner (REC) holds office for five years, which may be renewed for another five years and no more, and answers to INEC.
+
+**Source:** Electoral Act, 2026, s.6(2)
+
+> hold office for a term of five years from the date of his or her  
+> — Electoral Act, 2026, PDF page 8
+
+> appointment which may be renewable for another term of five years  
+> — Electoral Act, 2026, PDF page 8
+
+> be answerable to the Commission.  
+> — Electoral Act, 2026, PDF page 9
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-194: When does INEC get money for elections?
+
+**Answer:** The election funds due to INEC for a general election must be released to it not later than 6 months before the next general election.
+
+**Source:** Electoral Act, 2026, s.3(3)
+
+> The election funds due to the Commission for any general election shall be  
+> — Electoral Act, 2026, PDF page 8
+
+> released to the Commission not later than 6 months before the next general  
+> — Electoral Act, 2026, PDF page 8
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-210: What happens if voting is disrupted?
+
+**Answer:** If an election that has started is seriously disrupted, or cannot continue because of threats to officials and materials, INEC suspends it and appoints another date to continue. No return is made until polling has taken place in the affected areas.
+
+**Source:** Electoral Act, 2026, s.24(3)-(4)
+
+> has been substantial disruption of election in a polling unit or constituency or it  
+> — Electoral Act, 2026, PDF page 16
+
+> the Commission shall suspend the  
+> — Electoral Act, 2026, PDF page 17
+
+> election and appoint another date for the continuation of the election or the  
+> — Electoral Act, 2026, PDF page 17
+
+> there shall be no return for the election until polling has  
+> — Electoral Act, 2026, PDF page 17
+
+> taken place in the area or areas affected.  
+> — Electoral Act, 2026, PDF page 17
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-212: How early is a by-election announced?
+
+**Answer:** For a by-election, INEC must publish a notice of the election date not later than 14 days before the day of the election.
+
+**Source:** Electoral Act, 2026, s.28(3)
+
+> In the case of a by-election, the Commission shall, not later than 14 days before  
+> — Electoral Act, 2026, PDF page 19
+
+> the date appointed for the election, publish a notice stating the date of the election.  
+> — Electoral Act, 2026, PDF page 19
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-213: Can a party change its candidate in a by-election?
+
+**Answer:** Candidates cannot be substituted in a by-election, except where a party's candidate dies. The party must then submit its substitute's name to INEC within seven days of the death.
+
+**Source:** Electoral Act, 2026, s.28(4)
+
+> There shall not be substitution of candidates in a by-election except where a  
+> — Electoral Act, 2026, PDF page 19
+
+> Commission the name of its substitute candidate within seven days of the death  
+> — Electoral Act, 2026, PDF page 19
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-214: When do parties submit their candidates to INEC?
+
+**Answer:** Every party must submit its list of candidates to INEC not later than 120 days before a general election. The candidates must have emerged from valid primaries, and each must swear an affidavit in court that they meet all constitutional requirements for the office.
+
+**Source:** Electoral Act, 2026, s.29(1)-(2)
+
+> Every political party shall, not later than 120 days before the date appointed for  
+> — Electoral Act, 2026, PDF page 19
+
+> who shall have emerged from valid primaries conducted by the political party.  
+> — Electoral Act, 2026, PDF page 19
+
+> affidavit sworn to by the candidate at the Federal High Court, High Court of a  
+> — Electoral Act, 2026, PDF page 19
+
+> indicating that he or she has fulfilled all the  
+> — Electoral Act, 2026, PDF page 19
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-215: Can I see a candidate's documents?
+
+**Answer:** INEC publishes each candidate's personal particulars in the constituency within 21 days of receiving them. Anyone may apply for a certified true copy of a candidate's nomination form, affidavit and other documents; INEC issues it within 14 days after the fee is paid.
+
+**Source:** Electoral Act, 2026, s.29(3)-(4)
+
+> The Commission shall, within 21 days of the receipt of the personal particulars  
+> — Electoral Act, 2026, PDF page 19
+
+> Any person may apply to the Commission for a copy of nomination form,  
+> — Electoral Act, 2026, PDF page 19
+
+> certified true copy of the document within 14 days.  
+> — Electoral Act, 2026, PDF page 19
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-216: What happens if a candidate lies in their affidavit?
+
+**Answer:** An aspirant who took part in the party's primaries may sue at the Federal High Court if they believe a candidate's affidavit contains untrue information. If the court finds untrue information about constitutional eligibility, it disqualifies the candidate and the party; if the election has been held, INEC conducts a rerun without them.
+
+**Source:** Electoral Act, 2026, s.29(5)-(7)
+
+> An aspirant who participated in the primaries of his political party who has  
+> — Electoral Act, 2026, PDF page 19
+
+> shall issue an order disqualifying the candidate and the sponsoring political  
+> — Electoral Act, 2026, PDF page 20
+
+> the court shall direct the Commission to conduct a rerun among the  
+> — Electoral Act, 2026, PDF page 20
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-217: How is a candidate nominated?
+
+**Answer:** A candidate must be nominated in writing by registered voters in the constituency, in the number INEC prescribes. Nominating more than one person for the same office is an offence, with a fine of not more than ₦100,000 or three months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.30(1)-(3)
+
+> A candidate for an election shall be nominated in writing by such number of  
+> — Electoral Act, 2026, PDF page 20
+
+> A person shall not nominate more than one person for an election to the same  
+> — Electoral Act, 2026, PDF page 20
+
+> conviction to a fine not more than ₦100,000 or imprisonment for a term of three  
+> — Electoral Act, 2026, PDF page 20
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-218: Can a candidate withdraw from an election?
+
+**Answer:** A candidate may withdraw by a signed written notice and a sworn affidavit, delivered personally to their party. The party must send the withdrawal and affidavit to INEC not later than 90 days before the election.
+
+**Source:** Electoral Act, 2026, s.31
+
+> A candidate may withdraw his candidature by notice in writing signed by him  
+> — Electoral Act, 2026, PDF page 20
+
+> withdrawal and the sworn affidavit to the Commission not later than 90 days to the  
+> — Electoral Act, 2026, PDF page 20
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-219: Where can I see the list of candidates?
+
+**Answer:** At least 60 days before the election, INEC publishes the full names and addresses of all candidates at its relevant offices and on its website.
+
+**Source:** Electoral Act, 2026, s.32(1)
+
+> The Commission shall, at least 60 days before the day of the election, publish by  
+> — Electoral Act, 2026, PDF page 20
+
+> Commission and on the Commission’s website, a statement of the full names  
+> — Electoral Act, 2026, PDF page 20
+
+> and addresses of all candidates standing nominated.  
+> — Electoral Act, 2026, PDF page 20
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-220: Can a party change its candidate?
+
+**Answer:** A party cannot change or substitute a candidate it has submitted, except when the candidate dies or withdraws. Then the party must hold another primary within 14 days and submit a new candidate.
+
+**Source:** Electoral Act, 2026, s.33
+
+> A political party shall not be allowed to change or substitute its candidate whose  
+> — Electoral Act, 2026, PDF page 21
+
+> or withdrawal by the candidate:  
+> — Electoral Act, 2026, PDF page 21
+
+> party affected shall, within 14 days of the occurrence of the event, hold another  
+> — Electoral Act, 2026, PDF page 21
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-221: What happens if a candidate dies before the election?
+
+**Answer:** If a candidate dies before polling starts, the poll is countermanded and INEC appoints a new date within 14 days. If a candidate dies after polling starts but before the winner is declared, INEC suspends the election for not more than 21 days.
+
+**Source:** Electoral Act, 2026, s.34
+
+> countermand the  
+> — Electoral Act, 2026, PDF page 21
+
+> shall appoint some other convenient date for the election within 14 days.  
+> — Electoral Act, 2026, PDF page 21
+
+> the Commission shall, being satisfied of the fact of the death, suspend  
+> — Electoral Act, 2026, PDF page 21
+
+> the election for a period not more than 21 days; and  
+> — Electoral Act, 2026, PDF page 21
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-222: What happens if a presidential candidate dies during the election?
+
+**Answer:** If a candidate dies during a legislative election, the election starts afresh and the party may hold a fresh primary within 14 days to replace them. In a presidential, governorship or FCT Area Council election, the running mate continues and nominates a new running mate.
+
+**Source:** Electoral Act, 2026, s.34(3)(b)
+
+> in the case of election into a legislative House, the election shall start  
+> — Electoral Act, 2026, PDF page 21
+
+> within 14 days of the death of its candidate and submit the name of a  
+> — Electoral Act, 2026, PDF page 21
+
+> Capital Territory Area Council election, the running mate shall  
+> — Electoral Act, 2026, PDF page 21
+
+> continue with the election and nominate a new running mate.  
+> — Electoral Act, 2026, PDF page 21
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-223: Can a candidate run for two parties?
+
+**Answer:** If a candidate knowingly allows themselves to be nominated by more than one political party, or in more than one constituency, their nomination is void.
+
+**Source:** Electoral Act, 2026, s.35
+
+> Where a candidate knowingly allows himself to be nominated by more than one  
+> — Electoral Act, 2026, PDF page 21
+
+> political party or in more than one constituency, his nomination shall be void.  
+> — Electoral Act, 2026, PDF page 21
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-224: What if only one candidate is contesting?
+
+**Answer:** An election for President or Governor always goes to a poll, even with only one candidate. For any other office, if only one person is validly nominated after the deadlines, that person is declared elected. If no one is validly nominated, INEC extends nomination and fixes a new date.
+
+**Source:** Electoral Act, 2026, s.36; s.38-39
+
+> the office of President or Governor of a State, whether or not only one  
+> — Electoral Act, 2026, PDF page 22
+
+> one person who is validly nominated in respect of an election, other than to the  
+> — Electoral Act, 2026, PDF page 22
+
+> office of the President or Governor, that person shall be declared elected.  
+> — Electoral Act, 2026, PDF page 22
+
+> Commission shall extend the time for nomination and fix a new date for the  
+> — Electoral Act, 2026, PDF page 21
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-252: How do I register a political party?
+
+**Answer:** An association that meets the Constitution's and the Act's conditions is registered as a political party. It must apply not later than 12 months before a general election, and its application is not processed until it shows payment of a ₦50,000,000 administrative fee.
+
+**Source:** Electoral Act, 2026, s.75(1), (6)
+
+> Any political association that complies with the provisions of the Constitution  
+> — Electoral Act, 2026, PDF page 32
+
+> shall be duly submitted to the Commission not later than 12 months before a  
+> — Electoral Act, 2026, PDF page 32
+
+> there is evidence of payment of an administrative fee of ₦50,000,000.  
+> — Electoral Act, 2026, PDF page 33
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-253: What if INEC refuses to register a party?
+
+**Answer:** If an association does not meet the conditions, INEC must tell it in writing why, within 90 days of receiving its application. The association can challenge the decision at the Federal High Court within 14 days of receiving it.
+
+**Source:** Electoral Act, 2026, s.75(4); s.76
+
+> the Commission shall, within 90 days from the receipt of its application,  
+> — Electoral Act, 2026, PDF page 32
+
+> notify the Association in writing stating the reasons for non-registration.  
+> — Electoral Act, 2026, PDF page 32
+
+> may be challenged in the Federal High Court, provided that any legal action  
+> — Electoral Act, 2026, PDF page 33
+
+> challenging the decision of the Commission shall be commenced within 14 days  
+> — Electoral Act, 2026, PDF page 33
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-254: Who can vote in party primaries?
+
+**Answer:** Each party must keep a digital register of members, give it to INEC at least 21 days before its primaries, congresses or conventions, and use only that register. Only members on it may vote or be voted for. A party that fails to submit it cannot field a candidate for that election.
+
+**Source:** Electoral Act, 2026, s.77(2)-(7)
+
+> A party shall maintain a digital register of its members containing the name, sex,  
+> — Electoral Act, 2026, PDF page 33
+
+> later than 21 days before the date fixed for the party primaries, congresses or  
+> — Electoral Act, 2026, PDF page 33
+
+> Only members whose names are contained in the register shall be eligible to vote  
+> — Electoral Act, 2026, PDF page 33
+
+> shall not be eligible to field a candidate for that election.  
+> — Electoral Act, 2026, PDF page 33
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-255: What can a party logo not show?
+
+**Answer:** INEC registers a party's symbol and name only if they are distinctive and not offensive. A symbol cannot show the Coat of Arms, anything linked to government, the armed forces or police, a chief's regalia, any tribe or ethnic group, any religion or cult, or a portrait of any person.
+
+**Source:** Electoral Act, 2026, s.79(2), (4)
+
+> the symbol and name is distinctive from any other symbol already  
+> — Electoral Act, 2026, PDF page 34
+
+> its use will not be offensive or otherwise objectionable.  
+> — Electoral Act, 2026, PDF page 34
+
+> the Coat of Arms of the Federation;  
+> — Electoral Act, 2026, PDF page 34
+
+> the regalia of a Chief,  
+> — Electoral Act, 2026, PDF page 34
+
+> any tribe or ethnic group,  
+> — Electoral Act, 2026, PDF page 34
+
+> any religion or cult, or  
+> — Electoral Act, 2026, PDF page 34
+
+> any portrait of a person living or dead; or  
+> — Electoral Act, 2026, PDF page 34
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-256: Can a new party use a deregistered party's name?
+
+**Answer:** When a party is deregistered, no political association may use its name, symbol, logo or acronym within five years of the deregistration.
+
+**Source:** Electoral Act, 2026, s.79(6)
+
+> Where a political party is deregistered, no political association shall be permitted  
+> — Electoral Act, 2026, PDF page 35
+
+> to use the name, symbol, logo or acronym of the deregistered political party  
+> — Electoral Act, 2026, PDF page 35
+
+> within five years of deregistration.  
+> — Electoral Act, 2026, PDF page 35
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-257: Can political parties merge?
+
+**Answer:** Two or more registered parties may merge with INEC's approval. Each must give INEC nine months' notice before a general election. INEC must communicate its decision within 60 days; if approved, the old certificates are cancelled and replaced with a single certificate for the new party.
+
+**Source:** Electoral Act, 2026, s.81
+
+> Any two or more registered political parties may merge on approval by the  
+> — Electoral Act, 2026, PDF page 35
+
+> Political parties intending to merge shall each give to the Commission nine  
+> — Electoral Act, 2026, PDF page 35
+
+> decision to the parties concerned before the expiration of 60 days from the date  
+> — Electoral Act, 2026, PDF page 35
+
+> substitute a single certificate of registration in the name  
+> — Electoral Act, 2026, PDF page 36
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-258: Does INEC monitor party primaries?
+
+**Answer:** A party must give INEC at least 21 days' notice of any convention, congress or meeting to elect its executives or nominate candidates. INEC may attend and observe, with or without notice. Without that notice, the primaries, convention or congress are invalid.
+
+**Source:** Electoral Act, 2026, s.82(1), (3), (6)
+
+> Every registered political party shall give the Commission at least 21 days’ notice  
+> — Electoral Act, 2026, PDF page 36
+
+> The Commission, with or without prior notice to the political party, shall attend  
+> — Electoral Act, 2026, PDF page 36
+
+> Failure of a political party to notify the Commission as stated in subsections (1)  
+> — Electoral Act, 2026, PDF page 36
+
+> and (2) shall render the primaries, convention, congress, and conferences invalid.  
+> — Electoral Act, 2026, PDF page 36
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-259: How do parties choose their candidates?
+
+**Answer:** A party nominating candidates must hold primaries monitored by INEC, by direct primaries or consensus. A consensus candidate needs the written consent of all cleared aspirants; without it, the party must use direct primaries. A special convention or congress ratifies consensus candidates.
+
+**Source:** Electoral Act, 2026, s.84; s.86; s.87
+
+> hold primaries for aspirants to all elective positions which shall be monitored  
+> — Electoral Act, 2026, PDF page 37
+
+> various elective positions shall be by direct primaries or consensus.  
+> — Electoral Act, 2026, PDF page 37
+
+> consent of all cleared aspirants for the position, indicating their voluntary  
+> — Electoral Act, 2026, PDF page 37
+
+> it shall revert to the choice of  
+> — Electoral Act, 2026, PDF page 38
+
+> A special convention or nomination congress shall be held to ratify the choice of  
+> — Electoral Act, 2026, PDF page 38
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-260: Can a party set its own conditions for candidates?
+
+**Answer:** A party must not impose its own nomination, qualification or disqualification conditions on aspirants or candidates, except those in sections 65, 66, 106, 107, 131, 137, 177 and 187 of the Constitution.
+
+**Source:** Electoral Act, 2026, s.85
+
+> A political party shall not impose nomination, qualification or disqualification  
+> — Electoral Act, 2026, PDF page 37
+
+> as prescribed under sections 65, 66, 106, 107, 131, 137, 177 and 187 of the  
+> — Electoral Act, 2026, PDF page 37
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-261: Can a political appointee vote at party primaries?
+
+**Answer:** A political appointee at any level cannot be a voting delegate or be voted for at a party's primaries. An aspirant who says the Act or party guidelines were not followed may go to the Federal High Court. Courts cannot stop primaries or general elections while a suit is pending.
+
+**Source:** Electoral Act, 2026, s.88
+
+> A political appointee at any level shall not be a voting delegate or be voted for  
+> — Electoral Act, 2026, PDF page 38
+
+> candidate of a political party for election, may apply to the Federal High Court  
+> — Electoral Act, 2026, PDF page 38
+
+> Nothing in this section shall empower the courts to stop the holding of primaries  
+> — Electoral Act, 2026, PDF page 38
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-262: Can I sue my party over internal matters?
+
+**Answer:** The Act says no court in Nigeria shall entertain a suit about a political party's internal affairs. If such a case is brought, the court gives no interim injunction and, at the end, imposes costs of not less than ₦10,000,000.00 on the lawyer who filed it and on the plaintiff.
+
+**Source:** Electoral Act, 2026, s.83(5)-(6)
+
+> no Court in Nigeria shall entertain  
+> — Electoral Act, 2026, PDF page 37
+
+> jurisdiction over any suit or matter pertaining to the internal affairs of a political  
+> — Electoral Act, 2026, PDF page 37
+
+> no interim or interlocutory injunction shall be entertained by the  
+> — Electoral Act, 2026, PDF page 37
+
+> less than ₦10,000,000.00 on the counsel who filed the action and not  
+> — Electoral Act, 2026, PDF page 37
+
+> less than ₦10,000,000.00 on the Plaintiff/Applicant  
+> — Electoral Act, 2026, PDF page 37
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-263: Can parties receive money from abroad?
+
+**Answer:** A party holding or keeping funds from outside Nigeria against the Constitution forfeits them and may be fined at least ₦5,000,000. Every party must give INEC an annual statement of assets, liabilities, sources of funds and spending, and INEC publishes its audit report in two national newspapers and on its website within 30 days.
+
+**Source:** Electoral Act, 2026, s.89; s.90
+
+> holds or possesses any fund outside Nigeria in contravention of  
+> — Electoral Act, 2026, PDF page 38
+
+> to the Commission and in addition may be liable to a fine of at least  
+> — Electoral Act, 2026, PDF page 38
+
+> ₦5,000,000; or  
+> — Electoral Act, 2026, PDF page 38
+
+> Every political party shall submit to the Commission a detailed annual statement  
+> — Electoral Act, 2026, PDF page 38
+
+> The Commission shall publish the report on such examinations and audit in two  
+> — Electoral Act, 2026, PDF page 39
+
+> national newspapers and Commission’s website within 30 days of receipt of the  
+> — Electoral Act, 2026, PDF page 39
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-264: Is there a limit on donations to parties?
+
+**Answer:** INEC can limit how much money or other assets an individual may give a party or candidate, and ask where the money came from. A party that exceeds the limit faces a fine of up to ₦10,000,000 and forfeits the donation; an individual is fined five times the excess.
+
+**Source:** Electoral Act, 2026, s.91
+
+> The Commission shall have power to place limitation on the amount of money  
+> — Electoral Act, 2026, PDF page 39
+
+> a political party, a fine not more than ₦10,000,000 and forfeiture of  
+> — Electoral Act, 2026, PDF page 39
+
+> an individual, a fine of five times the amount donated in excess of the  
+> — Electoral Act, 2026, PDF page 39
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-265: How much can a candidate spend on an election?
+
+**Answer:** A candidate's election spending must not exceed: President ₦10,000,000,000; Governor ₦3,000,000,000; Senate ₦500,000,000; House of Representatives ₦250,000,000; State Assembly ₦100,000,000; Area Council chairman ₦100,000,000; councillor ₦10,000,000.
+
+**Source:** Electoral Act, 2026, s.92(2)-(7)
+
+> presidential  
+> — Electoral Act, 2026, PDF page 18
+
+> election shall not exceed ₦10,000,000,000.  
+> — Electoral Act, 2026, PDF page 39
+
+> respect of governorship election shall not exceed ₦3,000,000,000.  
+> — Electoral Act, 2026, PDF page 39
+
+> respect of senatorial and House of Representatives election shall not exceed  
+> — Electoral Act, 2026, PDF page 39
+
+> ₦500,000,000 and ₦250,000,000 respectively.  
+> — Electoral Act, 2026, PDF page 39
+
+> to be incurred by a candidate shall not exceed ₦100,000,000.  
+> — Electoral Act, 2026, PDF page 39
+
+> of election expenses to be incurred by a candidate shall not exceed ₦10,000,000.  
+> — Electoral Act, 2026, PDF page 40
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-266: How much can someone donate to a candidate?
+
+**Answer:** No individual or entity may donate more than ₦500,000,000 to a candidate; a donor who does so knowingly is fined five times the excess. A candidate who knowingly overspends faces a fine of 1% of the limit or up to 12 months' imprisonment, or both. An accountant who falsifies the records faces at least ₦5,000,000 or three years.
+
+**Source:** Electoral Act, 2026, s.92(8)-(11)
+
+> other entity shall not donate to a candidate more than ₦500,000,000  
+> — Electoral Act, 2026, PDF page 40
+
+> on conviction to a fine of five times the amount donated in excess of the limit  
+> — Electoral Act, 2026, PDF page 40
+
+> offence and is liable on conviction to a fine of 1% of the amount permitted as  
+> — Electoral Act, 2026, PDF page 40
+
+> more than 12 months or both.  
+> — Electoral Act, 2026, PDF page 40
+
+> than ₦5,000,000 or imprisonment for a term of three years or both.  
+> — Electoral Act, 2026, PDF page 40
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-267: Can I see who funds political parties?
+
+**Answer:** A party's election expenses run from INEC's notice of the election to polling day. Within six months after the election, the party must give INEC an audited return and publish it in at least two national newspapers. INEC makes the returns, with each contributor's name, address, occupation and amount, open to public inspection.
+
+**Source:** Electoral Act, 2026, s.93(1), (3), (6), (8)
+
+> Commission to conduct an election up to and including, the polling day in  
+> — Electoral Act, 2026, PDF page 40
+
+> separate audited return within six months after the election and such return shall  
+> — Electoral Act, 2026, PDF page 40
+
+> published in at least two national newspapers and official  
+> — Electoral Act, 2026, PDF page 41
+
+> business hours at its headquarters and state offices the audited returns of the  
+> — Electoral Act, 2026, PDF page 41
+
+> addresses, occupation, and amount contributed by each contributor to a party.  
+> — Electoral Act, 2026, PDF page 41
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-268: Can parties accept anonymous donations?
+
+**Answer:** A party must not accept anonymous contributions. It must record all contributions, with the name and address of anyone giving more than ₦100,000,000, and within three months after the results are announced, report to INEC the contributions it received from individuals and entities.
+
+**Source:** Electoral Act, 2026, s.94
+
+> A political party shall not accept or keep in its possession any anonymous  
+> — Electoral Act, 2026, PDF page 41
+
+> money or asset which exceeds ₦100,000,000.  
+> — Electoral Act, 2026, PDF page 41
+
+> after the announcement of the results of the election, file a report of the  
+> — Electoral Act, 2026, PDF page 41
+
+> within three months  
+> — Electoral Act, 2026, PDF page 41
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-273: When does campaigning start?
+
+**Answer:** Public campaigning by parties starts 150 days before polling day and ends 24 hours before that day. A party that advertises on broadcast media or in newspapers to promote or oppose a candidate in the 24 hours before polling day faces a fine of up to ₦2,000,000.
+
+**Source:** Electoral Act, 2026, s.98(1)-(2)
+
+> shall commence 150 days before polling day and end 24 hours prior to that  
+> — Electoral Act, 2026, PDF page 43
+
+> commits an offence under this Act and is liable on conviction to a  
+> — Electoral Act, 2026, PDF page 44
+
+> maximum fine of ₦2,000,000.  
+> — Electoral Act, 2026, PDF page 44
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-274: What is the penalty for campaigning on election day?
+
+**Answer:** Publishing or broadcasting campaign material within 24 hours before or on polling day is punishable by a fine of ₦3,000,000 to ₦5,000,000 for a company, and the same fine or six months' imprisonment, or both, for an individual.
+
+**Source:** Electoral Act, 2026, s.100(3)
+
+> called within 24 hours immediately preceding or on polling day commits an  
+> — Electoral Act, 2026, PDF page 44
+
+> in the case of a body corporate to a minimum fine of ₦3,000,000 and  
+> — Electoral Act, 2026, PDF page 44
+
+> maximum fine of ₦5,000,000 or to imprisonment for a term of six  
+> — Electoral Act, 2026, PDF page 45
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-275: Can government media favour one party?
+
+**Answer:** State apparatus, including the media, must not be used to favour or disadvantage any party or candidate. Media time must be shared equally; public electronic media must give equal paid prime-time airtime to all, and public print media equal coverage to all parties.
+
+**Source:** Electoral Act, 2026, s.99(2)-(6)
+
+> State apparatus including the media shall not be employed to the advantage or  
+> — Electoral Act, 2026, PDF page 44
+
+> Media time shall be allocated equally among the political parties or candidates  
+> — Electoral Act, 2026, PDF page 44
+
+> equal airtime shall be allotted to all political  
+> — Electoral Act, 2026, PDF page 44
+
+> At any public print media, equal coverage and visibility shall be allotted to all  
+> — Electoral Act, 2026, PDF page 44
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-276: What is the penalty for tribal campaigns?
+
+**Answer:** Campaigning or broadcasting on religious, tribal or sectional grounds is punishable by a fine of ₦3,000,000 to ₦5,000,000 or 12 months' imprisonment, or both, and for a party a fine of ₦30,000,000 to ₦50,000,000.
+
+**Source:** Electoral Act, 2026, s.101
+
+> to a minimum fine of ₦3,000,000 and maximum fine of ₦5,000,000  
+> — Electoral Act, 2026, PDF page 44
+
+> or imprisonment for a term of 12 months or both; and  
+> — Electoral Act, 2026, PDF page 45
+
+> in the case of a political party, to a minimum fine of ₦30,000,000 and  
+> — Electoral Act, 2026, PDF page 45
+
+> maximum fine of ₦50,000,000.  
+> — Electoral Act, 2026, PDF page 45
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-277: What are FCT Area Council elections?
+
+**Answer:** Each Area Council in the FCT elects a Chairman and Vice-Chairman, and a Councillor for each electoral ward. Elections into all the Area Councils are held on the same day throughout the FCT, by open-secret ballot.
+
+**Source:** Electoral Act, 2026, s.103; s.107(1), (5)
+
+> There shall be elected for each Area Council in the Federal Capital Territory a  
+> — Electoral Act, 2026, PDF page 45
+
+> There shall be a Councillor for each Electoral Ward in an Area Council of the  
+> — Electoral Act, 2026, PDF page 45
+
+> Election into all the Area Councils shall be held on the same date and day  
+> — Electoral Act, 2026, PDF page 47
+
+> Voting shall be by open-secret ballot.  
+> — Electoral Act, 2026, PDF page 48
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-278: Who can contest for councillor in the FCT?
+
+**Answer:** To contest an FCT Area Council election, a person must be a Nigerian citizen, a registered voter, at least 25 for Councillor or 30 for Chairman and Vice-Chairman, educated to at least School Certificate level, and a member sponsored by a political party.
+
+**Source:** Electoral Act, 2026, s.105
+
+> is registered as a voter;  
+> — Electoral Act, 2026, PDF page 46
+
+> has attained the age of 25 years for Councillor and 30 years for  
+> — Electoral Act, 2026, PDF page 46
+
+> is educated up to at least School Certificate level or its equivalent;  
+> — Electoral Act, 2026, PDF page 46
+
+> is a member of a political party and is sponsored by that party.  
+> — Electoral Act, 2026, PDF page 46
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-279: Who cannot contest Area Council elections?
+
+**Answer:** A person cannot contest an Area Council election if, among other things, they have voluntarily taken another country's citizenship, were convicted of dishonesty within 10 years, are an undischarged bankrupt, are a public servant who did not resign 30 days before, belong to a secret society, or presented a forged certificate to INEC within 10 years.
+
+**Source:** Electoral Act, 2026, s.106(1)
+
+> voluntarily acquired the citizenship of a country other than Nigeria  
+> — Electoral Act, 2026, PDF page 46
+
+> within a period of less than 10 years before the date of an election to the  
+> — Electoral Act, 2026, PDF page 46
+
+> is an undischarged bankrupt, having been adjudged or otherwise  
+> — Electoral Act, 2026, PDF page 46
+
+> and has not resigned, withdrawn or retired from such employment 30  
+> — Electoral Act, 2026, PDF page 47
+
+> is a member of any secret society;  
+> — Electoral Act, 2026, PDF page 47
+
+> has within the preceding period of 10 years presented a forged  
+> — Electoral Act, 2026, PDF page 47
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-280: How long is the tenure of an Area Council?
+
+**Answer:** An Area Council is dissolved four years after its Chairman took the oath of office or its legislative arm was inaugurated, whichever was earlier. Its election is held between 150 and 30 days before the term ends, and a bye-election to fill a vacancy within 30 days.
+
+**Source:** Electoral Act, 2026, s.107(2)-(3); s.112(1)
+
+> An Area Council shall stand dissolved at the expiration of a period of four years  
+> — Electoral Act, 2026, PDF page 50
+
+> The date mentioned in subsection (1) shall not be earlier than 150 days before  
+> — Electoral Act, 2026, PDF page 47
+
+> and not later than 30 days before the expiration of the term of office of the last  
+> — Electoral Act, 2026, PDF page 47
+
+> 30 days from the date the vacancy occurred.  
+> — Electoral Act, 2026, PDF page 47
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-283: How can voters recall a councillor?
+
+**Answer:** An Area Council member may be recalled if not less than one-half of the registered voters in their constituency sign a petition, verified by INEC, saying they have lost confidence in them, and the petition is then approved by a simple majority in a referendum INEC conducts within 90 days.
+
+**Source:** Electoral Act, 2026, s.117
+
+> A member of an Area Council may be recalled as a member if —  
+> — Electoral Act, 2026, PDF page 54
+
+> that behalf signed by not less than one-half of the persons registered  
+> — Electoral Act, 2026, PDF page 54
+
+> the petition is approved in a referendum conducted by the  
+> — Electoral Act, 2026, PDF page 54
+
+> Commission within 90 days of the date of the receipt of the petition  
+> — Electoral Act, 2026, PDF page 54
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-305: Who conducts local government elections?
+
+**Answer:** Local government elections in the states are conducted by the State Independent Electoral Commission. The Act says their procedure must be the same as for INEC's FCT Area Council elections, and a local government election conducted in violation of this is invalid.
+
+**Source:** Electoral Act, 2026, s.153; s.155
+
+> “State Commission” means State Independent Electoral Commission created  
+> — Electoral Act, 2026, PDF page 75
+
+> Act shall be the same and apply with equal force as the procedure regulating  
+> — Electoral Act, 2026, PDF page 70
+
+> An election to a Local Government Area that is conducted by a State  
+> — Electoral Act, 2026, PDF page 70
+
+> Commission in violation of subsection (1) shall be invalid.  
+> — Electoral Act, 2026, PDF page 70
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-306: Who is the Chief Electoral Commissioner?
+
+**Answer:** The Chief Electoral Commissioner is the Chairman of INEC. A Resident Electoral Commissioner is the commissioner deployed to a state. An electoral officer is the INEC staff member who heads INEC's office in a local government area or area council.
+
+**Source:** Electoral Act, 2026, s.155
+
+> “Chief Electoral Commissioner” means the Chairman of the Independent  
+> — Electoral Act, 2026, PDF page 71
+
+> “Resident Electoral Commissioner” means the Commissioner deployed for  
+> — Electoral Act, 2026, PDF page 74
+
+> “electoral officer” means a staff of the Commission who is the head of the  
+> — Electoral Act, 2026, PDF page 72
+
+> Commission's office at a Local Government Area or Area Council level;  
+> — Electoral Act, 2026, PDF page 72
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-308: What is the difference between an aspirant and a candidate?
+
+**Answer:** An aspirant is someone seeking to contest an election. A candidate is someone who has secured a party's nomination to contest. Primaries are elections within a party to nominate candidates; in direct primaries, party members vote directly instead of delegates.
+
+**Source:** Electoral Act, 2026, s.155
+
+> “aspirant” means a person who aspires or seeks or strives to contest an  
+> — Electoral Act, 2026, PDF page 71
+
+> “candidate” means a person who has secured the nomination of a political  
+> — Electoral Act, 2026, PDF page 71
+
+> “direct primaries” means an election at which candidates for elective office  
+> — Electoral Act, 2026, PDF page 72
+
+> are chosen by direct vote of political party members instead of by delegates  
+> — Electoral Act, 2026, PDF page 72
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-314: Which elections does INEC conduct?
+
+**Answer:** INEC's Regulations and Guidelines cover elections for President and Vice President, Governor and Deputy Governor, the Senate and House of Representatives, State Houses of Assembly, and the FCT Area Council Chairmen, Vice-Chairmen and Councillors.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 1
+
+> These Regulations and Guidelines shall apply to the conduct of elections to the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+> (i) President and Vice President;  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+> (ii) Governor and Deputy Governor;  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+> (iii) National Assembly (Senate and House of Representatives);  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+> (iv) State Houses of Assembly;  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-315: What is an off-cycle election?
+
+**Answer:** An off-cycle governorship election holds on the Saturday following the 100th day to the end of the incumbent governor's tenure, or as INEC decides.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 3
+
+> An off-cycle Governorship election shall hold on the Saturday following the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+> 100th day to the end of the tenure of the incumbent, or as may be determined  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-316: When are FCT Area Council elections?
+
+**Answer:** If the FCT Area Councils' tenure ends in a general election year, their elections hold with the Governorship and State Assembly elections. Otherwise they hold on the Saturday following the 100th day to the end of the incumbents' tenure, or as INEC decides.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 4
+
+> Councils coincides with a General Election year, election into the office of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+> held with the election for Governor and Deputy Governor and the State Houses  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+> Councils shall hold on the Saturday following the 100th day to the end  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-356: What is a bye-election?
+
+**Answer:** A bye-election fills a vacancy before the end of a tenure. A rerun is a fresh election after a previous one is nullified, cancelled or invalidated. A supplementary election is held in polling units where voting was cancelled, postponed or not held. An off-cycle election is held outside the general election timetable.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 115
+
+> “Bye-Election” means an election conducted by the Commission to fill a  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 36 (OCR text: confirm against the PDF)
+
+> “Rerun Election” means a fresh election ordered by a competent court or  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 38 (OCR text: confirm against the PDF)
+
+> “Supplementary Election” means an election conducted in one or more  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 38 (OCR text: confirm against the PDF)
+
+> “Off-Cycle Election” means an election conducted outside the timetable for  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-359: What counts as campaigning?
+
+**Answer:** Campaigns start only after INEC issues the notice of election and party primaries are concluded. Campaigning includes media and internet adverts, house-to-house visits, marches, posters, handbills, billboards, painted vehicles, public address systems and social media. Parties must notify INEC of their campaign schedule at least 10 days before.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clause 33(3)-(4); Clause 34(1)
+
+> Political campaigns commence only after:  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 20
+
+> Notice of election has been issued by the Commission, and  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 20
+
+> Party primaries have been concluded.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 20
+
+> internet advertising, house-to-house calls on voters, marches,  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 20
+
+> internet and social media networks.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 20
+
+> within a minimum period of not later than 10 days to the commencement  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 20
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-360: What is the maximum donation to a party?
+
+**Answer:** An individual, group or entity may donate at most N500,000,000 to a political party or aspirant for an election. A party may not accept more unless it identifies and discloses the source to INEC. Donations to candidates may be made only during the 150-day campaign period up to election day.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clause 39
+
+> can donate to a political party or aspirant for an election shall be N500,000,000.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 22
+
+> except it identifies and discloses the source of the contribution to the Commission.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 22
+
+> Contribution to candidates by an individual or entity shall be from 150 days allowed for campaigns to Election Day.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 22
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-361: How much can a party spend on primaries?
+
+**Answer:** A party's spending on its primaries must not exceed two-thirds of the spending limit for candidates for each position. Its spending on conducting elections must not exceed two-thirds of each candidate's limit multiplied by the number of candidates it sponsors.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clause 40(4)-(5)
+
+> the election expenses of a Political Party for management of party primaries shall not exceed twothirds (2/3) of the limits prescribed for candidates’ expenses  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 22
+
+> The election expenses of a Political Party for conduct of elections shall not exceed two-thirds of the limit of election expenses of each candidate multiplied by the number of candidates  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 22
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-362: What happens to foreign money sent to a party?
+
+**Answer:** A party must notify INEC of any money or assets sent from outside Nigeria and transfer them to INEC within 21 days. Within 6 months after an election, a party must submit an audited report of its election expenses to INEC and publish it in at least two national newspapers and on its website.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clause 42(1); Clause 43(1), (6)
+
+> transfer to the Commission any funds or other assets remitted or sent to it from outside Nigeria within 21 days of receipt.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 23
+
+> an audited report of its election expenses within 6 months after an election.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 23
+
+> in at least two national newspapers and on its website.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 23
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-363: How can party members settle disputes?
+
+**Answer:** INEC has an Alternative Dispute Resolution (ADR) mechanism for parties' internal disputes. A party or aggrieved member may refer a dispute to INEC's ADR Division for mediation by an accredited mediator. A signed settlement binds the parties, and the process must end within three months.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clauses 46-47
+
+> establishes an Alternative Dispute Resolution (ADR) Mechanism to resolve all internal disputes of political parties in Nigeria.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 25
+
+> A political party or aggrieved member(s) thereof, may on their own initiative, refer such dispute to the Commission’s ADR Division for Mediation.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 25
+
+> The ADR process shall be concluded within three (3) months.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 25
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-364: When does INEC deregister a party?
+
+**Answer:** After general elections and petitions, INEC deregisters a party that fails to win 25% of the votes in a presidential election or one local government area in a governorship election, or one seat in the National or State Assembly, or one ward in a chairmanship election or one councillorship seat.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clause 49(2)
+
+> deregister political parties for failure to:  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+> Win 25% of the votes cast in a Presidential election, or win one Local Government Area in a Governorship election; or  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+> Win one seat in the National Assembly or State House of Assembly election; or  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+> Win one ward in the Chairmanship election or one seat in the Councillorship election.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-365: Can a party be only for one tribe?
+
+**Answer:** INEC also deregisters a party that breaks the registration requirements, for example if its membership is not open to every Nigerian, its name, symbol or logo has ethnic or religious connotations, it has no headquarters in Abuja, or it does not hold periodic democratic elections of its leaders.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clause 49(1)
+
+> Where the membership is not open to every citizen of Nigeria  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+> contains ethnic or religious connotations, or  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+> Where the party fails to maintain its headquarters in the Federal Capital Territory, Abuja  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+> fail to ensure periodic democratic elections of party leadership  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 26
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-367: Can a party stop women from contesting?
+
+**Answer:** A party must give INEC at least 21 days' notice of its primaries and publish the venues, dates and guidelines in at least two national newspapers or on its website at least 10 days before. Its rules must not exclude aspirants because of sex, religion, ethnicity, wealth, physical disabilities or circumstances of birth.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clauses 22-24
+
+> not later than twenty-one (21) days before the date fixed for the primaries.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 16
+
+> at least two National Newspapers or the party’s website not later than 10 days before the  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 16
+
+> Political parties must not make rules or impose conditions that exclude aspirants on the basis of sex, religion, ethnicity, wealth, physical disabilities, or circumstances of birth.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 16
+
+[ ] OK  [ ] Fix  [ ] Drop
+
 ## misinformation
 
 ### C-183: Is it an offence to spread news that a candidate withdrew?
 
-**Answer:** Publishing, before or during an election, a statement that a candidate has withdrawn, knowing it is false or being reckless about whether it is true, is an offence.
+**Answer:** Publishing, before or during an election, a statement that a candidate has withdrawn, knowing it is untrue or being reckless about whether it is true, is an offence.
 
 **Source:** Electoral Act, 2026, s.127(b)
 
 > publishes any statement of the withdrawal of a candidate at such election knowing it to be false or reckless as to its truth or falsity;  
 > — Electoral Act, 2026, PDF page 61
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-284: Is it an offence to spread false news about voter registration?
+
+**Answer:** Publishing a statement or report you know to be untrue, or don't believe to be true, to stop qualified people from registering as voters is an offence, with a fine of up to ₦5,000,000 or 12 months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.118(c)
+
+> publishes any statement or report which he or she knows to be false or  
+> — Electoral Act, 2026, PDF page 55
+
+> does not believe to be true so as to prevent persons who are qualified  
+> — Electoral Act, 2026, PDF page 55
+
+> ₦5,000,000 or to imprisonment for a term of 12 months or both.  
+> — Electoral Act, 2026, PDF page 55
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-294: Is it an offence to spread lies about a candidate?
+
+**Answer:** Before or during an election, publishing an untrue statement about a candidate's personal character or conduct, without reasonable grounds to believe it is true, to hurt their chances or help another candidate is an offence: a fine of up to ₦200,000 or six months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.127(c)
+
+> before or during an election publishes any statement as to the personal  
+> — Electoral Act, 2026, PDF page 61
+
+> character or conduct of a candidate calculated to prejudice the chance  
+> — Electoral Act, 2026, PDF page 61
+
+> of ₦200,000 or imprisonment for a term of six months or both.  
+> — Electoral Act, 2026, PDF page 61
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-368: Is my data safe with INEC?
+
+**Answer:** INEC's election technology policy (PETAD) says INEC shall keep information from its technologies confidential and private, in a fair, lawful and accountable manner. All data must reside on INEC-owned infrastructure with full encryption and protection, and cloud or third-party systems need INEC's approval.
+
+**Source:** Policy on Election Technology Acquisition and Deployment (PETAD), 2025, Principles (i); Requirements G
+
+> shall maintain the confidentiality and privacy of any information arising from the use of its technologies in a fair, lawful and accountable manner.  
+> — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 3
+
+> All data shall reside on Commission-owned infrastructure with full encryption and protection.  
+> — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 5
+
+> Cloudbased or third-party systems are permitted only with the approval of the Commisison.  
+> — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 5
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -86,6 +1391,131 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 > Countersign the appropriate result forms at Polling Units and the appropriate results collation forms at Collation Centres; and  
 > — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-226: Can polling agents inspect election materials?
+
+**Answer:** Polling agents may be present when election materials and voting devices are distributed. Before voting starts, agents at a polling unit may inspect the original election materials, and this may be recorded in writing or on video by an agent, accredited observer or INEC official.
+
+**Source:** Electoral Act, 2026, s.41(3)-(5)
+
+> The polling agents shall be entitled to be present at the distribution of the election  
+> — Electoral Act, 2026, PDF page 22
+
+> commencement of the election, to have originals of electoral materials to be used  
+> — Electoral Act, 2026, PDF page 22
+
+> evidence in writing, on video or by other means by any Polling Agent,  
+> — Electoral Act, 2026, PDF page 23
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-228: How is a polling agent appointed?
+
+**Answer:** Each candidate, with their party, may appoint a polling agent for each polling unit and collation centre, by notice to the electoral officer at least 14 days before the election, with two passport photographs and a sample signature. Political office holders who have not resigned at least three months before cannot serve as agents.
+
+**Source:** Electoral Act, 2026, s.43(1)
+
+> appoint a polling agent for each polling unit and collation centre in the Local  
+> — Electoral Act, 2026, PDF page 23
+
+> shall be accompanied by two  
+> — Electoral Act, 2026, PDF page 23
+
+> passport photographs of each polling agent and sample signature of the polling  
+> — Electoral Act, 2026, PDF page 23
+
+> agent and be given to the electoral officer at least 14 days before the date fixed  
+> — Electoral Act, 2026, PDF page 23
+
+> who has not resigned from his office at least three months prior to the said  
+> — Electoral Act, 2026, PDF page 23
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-229: What if there are no party agents at the polling unit?
+
+**Answer:** If a polling agent is absent, or refuses to do something the Act says should be done by or before them, that act is still valid if it is otherwise done properly.
+
+**Source:** Electoral Act, 2026, s.43(3)
+
+> the non-attendance of the Polling Agent at the  
+> — Electoral Act, 2026, PDF page 24
+
+> do the act or thing shall not, if the act or thing is otherwise done properly,  
+> — Electoral Act, 2026, PDF page 24
+
+> invalidate the act or thing.  
+> — Electoral Act, 2026, PDF page 24
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-233: Can a party agent challenge a voter?
+
+**Answer:** A candidate or polling agent may challenge a person's right to vote, on the grounds and following the procedures set out in the Act.
+
+**Source:** Electoral Act, 2026, s.48
+
+> A candidate or a Polling Agent may challenge the right of a person to vote on such  
+> — Electoral Act, 2026, PDF page 25
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-309: What is a polling agent?
+
+**Answer:** A polling agent is a person representing a political party or its candidate at the polling unit or at a ward, local government, federal constituency, senatorial district, state or federal collation centre.
+
+**Source:** Electoral Act, 2026, s.155
+
+> “polling agent” means a person representing a political party or its candidate  
+> — Electoral Act, 2026, PDF page 74
+
+> at the polling unit, ward, Local Government, Federal constituency,  
+> — Electoral Act, 2026, PDF page 74
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-352: Who is allowed into the collation centre?
+
+**Answer:** Only properly identified people are allowed into material distribution centres, polling units and collation centres: registered voters (at polling units only), INEC officials on duty, approved security officials, one polling agent per party, and accredited journalists and observers.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 111
+
+> The following shall be allowed access to the Electoral material distribution  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+> Registered Voters (at Polling Units only)  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+> One Polling Agent per Political Party  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+> Accredited Journalists and Media Organizations.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+> Accredited Domestic and Foreign Observers.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-366: Can a party agent talk to voters?
+
+**Answer:** A party may appoint one agent per polling unit and one per collation centre. INEC accredits agents and issues identity cards, which they must wear. Agents must not interfere with officials, act outside their assigned unit, or influence any voter. An agent who disrupts the process can be removed, without invalidating the election.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clause 19
+
+> A Political Party may appoint one polling agent for each polling unit.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 15
+
+> The Commission shall accredit and issue identity cards to all polling agents.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 15
+
+> No Polling Agent shall directly or indirectly influence any voter at the polling unit.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 15
+
+> The removal of an Agent shall not invalidate the conduct of the election or collation process.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 15
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -175,6 +1605,51 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 > The proprietary rights in any voters' card issued to any voter shall vest in the Commission.  
 > — Electoral Act, 2026, PDF page 15
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-203: Who issues the PVC?
+
+**Answer:** INEC designs, prints and controls the issue of voters' cards to voters whose names are in the register. It may replace all or any voters' cards whenever it considers it necessary.
+
+**Source:** Electoral Act, 2026, s.16(1), (4)
+
+> The Commission shall design, cause to be printed and control the issuance of  
+> — Electoral Act, 2026, PDF page 13
+
+> The Commission may, whenever it considers it necessary, replace all or any  
+> — Electoral Act, 2026, PDF page 13
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-207: Is it illegal to keep someone else's PVC?
+
+**Answer:** Yes. Holding someone else's voter's card unlawfully is an offence, even if the card is not in your name. The penalty is a fine of not less than N5,000,000 or at least two years' imprisonment, or both, and a ban from standing for election for at least 10 years.
+
+**Source:** Electoral Act, 2026, s.22
+
+> is in unlawful possession of any voter’s card whether issued in the  
+> — Electoral Act, 2026, PDF page 15
+
+> N5,000,000 or imprisonment to a term of not less than two years or both, and  
+> — Electoral Act, 2026, PDF page 15
+
+> shall not be eligible to stand for election in Nigeria for a period of at least 10  
+> — Electoral Act, 2026, PDF page 15
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-353: What is a downloadable copy of the PVC?
+
+**Answer:** A downloadable copy is an electronically generated or digitally issued voter credential approved by INEC and recognised under the Electoral Act for voter identification and accreditation.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 115
+
+> “Downloadable Copy” means an electronically generated or digitally issued  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
+
+> voter credential or document approved by the Commission and recognised  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -345,6 +1820,191 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 [ ] OK  [ ] Fix  [ ] Drop
 
+### C-197: How does INEC keep the voters' register?
+
+**Answer:** INEC keeps the Register of Voters at its National Headquarters, both electronically in its central database and as a printed paper copy. It keeps a register for each state, the FCT, and each local government or area council.
+
+**Source:** Electoral Act, 2026, s.9(2)-(4)
+
+> The Commission shall keep the Register of Voters in its National Headquarters  
+> — Electoral Act, 2026, PDF page 10
+
+> electronic format in its central database; and  
+> — Electoral Act, 2026, PDF page 10
+
+> manual, printed, paper-based record or hard copy format.  
+> — Electoral Act, 2026, PDF page 10
+
+> a Register of Voters for each Local Government or Area Council within the State and the Federal Capital Territory.  
+> — Electoral Act, 2026, PDF page 10
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-198: Will political parties get my details after I register?
+
+**Answer:** Yes. Within 60 days after each year, INEC must make available to every political party the names and addresses of each person registered during that year.
+
+**Source:** Electoral Act, 2026, s.10(3)
+
+> The Commission shall, within 60 days after each year, make available to every  
+> — Electoral Act, 2026, PDF page 11
+
+> political party the names and addresses of each person registered during that  
+> — Electoral Act, 2026, PDF page 11
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-199: Which voters' register is used for an election?
+
+**Answer:** For a general election, the official register is the current register certified by INEC. For a bye-election, it is the existing current register for that senatorial district or constituency. After claims and objections, the supplementary list joins the revised register, which replaces all earlier registers.
+
+**Source:** Electoral Act, 2026, s.10(4)-(6)
+
+> the current official Register of Voters certified by the Commission in  
+> — Electoral Act, 2026, PDF page 11
+
+> the existing current register relating to the senatorial district or the constituency concerned.  
+> — Electoral Act, 2026, PDF page 11
+
+> the supplementary list shall be included in the  
+> — Electoral Act, 2026, PDF page 11
+
+> supersedes all previous registers.  
+> — Electoral Act, 2026, PDF page 11
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-200: Can a registration officer be a party member?
+
+**Answer:** Registration, revision and update officers must not be members of any political party, and only INEC directs them. Anyone may raise an objection against an officer during registration or updating.
+
+**Source:** Electoral Act, 2026, s.11(1)-(3)
+
+> may require, provided that such officers shall not be members of any political  
+> — Electoral Act, 2026, PDF page 11
+
+> Any person may raise an objection against any officer during the registration or  
+> — Electoral Act, 2026, PDF page 11
+
+> shall not be subject to the direction or control  
+> — Electoral Act, 2026, PDF page 12
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-201: What happens after my transfer is approved?
+
+**Answer:** If the Resident Electoral Commissioner approves your transfer, your name goes on the Transferred Voters List. You are assigned a polling unit in your new constituency, given a new voter's card, and your old card is taken back. Your name is then deleted from the old list.
+
+**Source:** Electoral Act, 2026, s.13(3)-(4)
+
+> cause the applicant's name to be entered in the Transferred Voters'  
+> — Electoral Act, 2026, PDF page 12
+
+> assign that person to a polling station or a polling area in his or her  
+> — Electoral Act, 2026, PDF page 13
+
+> issue the person with a new voters' card and retrieve his or her  
+> — Electoral Act, 2026, PDF page 13
+
+> delete the name from the voters' list.  
+> — Electoral Act, 2026, PDF page 13
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-202: Can I get a copy of the voters' register?
+
+**Answer:** Yes. Any person or political party can get from INEC a certified true copy of the voters' register for a state, local government, area council, polling unit or registration area, by paying the fee INEC sets.
+
+**Source:** Electoral Act, 2026, s.15
+
+> any person or  
+> — Electoral Act, 2026, PDF page 12
+
+> political party may obtain from the Commission, on payment of such fees as may  
+> — Electoral Act, 2026, PDF page 13
+
+> be determined by the Commission, a certified true copy of any voters’ register for  
+> — Electoral Act, 2026, PDF page 13
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-204: How long do I have to complain about the voters' register?
+
+**Answer:** INEC accepts objections and complaints about names left out or wrongly included in the register, or needed corrections, within 14 days after displaying it. Send them to the Resident Electoral Commissioner through the electoral officer for your local government or area council.
+
+**Source:** Electoral Act, 2026, s.19(2), (4)
+
+> the Commission shall accept and consider objections and complaints in relation  
+> — Electoral Act, 2026, PDF page 14
+
+> necessary correction, within 14 days after displaying the voters register in  
+> — Electoral Act, 2026, PDF page 14
+
+> Electoral Commissioner through the electoral officer in charge of the Local  
+> — Electoral Act, 2026, PDF page 15
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-205: Can I object to a dead person's name on the register?
+
+**Answer:** Yes. While the register is on display, anyone may object, on INEC's form, to the name of a deceased person in the register, or to someone who is not qualified to be registered in that area.
+
+**Source:** Electoral Act, 2026, s.19(3)(a)
+
+> the name of a deceased person is included in the  
+> — Electoral Act, 2026, PDF page 14
+
+> raise an objection on the form prescribed by the Commission against  
+> — Electoral Act, 2026, PDF page 14
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-206: What if INEC does not display the voters' register?
+
+**Answer:** An INEC official who fails to display or publish the voters' register as the Act requires commits an offence, with a fine of N100,000 or imprisonment of six months, or both.
+
+**Source:** Electoral Act, 2026, s.19(5)
+
+> An official or staff of the Commission, who fails to display or publish the voters’  
+> — Electoral Act, 2026, PDF page 15
+
+> conviction to a fine of N100,000 or imprisonment for a term of six months or  
+> — Electoral Act, 2026, PDF page 15
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-312: Which form do I use to correct my voter details?
+
+**Answer:** The Act sets out these forms: EC 1 to apply for inclusion in the register, EC 2 to claim a correction when your particulars were omitted or wrongly stated, EC 3 to object to a name in the supplementary list, and EC 3A to notify the death of a person named in the register.
+
+**Source:** Electoral Act, 2026, Third Schedule, Forms EC1-EC3A
+
+> FORM EC. 1  
+> — Electoral Act, 2026, PDF page 117
+
+> FORM EC. 2  
+> — Electoral Act, 2026, PDF page 119
+
+> FORM EC. 3  
+> — Electoral Act, 2026, PDF page 120
+
+> FORM EC 3A  
+> — Electoral Act, 2026, PDF page 121
+
+> APPLICATION FOR INCLUSION IN REGISTER OF VOTERS  
+> — Electoral Act, 2026, PDF page 117
+
+> CLAIM FOR CORRECTION OF OUR INSERTION OF NAME IN PRELIMINARY  
+> — Electoral Act, 2026, PDF page 119
+
+> OBJECTION TO NAME IN SUPPLEMENTARY LIST  
+> — Electoral Act, 2026, PDF page 120
+
+> NOTIFICATION OF DEATH OF ANY PERSON NAMED IN THE REGISTER OF  
+> — Electoral Act, 2026, PDF page 121
+
+[ ] OK  [ ] Fix  [ ] Drop
+
 ## results
 
 ### C-111: How are results announced?
@@ -503,7 +2163,7 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 ### C-171: Is it a crime to announce fake results?
 
-**Answer:** Announcing or publishing an election result that you know is false, or that differs from the signed certificate of return, is an offence punishable by four years' imprisonment.
+**Answer:** Announcing or publishing an election result that you know is untrue, or that differs from the signed certificate of return, is an offence punishable by four years' imprisonment.
 
 **Source:** Electoral Act, 2026, s.124(4)
 
@@ -514,7 +2174,7 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 ### C-172: What happens if a returning officer announces a false result?
 
-**Answer:** A returning officer or collation officer who intentionally collates or announces a false result commits an offence, with imprisonment of not less than 10 years and no option of a fine.
+**Answer:** A returning officer or collation officer who intentionally collates or announces an untrue result commits an offence, with imprisonment of not less than 10 years and no option of a fine.
 
 **Source:** Electoral Act, 2026, s.62(9)
 
@@ -564,6 +2224,905 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 > (a) in the case of presidential election, the Court of Appeal; and (b) in the case of any other elections under this Act, the election tribunal established under the Constitution or by this Act.  
 > — Electoral Act, 2026, PDF page 64
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-211: Can INEC declare a winner before rescheduled voting?
+
+**Answer:** INEC may still direct that a return be made if it is satisfied that voting in the areas with new dates will not affect the result. Any contestant can challenge INEC's decision in a court or tribunal.
+
+**Source:** Electoral Act, 2026, s.24(5)-(6)
+
+> the Commission may, if satisfied that the result  
+> — Electoral Act, 2026, PDF page 17
+
+> of the election will not be affected by voting in the area or areas in respect of  
+> — Electoral Act, 2026, PDF page 17
+
+> be made.  
+> — Electoral Act, 2026, PDF page 17
+
+> may be challenged by any  
+> — Electoral Act, 2026, PDF page 17
+
+> of the contestants at a court or tribunal of competent jurisdiction  
+> — Electoral Act, 2026, PDF page 17
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-238: Who signs the polling unit result?
+
+**Answer:** After counting, the Presiding Officer enters each candidate's votes on INEC's form, signs and stamps it, and the candidates or their polling agents present countersign it. The results, with the total number of accredited voters, go to the next level of collation.
+
+**Source:** Electoral Act, 2026, s.60(1)-(2), (5)
+
+> The Presiding Officer shall after counting the votes at polling unit, enter the votes  
+> — Electoral Act, 2026, PDF page 27
+
+> The form shall be signed and stamped by the Presiding Officer and countersigned  
+> — Electoral Act, 2026, PDF page 27
+
+> The Presiding officer shall transmit the results including total number of  
+> — Electoral Act, 2026, PDF page 28
+
+> accredited voters to the next level of collation.  
+> — Electoral Act, 2026, PDF page 28
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-239: What happens if a Presiding Officer refuses to upload results?
+
+**Answer:** A Presiding Officer who wilfully breaks the rules on counting, recording, announcing or transmitting polling unit results commits an offence: a fine of not less than ₦500,000 or at least six months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.60(6)
+
+> A Presiding Officer who willfully contravenes any provision of this section  
+> — Electoral Act, 2026, PDF page 28
+
+> commits an offence and is liable on conviction to a fine of not less than ₦500,000  
+> — Electoral Act, 2026, PDF page 28
+
+> or imprisonment for a term of not less than six months or both.  
+> — Electoral Act, 2026, PDF page 28
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-240: Where do the materials go after counting?
+
+**Answer:** After the result is recorded and announced, the Presiding Officer delivers it with the election materials, under security and accompanied by the candidates or their polling agents where available, to the person INEC prescribes.
+
+**Source:** Electoral Act, 2026, s.62(1)
+
+> After the recording and announcement of the result, the Presiding Officer shall  
+> — Electoral Act, 2026, PDF page 28
+
+> deliver same along with election materials under security and accompanied by  
+> — Electoral Act, 2026, PDF page 28
+
+> the candidates or their polling agents, where available  
+> — Electoral Act, 2026, PDF page 28
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-241: Does INEC keep old election results?
+
+**Answer:** INEC keeps a National Electronic Register of Election Results: a database of polling unit by polling unit results, including collated results, of every election it conducts, kept electronically at its national headquarters.
+
+**Source:** Electoral Act, 2026, s.62(2)
+
+> register of election results to be known as the National Electronic Register of  
+> — Electoral Act, 2026, PDF page 28
+
+> by polling unit results, including collated election results, of each election  
+> — Electoral Act, 2026, PDF page 28
+
+> Results shall be kept in electronic format by the Commission at its national  
+> — Electoral Act, 2026, PDF page 28
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-242: How are results checked at collation?
+
+**Answer:** Before announcing a collated result, the collation or returning officer must verify that the number of accredited voters and the votes on it match what was recorded and transmitted directly from the polling units.
+
+**Source:** Electoral Act, 2026, s.62(4)-(5)
+
+> the result of an election, subject to his or her verification and confirmation that  
+> — Electoral Act, 2026, PDF page 28
+
+> number of accredited voters stated on the collated result are correct  
+> — Electoral Act, 2026, PDF page 29
+
+> votes stated on the collated result are correct and consistent with the  
+> — Electoral Act, 2026, PDF page 29
+
+> votes or results recorded and transmitted directly from polling units  
+> — Electoral Act, 2026, PDF page 29
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-243: What happens if a result is disputed at collation?
+
+**Answer:** If a result is disputed during collation, the officer checks the original polling unit result, the accreditation data from the device used, and the votes transmitted directly from the polling unit. If the result is wrong, they re-collate and announce a new result.
+
+**Source:** Electoral Act, 2026, s.62(6)-(8)
+
+> Where during collation of results, there is a dispute regarding a collated result or  
+> — Electoral Act, 2026, PDF page 29
+
+> the original of the disputed collated result for each polling unit where  
+> — Electoral Act, 2026, PDF page 29
+
+> the collation officer or returning officer shall re-collate and announce a  
+> — Electoral Act, 2026, PDF page 29
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-244: Will a ballot paper without the official mark be counted?
+
+**Answer:** A ballot paper without INEC's official mark is not counted, unless the returning officer is satisfied it came from a book of ballot papers given to that polling unit's Presiding Officer for that election.
+
+**Source:** Electoral Act, 2026, s.63
+
+> a ballot paper which does not bear official mark  
+> — Electoral Act, 2026, PDF page 30
+
+> prescribed by the Commission shall not be counted.  
+> — Electoral Act, 2026, PDF page 30
+
+> was from a book of ballot papers which was furnished to the  
+> — Electoral Act, 2026, PDF page 30
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-245: What happens to rejected ballot papers?
+
+**Answer:** The Presiding Officer writes "rejected" on each rejected ballot paper. If a candidate or polling agent objects at the time, they add "but objected to". The Presiding Officer prepares a statement of the number rejected, the reasons and serial numbers, which a candidate or agent may copy.
+
+**Source:** Electoral Act, 2026, s.64
+
+> The Presiding Officer shall endorse the word “rejected” on the ballot paper  
+> — Electoral Act, 2026, PDF page 30
+
+> the Presiding Officer shall add to the word “rejected”, the phrase “but objected to”.  
+> — Electoral Act, 2026, PDF page 30
+
+> The Presiding Officer shall prepare a statement on rejected ballot papers, stating  
+> — Electoral Act, 2026, PDF page 30
+
+> allow a candidate or a polling agent to copy the statement.  
+> — Electoral Act, 2026, PDF page 30
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-246: Can INEC review a declared result?
+
+**Answer:** Yes. Within seven days, INEC may review a declaration and return if its officials report, and it is satisfied, that it was made under duress or knowingly against the collation procedures in the Act.
+
+**Source:** Electoral Act, 2026, s.65
+
+> The Commission shall have the power, to within seven days, review the declaration  
+> — Electoral Act, 2026, PDF page 30
+
+> under duress; or  
+> — Electoral Act, 2026, PDF page 30
+
+> knowingly and willfully contrary to the procedures prescribed under  
+> — Electoral Act, 2026, PDF page 30
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-247: Who keeps the ballot papers after the election?
+
+**Answer:** The Chief Electoral Commissioner, or an officer they authorise, keeps official custody of all election documents returned to INEC by returning officers, including statements of results and ballot papers.
+
+**Source:** Electoral Act, 2026, s.69
+
+> The Chief Electoral Commissioner or any officer authorised by him or her shall keep  
+> — Electoral Act, 2026, PDF page 31
+
+> official custody of all the documents, including statement of results and ballot  
+> — Electoral Act, 2026, PDF page 31
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-248: Do polling agents get copies of the results?
+
+**Answer:** Every result form completed at the ward, local government, state and national levels must be stamped, signed and countersigned by the relevant officers and polling agents, and copies given to the police officers and polling agents present.
+
+**Source:** Electoral Act, 2026, s.71(1)
+
+> Every result form completed at the ward, local government, state and national  
+> — Electoral Act, 2026, PDF page 31
+
+> shall be stamped, signed and countersigned by the relevant officers and polling  
+> — Electoral Act, 2026, PDF page 31
+
+> agents at those levels and copies given to the police officers and the polling  
+> — Electoral Act, 2026, PDF page 31
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-249: What if the Presiding Officer refuses to sign the result sheet?
+
+**Answer:** A Presiding Officer or collation officer who, without lawful reason, fails to stamp and sign a result sheet they announced commits an offence, punishable by imprisonment for a minimum of three years without an option of fine.
+
+**Source:** Electoral Act, 2026, s.71(2)
+
+> A Presiding Officer or collation officer who fails to stamp and sign a ballot paper  
+> — Electoral Act, 2026, PDF page 31
+
+> is liable on conviction to imprisonment for a minimum term of three years  
+> — Electoral Act, 2026, PDF page 31
+
+> without an option of fine.  
+> — Electoral Act, 2026, PDF page 30
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-250: What happens to the certificate of return after a court case?
+
+**Answer:** If the Court of Appeal or Supreme Court, as the final court, nullifies a certificate of return, INEC must issue the successful candidate a valid certificate within 48 hours of receiving the order. If INEC fails to, a certified true copy of the court order is enough for swearing-in.
+
+**Source:** Electoral Act, 2026, s.72(1)-(2)
+
+> nullifies any candidate’s certificate of return, the Commission shall within 48 hours after receipt of the court’s order,  
+> — Electoral Act, 2026, PDF page 31
+
+> a certified true copy of the order of the court shall, by that  
+> — Electoral Act, 2026, PDF page 31
+
+> very fact, be sufficient for the purpose of swearing-in a candidate declared as the  
+> — Electoral Act, 2026, PDF page 31
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-281: How is an Area Council chairman elected?
+
+**Answer:** To win an Area Council chairmanship, a candidate needs the majority (with two candidates) or the highest number of votes (with more), and not less than one-quarter of the votes in each of at least two-thirds of the wards. Otherwise INEC holds another election within 14 days.
+
+**Source:** Electoral Act, 2026, s.110(2)-(4)
+
+> a majority of the votes cast at the election; and  
+> — Electoral Act, 2026, PDF page 49
+
+> the highest number of votes cast at the election; and  
+> — Electoral Act, 2026, PDF page 49
+
+> not less than one-quarter of the votes cast at the election in each of at  
+> — Electoral Act, 2026, PDF page 49
+
+> least two-thirds of all wards in the Area Council.  
+> — Electoral Act, 2026, PDF page 49
+
+> within 14 days conduct a second election between the two candidates  
+> — Electoral Act, 2026, PDF page 49
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-282: What happens if only one person runs for Area Council chairman?
+
+**Answer:** If a single candidate is nominated for Area Council Chairman, INEC extends nomination by seven days. If still unopposed, the candidate needs a majority of YES votes over NO votes and not less than one-third of the votes in each of at least two-thirds of the wards; otherwise there is fresh nomination.
+
+**Source:** Electoral Act, 2026, s.110(1); s.109(3)
+
+> the Commission shall extend the time for nomination by seven days  
+> — Electoral Act, 2026, PDF page 48
+
+> a majority of YES votes over NO votes cast at the election; and  
+> — Electoral Act, 2026, PDF page 48
+
+> not less than one-third of the votes cast at the election in each of  
+> — Electoral Act, 2026, PDF page 48
+
+> least two-thirds of all the wards in the Area Council:  
+> — Electoral Act, 2026, PDF page 48
+
+> then there shall be fresh nomination.  
+> — Electoral Act, 2026, PDF page 48
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-290: What is the penalty for a fake certificate of return?
+
+**Answer:** A returning or collation officer who knowingly delivers an untrue certificate of return faces up to three years' imprisonment without an option of fine. Anyone who knowingly delivers an untrue certificate of return to the news media faces three years' imprisonment.
+
+**Source:** Electoral Act, 2026, s.124(5)-(6)
+
+> a false certificate of return knowing same to be false, commits an offence and  
+> — Electoral Act, 2026, PDF page 59
+
+> is liable on conviction to imprisonment for a maximum term of three years  
+> — Electoral Act, 2026, PDF page 59
+
+> knowing same to be false to any news media commits an offence and is liable  
+> — Electoral Act, 2026, PDF page 59
+
+> on conviction to imprisonment for a term of three years.  
+> — Electoral Act, 2026, PDF page 59
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-298: How can an election result be challenged?
+
+**Answer:** An election result can only be questioned by an election petition to the competent tribunal or court, with the person elected joined as a party. Election tribunals are set up not later than 30 days before the election and open their registries seven days before it.
+
+**Source:** Electoral Act, 2026, s.134(1), (3)
+
+> any manner other than by a petition complaining of an undue election or undue  
+> — Electoral Act, 2026, PDF page 63
+
+> be constituted not later than 30 days before the election; and  
+> — Electoral Act, 2026, PDF page 64
+
+> when constituted, open their registries for business seven days before  
+> — Electoral Act, 2026, PDF page 64
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-299: On what grounds can an election be challenged?
+
+**Answer:** An election may be challenged for corrupt practices or non-compliance with the Act, or because the winner did not get the majority of lawful votes. Breaking an INEC instruction alone is not a ground. An election stands if it was substantially conducted under the Act and the non-compliance did not substantially affect the result.
+
+**Source:** Electoral Act, 2026, s.138; s.139(1)
+
+> election was invalid by reason of corrupt practices or non- compliance  
+> — Electoral Act, 2026, PDF page 66
+
+> respondent was not duly elected by majority of lawful votes cast at  
+> — Electoral Act, 2026, PDF page 66
+
+> which is not contrary to the provisions of this Act shall not of itself be a  
+> — Electoral Act, 2026, PDF page 66
+
+> that the election was conducted substantially in accordance with the principles  
+> — Electoral Act, 2026, PDF page 67
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-300: What happens if a court cancels an election?
+
+**Answer:** If a tribunal or court finds the declared winner was not validly elected, it nullifies the election and orders a fresh election within 90 days. If the reason is that they did not score the majority of valid votes, it declares as winner the candidate with the highest valid votes who meets the requirements.
+
+**Source:** Electoral Act, 2026, s.140(1)-(2)
+
+> the Tribunal or Court shall nullify the election and order the Commission to  
+> — Electoral Act, 2026, PDF page 67
+
+> conduct a fresh election not later than 90 days after the —  
+> — Electoral Act, 2026, PDF page 67
+
+> shall declare as elected the candidate who scored the  
+> — Electoral Act, 2026, PDF page 67
+
+> highest number of valid votes cast at the election and satisfied the  
+> — Electoral Act, 2026, PDF page 67
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-301: Does a winner leave office if the tribunal rules against them?
+
+**Answer:** If a tribunal or court finds the declared winner was not validly elected, they remain in office for the 21 days allowed for appeal. If they appeal in time, they stay in office until the appeal is decided.
+
+**Source:** Electoral Act, 2026, s.141
+
+> remain in office pending the expiration of the period of 21 days within which  
+> — Electoral Act, 2026, PDF page 68
+
+> an appeal may be brought.  
+> — Electoral Act, 2026, PDF page 68
+
+> shall, notwithstanding the contrary decision of the Court, remain in office and  
+> — Electoral Act, 2026, PDF page 67
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-302: How long do I have to challenge an Area Council election?
+
+**Answer:** For FCT Area Council elections, a petition must be filed within 21 days after the result is declared, and the tribunal must give its written judgment within 90 days of filing. An appeal must be filed within 14 days of judgment and decided within 60 days.
+
+**Source:** Electoral Act, 2026, s.135(6)-(7); s.136(8)-(9)
+
+> An election petition shall be filed within 21 days after the date of the  
+> — Electoral Act, 2026, PDF page 65
+
+> within 90 days from the date of filing of the petition.  
+> — Electoral Act, 2026, PDF page 65
+
+> An appeal shall be filed within 14 days after the delivery of judgment by the  
+> — Electoral Act, 2026, PDF page 66
+
+> and disposed of within 60 days from the date of the delivery of judgment of  
+> — Electoral Act, 2026, PDF page 66
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-329: What is the official mark on a ballot paper?
+
+**Answer:** Only ballot papers with INEC's official mark are counted. The official mark includes the official stamp, signature and date, and the serial number of the booklet on the ballot paper. A ballot without it is endorsed "rejected".
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 38
+
+> Only ballot papers with the official mark and stamp prescribed by the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 14 (OCR text: confirm against the PDF)
+
+> Official marks include the official stamp, signature and date as well as  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 14 (OCR text: confirm against the PDF)
+
+> the serial number of the booklet on the ballot paper.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 14 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-330: Can rejected votes ever be counted?
+
+**Answer:** Rejected ballot papers may be counted by a returning officer only where there is a tie, to make a return of the election, and only if they came from the booklet of ballot papers used in the election and carry a serial number.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 39(b)
+
+> Rejected ballot paper(s) may however be counted by a returning  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> officer pursuant to sections 63(2) and 64(1) of the Electoral Act only  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> where there is a tie in order to make a return of the election; provided  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> used in the election and there is a serial number on the ballot paper(s).  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-331: What if a party agent refuses to sign the result?
+
+**Answer:** After counting, the Presiding Officer signs, dates and stamps Form EC8A, announces each party's votes loudly, asks candidates or agents to countersign, and gives a duplicate copy each to the polling agents and the police. If an agent refuses to countersign, the result is still valid.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 40
+
+> Sign date and stamp the appropriate Form EC8A, EC8A(I) or  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> Announce loudly the votes scored by each political party;  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> candidate or Polling Agent to countersign the appropriate  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> Form EC8A series shall not invalidate the result of the Polling  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> Give to the Polling Agents and the Police, a duplicate copy  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-332: What happens if results don't upload to IReV?
+
+**Answer:** The Presiding Officer uses the BVAS to transmit the validated result (e-EC8A) and a scanned copy of Form EC8A to the IReV portal. If upload fails, they tell everyone present, notify supervisors, report it, and deliver the BVAS and original EC8A to the ward collation officer with security and polling agents.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 41
+
+> Use the BVAS to electronically transmit the validated Polling Unit  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> Use the BVAS to electronically transmit a scanned copy of the result of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> Notify all present at the Polling Unit and explain the challenge,  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 15 (OCR text: confirm against the PDF)
+
+> Deliver the BVAS and the original copy of EC 8A to the RA/Ward  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-333: What happens if the ballot figures don't add up?
+
+**Answer:** If, after a cross-check and recount, spoiled ballots, rejected ballots and valid votes do not add up to the ballots used, there is a discrepancy. The Presiding Officer cancels the result, fills Form EC40G and reports to the ward collation officer, who tries to reconcile the figures and otherwise reports to the LGA collation officer.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 44; Clause 45
+
+> Where after a crosscheck and recount, the total sum of spoiled ballot papers,  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+> such cases a discrepancy exists. The Presiding Officer shall cancel the result,  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+> fill form EC40G submit a written report to the RA/Ward Collation Officer.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+> further attempt to reconcile the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-334: What happens when voting doesn't hold at a polling unit?
+
+**Answer:** Where an election is not held or is cancelled at a polling unit, the Presiding Officer fills Form EC40G, reports in writing to the ward collation officer explaining the problem, and transmits Form EC40G to the IReV portal.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 46
+
+> In a Polling Unit where election is not held or is cancelled in accordance with the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+> Presiding Officer shall fill form EC40G and report same in writing to the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+> shall transmit the Form EC40 G to the IRev Portal.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 16 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-335: What are the levels of collation?
+
+**Answer:** Results are collated at the ward (registration area), local government or area council, state constituency, federal constituency, senatorial district, governorship (state) and presidential levels, depending on the election.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 49
+
+> The collation and declaration of election results shall be done at the following  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> Registration Area - RA/Ward (Collation for all elections), including that  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> Senatorial District (Collation and Declaration of Senatorial District  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> Presidential (Collation and Declaration of Presidential Election)  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-336: What happens at the ward collation centre?
+
+**Answer:** Polling unit results on Form EC8A and the EC60E poster are the building blocks of collation. At the ward, the collation officer compares the BVAS count of verified voters with each EC8A, adds up the polling units on Form EC8B, signs it, asks agents to countersign, and gives copies to agents and the police.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clauses 52, 55
+
+> Voting takes place at Polling Units. Therefore, Forms EC8A series and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 18 (OCR text: confirm against the PDF)
+
+> EC60E poster are the building blocks for any collation of results;  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 18 (OCR text: confirm against the PDF)
+
+> Compare the number of voters verified by the BVAS with the number  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 18 (OCR text: confirm against the PDF)
+
+> Distribute copies of each of the Form EC 8B or EC 8B(I) and EC 8BiII)  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 19 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-337: What are forms EC8C and EC8D?
+
+**Answer:** For the presidential election, ward results (Form EC8B) are collated at the local government on Form EC8C, then at the state on Form EC8D, then at the National Collation Centre on Form EC8D(A). The winner is declared on Form EC8E. At each level votes are announced loudly and copies given to agents and the police.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clauses 58-60
+
+> Collate the results for the Presidential election by entering the votes  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 20 (OCR text: confirm against the PDF)
+
+> Form EC8C in figures and words.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 20 (OCR text: confirm against the PDF)
+
+> Transfer the votes scored by each Political Party from Forms EC8C into  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 20 (OCR text: confirm against the PDF)
+
+> received from State/Federal Capital Territory (FCT) Collation  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 21 (OCR text: confirm against the PDF)
+
+> Officers into Form EC8D(A) and enter the votes scored by  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 21 (OCR text: confirm against the PDF)
+
+> candidates in Form EC8E for the declaration of the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 21 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-338: Can a returning officer use a phone during collation?
+
+**Answer:** Collation and returning officers may not bring personal staff or assistants into collation centres; INEC provides any help they need. They are not allowed to make or receive phone calls during collation.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 48; Clause 51
+
+> No personal staff or assistant of a Collation or Returning Officer appointed by  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> Collation and Returning Officers are not allowed to make or receive telephone  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> calls during collation.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-339: What happens if result sheets are lost?
+
+**Answer:** If INEC's hard copy of a lower-level result is missing, the collation officer uses the electronically transmitted results, the IReV portal or the BVAS data. If none exist, they use the duplicate copies given to INEC's Electoral Operations, the police and party agents. If none of these is available, the election is cancelled.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 50(c)-(d)
+
+> Where the INEC hardcopy of collated results from the immediate lower  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> electronically transmitted results or results from the IReV portal / the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> (i) The first duplicate copy (Electoral Operations Copy)  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> (ii) The Nigeria Police Force; and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> (iii) Agents of Political Parties.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+> the election shall be cancelled  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 17 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-340: Can agents complain during collation?
+
+**Answer:** During collation, complaints are heard as long as they are not disruptive. INEC and its collation and returning officers have the final say in collation. There is zero tolerance for disruptive behaviour and intemperate language.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 52
+
+> During the collation of results, complaints shall be heard insofar as  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 18 (OCR text: confirm against the PDF)
+
+> they are not disruptive.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 18 (OCR text: confirm against the PDF)
+
+> shall have the final say in the collation of results; and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 18 (OCR text: confirm against the PDF)
+
+> There shall be zero tolerance for disruptive  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 18 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-341: What if the paper result is different from the IReV result?
+
+**Answer:** If a polling unit result differs from the result transmitted directly from the polling unit, the ward collation officer asks the Presiding Officer to explain, resolves it using the electronic results, and reports the resolution to the next level. If the Presiding Officer does not endorse the report, the result is still valid.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 56
+
+> Request explanation(s) from the Presiding Officer(s) concerned about  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 19 (OCR text: confirm against the PDF)
+
+> Identify the point of discrepancy and resolve same using the electronic  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 19 (OCR text: confirm against the PDF)
+
+> the report provided that non-endorsement of the report shall not  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 19 (OCR text: confirm against the PDF)
+
+> invalidate the result.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 19 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-342: What is the margin of lead principle?
+
+**Answer:** Under the Margin of Lead Principle, if the lead between the top two candidates is not more than the number of PVCs collected in polling units where elections were postponed, cancelled or not held, no return is made until those polling units vote. If the lead is bigger, the winner can be declared.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clauses 61-62, 67
+
+> Where the margin of lead between the two leading candidates in an election is  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> NOT in excess of the total number of voters who collected their Permanent  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> the Returning Officer shall not make a return for the constituency until  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> This is the Margin of Lead  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> Principle and shall apply wherever necessary in making returns for all  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> by which the leading candidate is ahead of the first runner-up, indicating that  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-343: Why is there a supplementary election in my area?
+
+**Answer:** A supplementary election is fixed for polling units where the election was cancelled for over-voting, where INEC could not deploy because of logistics, or where the BVAS stopped working with no replacement by 2:30pm. Returns for the constituency wait for those polls unless the margin of lead makes them unnecessary.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 61; Clause 68(i), (iv)
+
+> another date shall be fixed for supplementary election in the affected Polling  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 21 (OCR text: confirm against the PDF)
+
+> Where the Commission is unable to deploy to Polling Units because of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> logistic challenges, a date for a supplementary election shall be  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> 2:30 pm or any extended period for voting approved by the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> Commission, a time for a supplementary election shall be announced.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-344: What happens if people block INEC materials?
+
+**Answer:** Where people wilfully obstruct the distribution of election materials or resist the use of the BVAS or another INEC device, the affected polling units are credited with zero votes and do not count when applying the Margin of Lead Principle.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 68(ii)
+
+> Where there is willful obstruction or resistance to the distribution of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> Polling Units shall be credited with zero votes at the polling unit or  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> during collation and shall not count in the application of the Margin of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-345: What if result sheets are snatched?
+
+**Answer:** If violence disrupts many polling units before results are announced, INEC may fix a fresh date for them. If result sheets are destroyed or snatched, results are regenerated from transmitted results, the IReV portal or duplicate copies, with the Resident Electoral Commissioner's approval. If materials remain after a disruption, the election continues with them.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 68(v)-(viii)
+
+> a fresh date for election in the affected Polling  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> regenerate the affected results from electronically  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> replacement result sheets with the approval of the Resident Electoral  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> Where balloting materials are still available or remaining after  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-346: What happens when voting is postponed in some polling units?
+
+**Answer:** If voting is postponed in some polling units because of a breach of the peace, a disaster, or a faulty BVAS that was not replaced, no return is made until they vote, unless the PVCs collected there are fewer than the leading candidate's margin. After a BVAS failure, a new election is scheduled within 24 hours.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 63; Clause 65
+
+> Where an election is postponed as a result of serious breach of the peace or  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> a new election shall be scheduled within 24 hours and a return for the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+> postponementis less than the margin by which the leading candidate is ahead  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 22 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-347: Is the FCT counted as a state in the presidential election?
+
+**Answer:** For the presidential election, the FCT is regarded as a state when counting the one-quarter of votes needed in at least two-thirds of the states. If a presidential election is uncontested, INEC follows section 133 of the Constitution.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 69(iii); Clause 73
+
+> Territory (FCT) shall be regarded as a State in line with section 134 and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> Not less than one-quarter of the votes cast at the election in at least  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> two-thirds of all the States in the Federation and the Federal Capital  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> Where a Presidential election is uncontested, the Commission shall follow the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 24 (OCR text: confirm against the PDF)
+
+> procedure outlined in Section 133 of the Constitution of the Federal Republic of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 24 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-348: What is a presidential run-off?
+
+**Answer:** If two or more presidential candidates tie with the highest votes, none is returned and a fresh election is held for them. If no candidate meets the majority and the two-thirds spread, INEC organises a run-off within 21 days, decided by a simple majority.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 70; Clause 71
+
+> Where two or more candidates poll equal number of votes, being the highest in  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> the Electoral two-thirds, as provided in these Regulations and Guidelines, a  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> Presidential election shall not return any of the candidates and a fresh election  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> run-off election shall be organized by the Commission within 21 days where a  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+> simple majority decides the winner in line with the provisions of Section 134 (2)  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 23 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-349: Can party agents object at the collation centre?
+
+**Answer:** Polling agents may comment or object at collation, and the collation or returning officer rules on the merit, but no objection may disrupt collation. The officer can have security remove anyone acting disruptively; they may be readmitted on assurance of good behaviour.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 98; Clause 101
+
+> The Collation Officer or Returning Officer shall rule on the merit of the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 33 (OCR text: confirm against the PDF)
+
+> comment or objection, provided that no comment or objection shall be allowed  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 33 (OCR text: confirm against the PDF)
+
+> Officials to remove any person from the Collation Centre who, in his/her  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 33 (OCR text: confirm against the PDF)
+
+> readmitted, with the approval of the Collation or Returning Officer upon  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 33 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-350: Can INEC withhold a certificate of return?
+
+**Answer:** If a declaration may have been made involuntarily or against the law, INEC withholds the result and certificate of return. Only the returning officer or the state's Resident Electoral Commissioner can report it, within 48 hours. The Chairman convenes the Commission within 24 hours, and an Election Review Committee has four days to investigate.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clauses 102-105
+
+> the Commission shall withhold the publication of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 33 (OCR text: confirm against the PDF)
+
+> b. Made within 48 hours after declaration/return.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 34 (OCR text: confirm against the PDF)
+
+> Commission shall within 24 hours of receiving the report, convene an  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 34 (OCR text: confirm against the PDF)
+
+> Give the Committee a maximum of four days to complete the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 34 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-351: What does Under Review mean on INEC results?
+
+**Answer:** The Election Review Committee may recommend rerunning the whole election, holding a supplementary election in some polling units, altering the declaration, or no further action. While a review is ongoing, INEC marks the constituency "Under Review" when publishing results.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clauses 108-109, 111(c)
+
+> to the Commission, which may include whether to rerun the election in  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+> its entirety, conduct supplementary election in some parts of the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+> necessary to publish the result of the election, the Commission shall indicate  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+> against that constituency “Under Review’.  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 35 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-354: What is IReV?
+
+**Answer:** The IReV Portal is the INEC Result Viewing Portal, or another platform INEC designates, for uploading, transmitting, viewing and verifying polling unit election results.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 115
+
+> “IReV Portal” means the INEC Result Viewing Portal or any electronic result  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
+
+> viewing platform designated by the Commission for the upload, transmission,  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -673,17 +3232,6 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 [ ] OK  [ ] Fix  [ ] Drop
 
-### C-177: Is it legal to campaign based on religion?
-
-**Answer:** Campaigning or broadcasting based on religious, tribal or sectional reasons to promote or oppose a party or candidate is an offence under the Electoral Act.
-
-**Source:** Electoral Act, 2026, s.101
-
-> engages in campaigning or broadcasting based on religious, tribal, or sectional reason for the purpose of promoting or opposing a particular political party or the election of a particular candidate  
-> — Electoral Act, 2026, PDF page 45
-
-[ ] OK  [ ] Fix  [ ] Drop
-
 ### C-179: Can a party member be a polling official?
 
 **Answer:** INEC must not appoint anyone who is a member of a political party, or who has openly supported any candidate, as an election or registration officer.
@@ -728,6 +3276,403 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 > Provided that the Commission shall only request for the deployment of the Nigerian Armed Forces for the purpose of securing the distribution and delivery of election materials and protection of election officials.  
 > — Electoral Act, 2026, PDF page 18
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-195: Can a party member work for INEC?
+
+**Answer:** A party member who hides their membership of, or connection to, a political party to get any job with INEC commits an offence: a fine of ₦5,000,000 or imprisonment of not more than two years, or both.
+
+**Source:** Electoral Act, 2026, s.8(5)
+
+> Any person who, being a member of a political party, misrepresents himself by  
+> — Electoral Act, 2026, PDF page 10
+
+> not disclosing his membership, affiliation, or connection to any political party in  
+> — Electoral Act, 2026, PDF page 10
+
+> order to secure an appointment with the Commission in any capacity, commits an  
+> — Electoral Act, 2026, PDF page 10
+
+> offence and is liable on conviction, to a fine of ₦5,000,000 or imprisonment for  
+> — Electoral Act, 2026, PDF page 10
+
+> a term not more than two years or both.  
+> — Electoral Act, 2026, PDF page 10
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-208: Is it an offence to register someone with a fake name?
+
+**Answer:** Registration fraud is an offence: signing a registration form in another person's name (living, dead or fictitious), passing on an untrue declaration, getting someone registered who should not be, or registering a fictitious person. The penalty is a fine of not more than ₦100,000 or not more than one year's imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.23(1)
+
+> in the name of any other person, whether living, dead or fictitious,  
+> — Electoral Act, 2026, PDF page 16
+
+> procures the registration of a fictitious person,  
+> — Electoral Act, 2026, PDF page 16
+
+> ₦100,000 or imprisonment for a term not more than one year or both.  
+> — Electoral Act, 2026, PDF page 16
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-269: Can the police stop a political rally?
+
+**Answer:** The Commissioner of Police in each state and the FCT must provide adequate security for peaceful political rallies and processions, and the police role is limited to that. No registered party, aspirant or candidate may be prevented from holding rallies; the police resolve clashes of time and venue.
+
+**Source:** Electoral Act, 2026, s.95(1), (3)-(4)
+
+> Capital Territory, Abuja, shall provide adequate security for proper and  
+> — Electoral Act, 2026, PDF page 41
+
+> shall be limited to the provision of adequate security  
+> — Electoral Act, 2026, PDF page 42
+
+> A registered political party in Nigeria, its aspirant or candidate shall not be  
+> — Electoral Act, 2026, PDF page 42
+
+> resolve any conflict of time and venue between and amongst parties where such  
+> — Electoral Act, 2026, PDF page 42
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-270: Can politicians campaign in churches or mosques?
+
+**Answer:** Campaigns must not use abusive language likely to injure religious, ethnic, tribal or sectional feelings, or language designed to provoke violence. Places of worship, police stations and public offices must not be used for campaigns, rallies or processions, or to promote or attack parties or candidates.
+
+**Source:** Electoral Act, 2026, s.96(1)-(3)
+
+> A political campaign or slogan shall not be tainted with abusive language directly  
+> — Electoral Act, 2026, PDF page 42
+
+> designed or likely to provoke violent reaction or emotions shall not be employed  
+> — Electoral Act, 2026, PDF page 42
+
+> Places designated for religious worship, police stations, and public offices shall  
+> — Electoral Act, 2026, PDF page 42
+
+> for political campaigns, rallies and processions; or  
+> — Electoral Act, 2026, PDF page 42
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-271: Can politicians use thugs?
+
+**Answer:** Parties, aspirants and candidates must not use masquerades in campaigns, train or equip groups to use force, or keep armed private security or vanguards. The penalty is up to ₦5,000,000 or 12 months for an aspirant or candidate, and ₦10,000,000 for a party, then ₦5,000,000 for later offences.
+
+**Source:** Electoral Act, 2026, s.96(4)-(7)
+
+> Masquerades shall not be employed or used by any political party, aspirant or  
+> — Electoral Act, 2026, PDF page 42
+
+> A political party, aspirant or candidate shall not keep or use armed private security  
+> — Electoral Act, 2026, PDF page 43
+
+> ₦5,000,000 or imprisonment for a term of 12 months; and  
+> — Electoral Act, 2026, PDF page 43
+
+> in the case of a political party, to a fine of ₦10,000,000 in the first  
+> — Electoral Act, 2026, PDF page 43
+
+> instance, and ₦5,000,000 for any subsequent offence.  
+> — Electoral Act, 2026, PDF page 43
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-272: Someone threatened me to support a candidate
+
+**Answer:** Nobody may threaten anyone with force or violence during a campaign to make them support or not support a party or candidate. The penalty is up to ₦5,000,000 or 12 months for a person, and ₦10,000,000 for a party, then ₦2,000,000 for later offences.
+
+**Source:** Electoral Act, 2026, s.97
+
+> indirectly threaten any person with the use of force or violence during any  
+> — Electoral Act, 2026, PDF page 43
+
+> a maximum fine of ₦5,000,000 or imprisonment for a term of 12  
+> — Electoral Act, 2026, PDF page 43
+
+> in the case of a political party, to a fine of ₦10,000,000 in the first  
+> — Electoral Act, 2026, PDF page 43
+
+> instance, and ₦2,000,000 for any subsequent offence.  
+> — Electoral Act, 2026, PDF page 43
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-285: Someone is pretending to be a registration officer
+
+**Answer:** It is an offence to destroy or alter registration notices or documents, obstruct a registration or revision officer, or wear a registration officer's identification without authority. The penalty is a fine of up to ₦5,000,000 or 12 months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.118(a), (e)-(f)
+
+> without authority, destroys, mutilates, defaces or remove or makes any  
+> — Electoral Act, 2026, PDF page 54
+
+> impedes or obstructs a registration officer or a Revision Officer in the  
+> — Electoral Act, 2026, PDF page 55
+
+> without proper authority, wears the identification of a registration  
+> — Electoral Act, 2026, PDF page 55
+
+> ₦5,000,000 or to imprisonment for a term of 12 months or both.  
+> — Electoral Act, 2026, PDF page 55
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-286: What is the penalty for forging result sheets?
+
+**Answer:** Forging or destroying nomination papers, ballot papers, result forms or certificates of return, putting unauthorised papers in a ballot box, removing ballot papers from a polling station, or interfering with a ballot box are offences, punishable by up to two years' imprisonment.
+
+**Source:** Electoral Act, 2026, s.119(1)
+
+> forges any nomination paper or result form,  
+> — Electoral Act, 2026, PDF page 55
+
+> willfully places in any ballot box any unauthorised paper or result  
+> — Electoral Act, 2026, PDF page 56
+
+> willfully removes from a polling station any ballot paper or result form  
+> — Electoral Act, 2026, PDF page 56
+
+> commits an offence and is liable on conviction to a maximum term of  
+> — Electoral Act, 2026, PDF page 56
+
+> imprisonment for two years.  
+> — Electoral Act, 2026, PDF page 56
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-287: Is it a crime to print ballot papers?
+
+**Answer:** Printing ballot papers or result forms without authority, printing more than INEC authorised, holding ballot papers when not voting before the election ends, or making or supplying rigged ballot boxes or devices is punishable by a fine of up to ₦75,000,000 or not less than 10 years' imprisonment, or both. An attempt is punished the same way.
+
+**Source:** Electoral Act, 2026, s.119(2)-(3)
+
+> without proper authority prints a ballot paper or what purports to be  
+> — Electoral Act, 2026, PDF page 56
+
+> without authority, is found in possession of a ballot paper or result  
+> — Electoral Act, 2026, PDF page 56
+
+> ₦75,000,000 or imprisonment for a term not less than 10 years or  
+> — Electoral Act, 2026, PDF page 56
+
+> An attempt to commit any offence under this section shall be punishable in the  
+> — Electoral Act, 2026, PDF page 57
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-288: Is it an offence to bring underage children to vote?
+
+**Answer:** It is an offence to apply for a ballot paper or registration in another person's name, living, dead or fictitious, to vote knowing you are not qualified, or to get someone to vote knowing they are not qualified. The penalty is a fine of up to ₦2,000,000 or 12 months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.123(1)
+
+> applies for a ballot paper in the name of some other person, whether  
+> — Electoral Act, 2026, PDF page 58
+
+> votes or attempts to vote at an election knowing that he or she is not  
+> — Electoral Act, 2026, PDF page 58
+
+> induces or procures any other person to vote at an election knowing  
+> — Electoral Act, 2026, PDF page 58
+
+> ₦2,000,000 or imprisonment for a term of 12 months or both.  
+> — Electoral Act, 2026, PDF page 57
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-289: What if election officials don't show up?
+
+**Answer:** An election officer who breaches their official duty without lawful excuse, a polling official who fails to report promptly on election day, and a polling agent or party who conspires to falsely declare a result all commit offences, punishable by a fine of up to ₦2,000,000 or 12 months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.124(1)-(3)
+
+> An officer appointed for the purposes of this Act, who without lawful excuse  
+> — Electoral Act, 2026, PDF page 58
+
+> A polling official who fails to report promptly at his or her polling unit on an  
+> — Electoral Act, 2026, PDF page 58
+
+> A polling agent, political party or party agent who conspires to make false  
+> — Electoral Act, 2026, PDF page 58
+
+> conviction to a maximum fine of ₦2,000,000 or imprisonment for a term of 12  
+> — Electoral Act, 2026, PDF page 57
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-291: Is it a crime for politicians to buy votes?
+
+**Answer:** Giving or promising gifts, loans or money to get someone elected or to get anyone's vote, or paying money to be used for bribery, is an offence: a fine of up to ₦2,000,000 or 12 months' imprisonment, or both. Anyone who helps commits the same offence, and a candidate is liable if it was done with their knowledge and consent.
+
+**Source:** Electoral Act, 2026, s.125(1), (5)-(6)
+
+> corruptly makes any gift, loan, offer, promise, procurement  
+> — Electoral Act, 2026, PDF page 59
+
+> ₦2,000,000 or imprisonment for a term of 12 months or both.  
+> — Electoral Act, 2026, PDF page 57
+
+> Any person who conspires, aids or abets any other person to commit any of the  
+> — Electoral Act, 2026, PDF page 60
+
+> a candidate shall be deemed to have committed an  
+> — Electoral Act, 2026, PDF page 60
+
+> offence if it was committed with his or her knowledge and consent.  
+> — Electoral Act, 2026, PDF page 60
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-292: Can I collect money from a politician?
+
+**Answer:** After an election date is announced, giving money to anyone to influence them to vote or not vote, or as a reward for voting, is an offence, and so is a voter accepting money or any inducement. The penalty is a fine of ₦500,000 or 12 months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.131
+
+> of an election has been announced, directly or indirectly gives or  
+> — Electoral Act, 2026, PDF page 62
+
+> being a voter, corruptly accepts or takes money or any other  
+> — Electoral Act, 2026, PDF page 63
+
+> commits an offence and is liable on conviction to a fine of ₦500,000 or  
+> — Electoral Act, 2026, PDF page 62
+
+> imprisonment for a term of 12 months or both.  
+> — Electoral Act, 2026, PDF page 55
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-293: Can officials tell others that I voted?
+
+**Answer:** People at a polling unit must not tell anyone the name or register number of a voter who has or has not voted there, except as the law allows. Nobody may try to find out who you are voting for, or pass on that information. The penalty is a fine of up to ₦100,000 or three months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.126(2)-(4)
+
+> communicate to any person information as to the name or number on the register of any voter who has or has not voted  
+> — Electoral Act, 2026, PDF page 60
+
+> interfere with a voter casting his or her vote, or by any other means  
+> — Electoral Act, 2026, PDF page 60
+
+> ₦100,000 or imprisonment for a term of three months or both.  
+> — Electoral Act, 2026, PDF page 60
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-297: Can anyone stop an aspirant from campaigning?
+
+**Answer:** Preventing a political aspirant from freely using the media or designated vehicles, mobilising support or campaigning is an offence, with a fine of ₦2,000,000 or three years' imprisonment.
+
+**Source:** Electoral Act, 2026, s.132(d)
+
+> prevents any political aspirant from free use of the media, designated  
+> — Electoral Act, 2026, PDF page 63
+
+> commits an offence and is liable on conviction to a fine of ₦2,000,000 or  
+> — Electoral Act, 2026, PDF page 43
+
+> imprisonment for a term of three years.  
+> — Electoral Act, 2026, PDF page 59
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-303: Can a party member be a presiding officer?
+
+**Answer:** An elected office holder or a registered party member cannot be appointed returning officer, electoral officer, presiding officer or poll clerk. An officer appointed to these duties cannot be nominated as a candidate while they hold the appointment.
+
+**Source:** Electoral Act, 2026, s.144
+
+> Any person holding an elective office to which this Act relates or a registered  
+> — Electoral Act, 2026, PDF page 68
+
+> member of a political party shall not be eligible for or be appointed to carry out  
+> — Electoral Act, 2026, PDF page 68
+
+> eligible for nomination as a candidate for election while he or she continues to  
+> — Electoral Act, 2026, PDF page 68
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-304: Who prosecutes electoral offences?
+
+**Answer:** Electoral offences are tried in a Magistrate Court or High Court of the state where they happen, or the FCT, and are prosecuted by INEC's legal officers or lawyers it appoints. INEC considers any tribunal recommendation to prosecute someone for an offence revealed in a petition.
+
+**Source:** Electoral Act, 2026, s.147; s.148
+
+> An offence committed under this Act shall be triable in a Magistrate Court or a  
+> — Electoral Act, 2026, PDF page 69
+
+> A prosecution under this Act shall be undertaken by legal officers of the  
+> — Electoral Act, 2026, PDF page 69
+
+> The Commission shall consider any recommendation made to it by a tribunal with  
+> — Electoral Act, 2026, PDF page 69
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-310: What counts as an offensive weapon at elections?
+
+**Answer:** Under the Act, an offensive weapon includes any firearm, bow and arrow, spear, cutlass, knife, dagger, axe, cudgel, teargas, acid, any inflammable substance that can injure a person, and anything else that can be used as a weapon.
+
+**Source:** Electoral Act, 2026, s.155
+
+> revolver, pistol or any other firearm, bow and arrow, spear, cutlass, knife,  
+> — Electoral Act, 2026, PDF page 73
+
+> dagger, axe, cudgel, or any other thing capable of being used as an offensive  
+> — Electoral Act, 2026, PDF page 73
+
+> weapon or missile, including teargas, acid, and any inflammable substance  
+> — Electoral Act, 2026, PDF page 73
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-313: What oath do INEC officials take?
+
+**Answer:** INEC staff and officials swear or affirm that they will be faithful to Nigeria, discharge their duties under the Constitution, the Electoral Act and INEC's guidelines, and do right to all candidates and parties according to law, without fear or favour, affection or ill-will.
+
+**Source:** Electoral Act, 2026, Second Schedule
+
+> OATH/AFFIRMATION OF NEUTRALITY  
+> — Electoral Act, 2026, PDF page 116
+
+> will be faithful to the Federal Republic of Nigeria  
+> — Electoral Act, 2026, PDF page 116
+
+> do right to all candidates and political parties according to law without fear or favour,  
+> — Electoral Act, 2026, PDF page 116
+
+> affection or ill-will.  
+> — Electoral Act, 2026, PDF page 116
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-358: Do parties need to tell the police before a rally?
+
+**Answer:** Before a rally, a party gives written notice of the venue and time to the state Commissioner of Police and sends INEC its rally schedule at least 10 days ahead. The police resolve clashes of date, venue or time. Nobody at a rally may carry an offensive weapon except authorised security officers, and rallies may not use hate speech.
+
+**Source:** Regulations and Guidelines for Political Parties, 2026, Clauses 30-32
+
+> issue in writing, a notice to the Commissioner of Police of the relevant State  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 19
+
+> at least 10 days to the date of the political rally or procession.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 19
+
+> different political parties, the Nigeria Police Force shall resolve the conflict.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 19
+
+> No person attending a political rally or procession shall be in possession of any offensive weapon  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 19
+
+> shall not involve the use of abusive language or any form of hate speech.  
+> — Regulations and Guidelines for Political Parties, 2026, PDF page 19
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -1116,39 +4061,6 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 [ ] OK  [ ] Fix  [ ] Drop
 
-### C-174: When are general elections held?
-
-**Answer:** Presidential and National Assembly elections hold on the third Saturday of January of a general election year, or as INEC decides. Governorship and State House of Assembly elections hold three weeks later. INEC confirms the actual dates.
-
-**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 2
-
-> Election to the office of President and Vice President as well as National Assembly shall hold on the Third Saturday of January of any General Election year or as may be determined by the Commission, while election to the Office of Governor and Deputy Governor and the State Houses of Assembly shall hold three (3) weeks thereafter.  
-> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 6 (OCR text: confirm against the PDF)
-
-[ ] OK  [ ] Fix  [ ] Drop
-
-### C-175: How early does INEC announce the election date?
-
-**Answer:** INEC must publish a notice stating the date of an election not later than 300 days before election day.
-
-**Source:** Electoral Act, 2026, s.28(1)
-
-> not later than 300 days before the day appointed for holding of an election under this Act, publish a notice in each State of the Federation and the Federal Capital Territory  
-> — Electoral Act, 2026, PDF page 18
-
-[ ] OK  [ ] Fix  [ ] Drop
-
-### C-176: When does campaigning end?
-
-**Answer:** Broadcasting, publishing or circulating material promoting or opposing a party or candidate within 24 hours before polling day, or on polling day, is an offence.
-
-**Source:** Electoral Act, 2026, s.100(1)
-
-> within 24 hours immediately preceding or on polling day commits an offence under this Act.  
-> — Electoral Act, 2026, PDF page 44
-
-[ ] OK  [ ] Fix  [ ] Drop
-
 ### C-184: What happens if there is no BVAS at my polling unit?
 
 **Answer:** If the BVAS or other accreditation device fails at a polling unit and is not replaced, the election there is cancelled, and another is held within 24 hours if INEC is satisfied the result there would substantially affect the overall result.
@@ -1171,5 +4083,492 @@ When a card is OK: set its `status` to `checked`, fill `checked_on` and `reviewe
 
 > The Commission shall publish the list of Polling Units where multiple BVAS will be deployed not later than 14 days before election day  
 > — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-225: How many wards are in a local government?
+
+**Answer:** INEC divides each local government area into not less than 10 and not more than 20 registration areas or electoral wards. It sets up enough polling units in each and allots voters to them.
+
+**Source:** Electoral Act, 2026, s.40
+
+> The Commission shall divide each Local Government Area into registration  
+> — Electoral Act, 2026, PDF page 22
+
+> areas or Electoral Wards not being less than 10 and not more than 20 as the  
+> — Electoral Act, 2026, PDF page 22
+
+> The Commission shall establish adequate number of polling units in each  
+> — Electoral Act, 2026, PDF page 22
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-227: What does the ballot paper look like?
+
+**Answer:** INEC sets the format of ballot papers, which include the symbol of each candidate's political party. Ballot papers are numbered serially, with a different colour for each office being contested.
+
+**Source:** Electoral Act, 2026, s.42(1)-(2)
+
+> The Commission shall prescribe the format of the ballot papers which shall  
+> — Electoral Act, 2026, PDF page 23
+
+> include the symbol adopted by the political party of the candidate and such other  
+> — Electoral Act, 2026, PDF page 23
+
+> The ballot papers shall be numbered serially with differentiating colours for each  
+> — Electoral Act, 2026, PDF page 23
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-230: When does INEC publish polling unit locations?
+
+**Answer:** Not later than 14 days before the election, INEC publishes a notice of the day and hours of the poll, who is entitled to vote, and the location of the polling units.
+
+**Source:** Electoral Act, 2026, s.44
+
+> The Commission shall, not later than 14 days before the day of the election, cause  
+> — Electoral Act, 2026, PDF page 24
+
+> day and hours fixed for the poll;  
+> — Electoral Act, 2026, PDF page 24
+
+> persons entitled to vote; and  
+> — Electoral Act, 2026, PDF page 24
+
+> location of the polling units.  
+> — Electoral Act, 2026, PDF page 24
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-231: Will they show the empty ballot box?
+
+**Answer:** When the poll opens, before accreditation and voting, the Presiding Officer shows the empty ballot box or voting device to everyone lawfully present, then closes and seals it. The box stays in full view until the poll closes.
+
+**Source:** Electoral Act, 2026, s.46
+
+> the Presiding Officer shall open the empty ballot box  
+> — Electoral Act, 2026, PDF page 24
+
+> or present the voting device and show same to such persons as may lawfully be  
+> — Electoral Act, 2026, PDF page 24
+
+> The ballot box shall then be placed in full view of all present and be so maintained  
+> — Electoral Act, 2026, PDF page 24
+
+> until the close of poll.  
+> — Electoral Act, 2026, PDF page 24
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-232: What do I need to vote?
+
+**Answer:** To vote, go to the polling unit in the constituency where you are registered, present yourself to the Presiding Officer for accreditation, and show your permanent voter's card (PVC). The Presiding Officer verifies you with the BVAS or another device INEC prescribes.
+
+**Source:** Electoral Act, 2026, s.47(1)-(2)
+
+> Any person intending to vote in an election shall present himself to a Presiding  
+> — Electoral Act, 2026, PDF page 24
+
+> is registered, and shall provide permanent voters card (PVC).  
+> — Electoral Act, 2026, PDF page 24
+
+> or any other technological device that may be prescribed by the Commission, for  
+> — Electoral Act, 2026, PDF page 24
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-234: Where do I put my ballot paper?
+
+**Answer:** When you get your ballot paper, mark it the way INEC prescribes. All ballots are put in the ballot box in open view of the public.
+
+**Source:** Electoral Act, 2026, s.50(3)-(4)
+
+> A voter on receiving a ballot paper shall mark it in the manner prescribed by the  
+> — Electoral Act, 2026, PDF page 25
+
+> All ballots at an election under this Act at any polling station shall be deposited  
+> — Electoral Act, 2026, PDF page 25
+
+> in the ballot box in the open view of the public.  
+> — Electoral Act, 2026, PDF page 25
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-235: Can I write my name on the ballot paper?
+
+**Answer:** If you write or make any mark on your ballot paper that could identify you, it is rejected. A stain from your inked thumb in the voting compartment does not count as an identifying mark. INEC uses indelible ink for thumb marks.
+
+**Source:** Electoral Act, 2026, s.52
+
+> Where a voter makes any writing or mark on a ballot paper by which he or she  
+> — Electoral Act, 2026, PDF page 25
+
+> may be identified, such ballot paper shall be rejected provided that any print  
+> — Electoral Act, 2026, PDF page 25
+
+> resulting from the staining of the thumb of the voter in the voting compartment  
+> — Electoral Act, 2026, PDF page 25
+
+> The Commission shall use indelible ink for any thumb mark by voters on ballot  
+> — Electoral Act, 2026, PDF page 26
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-236: Can I vote online?
+
+**Answer:** No. You can only vote by personally attending your polling unit or voting centre and voting the way INEC prescribes. Nobody can vote on your behalf.
+
+**Source:** Electoral Act, 2026, s.55
+
+> A voter shall not record his or her vote otherwise than by personally attending at the  
+> — Electoral Act, 2026, PDF page 26
+
+> polling unit or voting centres and recording his or her vote in the manner prescribed  
+> — Electoral Act, 2026, PDF page 26
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-237: What if the Presiding Officer is not at the polling unit?
+
+**Answer:** The Presiding Officer controls who enters the polling unit and keeps order there. If the Presiding Officer is absent, the poll clerk exercises all their powers at that polling unit.
+
+**Source:** Electoral Act, 2026, s.58(1), (5)
+
+> The Presiding Officer shall regulate the admission of voters to the polling unit  
+> — Electoral Act, 2026, PDF page 27
+
+> In the absence of the Presiding Officer, the poll clerk shall enjoy and exercise all  
+> — Electoral Act, 2026, PDF page 27
+
+> the powers of the Presiding Officer in respect of a polling unit.  
+> — Electoral Act, 2026, PDF page 27
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-251: Why do they record serial numbers of ballot papers?
+
+**Answer:** An election at a polling unit is invalid if the quantity, serial numbers and other details of the result sheets, ballot papers and other sensitive materials were not first recorded on INEC's forms. A Presiding Officer who knowingly announces or signs such a result faces a fine of ₦10,000,000 or at least one year's imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.73(2)-(3)
+
+> An election conducted at a polling unit without the prior recording in the forms  
+> — Electoral Act, 2026, PDF page 31
+
+> prescribed by the Commission of the quantity, serial numbers and other  
+> — Electoral Act, 2026, PDF page 31
+
+> made available by the Commission for the conduct of the election shall be  
+> — Electoral Act, 2026, PDF page 32
+
+> fine of ₦10,000,000 or imprisonment for a term of at least one year or both.  
+> — Electoral Act, 2026, PDF page 32
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-295: Can I vote where I'm not registered?
+
+**Answer:** Knowingly voting, or trying to vote, in a constituency where your name is not on the register of voters is an offence, with a fine of up to ₦200,000 or six months' imprisonment, or both.
+
+**Source:** Electoral Act, 2026, s.128(1)
+
+> Any person who knowingly votes or attempts to vote in a constituency in  
+> — Electoral Act, 2026, PDF page 61
+
+> respect of which his or her name is not on the register of voters commits an  
+> — Electoral Act, 2026, PDF page 61
+
+> offence and is liable on conviction to a maximum fine of ₦200,000 or  
+> — Electoral Act, 2026, PDF page 61
+
+> imprisonment for a term of six months or both.  
+> — Electoral Act, 2026, PDF page 15
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-296: Can I wear party clothes to vote?
+
+**Answer:** On election day, within 300 metres of a polling unit, nobody may wear intimidating dress, show party symbols or cards, or use a vehicle with party colours. Near a polling unit or collation centre, nobody may carry party badges, posters, banners or flags, or use a megaphone without authority. Penalty: ₦500,000 or 12 months.
+
+**Source:** Electoral Act, 2026, s.130(1)(f)-(h), (2)-(3)
+
+> within a distance of 300 metres of a polling unit on the date on which an election  
+> — Electoral Act, 2026, PDF page 61
+
+> exhibit, wear or tender any notice, symbol, photograph or party card  
+> — Electoral Act, 2026, PDF page 62
+
+> use any vehicle bearing the colour or symbol of a political party by  
+> — Electoral Act, 2026, PDF page 62
+
+> wear or carry any badge, poster, banner, flag or symbol relating to a  
+> — Electoral Act, 2026, PDF page 62
+
+> offence and is liable on conviction to a fine of ₦500,000 or imprisonment for  
+> — Electoral Act, 2026, PDF page 62
+
+> a term of 12 months for every such offence.  
+> — Electoral Act, 2026, PDF page 62
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-307: What is a polling unit?
+
+**Answer:** A polling unit is the place, enclosure, booth, shade or house where voting takes place. The Presiding Officer is the person INEC puts in charge of the election at a polling unit; a returning officer is in charge of the election in a constituency.
+
+**Source:** Electoral Act, 2026, s.155
+
+> “polling unit” means the place, enclosure, booth, shade or house at which  
+> — Electoral Act, 2026, PDF page 74
+
+> Presiding Officer” means a person appointed by the Commission to be in  
+> — Electoral Act, 2026, PDF page 74
+
+> “returning officer” means a person appointed by the Commission to be in  
+> — Electoral Act, 2026, PDF page 75
+
+> charge of the conduct of election in a constituency  
+> — Electoral Act, 2026, PDF page 75
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-317: What is CAVS?
+
+**Answer:** Voting follows INEC's Continuous Accreditation and Voting System (CAVS), as set out in its Regulations and Guidelines and the Manual for Election Officials: you are accredited and then vote.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 15
+
+> Voting shall be in accordance with the Continuous Accreditation and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 9 (OCR text: confirm against the PDF)
+
+> VotingSystem (CAVS) procedure as specified in these Regulations and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 9 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-318: What are the steps at the polling unit?
+
+**Answer:** At the polling unit, the APO III checks you are at the right polling unit, asks for your PVC and checks your fingernail cuticle to confirm you haven't voted elsewhere. The APO I then finds you on the BVAS, checks your photo, and authenticates your fingerprint or face.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 21(c)-(d)
+
+> Determine that he/she is at the correct Polling Unit. If the APO  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 10 (OCR text: confirm against the PDF)
+
+> Confirm that the voter has not voted anywhere else by  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 10 (OCR text: confirm against the PDF)
+
+> inspecting the cuticle of his/her fingernails, and if satisfied  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 10 (OCR text: confirm against the PDF)
+
+> On appearance of the voter' data on the BVAS the APO | shall  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> Request the Voter to place his/her thumb or any other finger  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-319: Why do they put ink on my finger?
+
+**Answer:** After the BVAS check, the APO II confirms your details in the Register of Voters, ticks your name and applies indelible ink to your finger cuticle where available. The Presiding Officer then stamps, signs and dates the back of your ballot paper, asks you to remove any phone, and directs you to the voting cubicle.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 21(e)-(f)
+
+> Check the Register of Voters to confirm that the voter's details:  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> Apply indelible ink to the cuticle of the finger (where available) to  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> accredited, stamp, sign and write the date of the election on the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> Request the voter to remove any cell phone or photographic  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> Direct the voter to the voting cubicle to mark his/her choice on the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-320: How does the BVAS find my details?
+
+**Answer:** The APO I calls up your record on the BVAS by reading the bar code on the back of your PVC, reading the QR code against your name in the register, entering the last six digits of your Voter Identification Number (VIN), or searching by your surname.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 21(d)(i)
+
+> Call up the Voter's data on the BVAS by reading the bar code on  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> the back of the PVC or reading the QR code against the name of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> the voter in the Register of Voters or entering the last six digits of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> the Voter Identification Number (VIN) of the voter into the BVAS or  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+> searching the BVAS with the surname of the voter;  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 11 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-321: What time do election officials set up?
+
+**Answer:** At 8:00am, or a time INEC sets, the Presiding Officer introduces themselves, checks the materials and invites polling agents to observe them; agents, observers or officials may record this in writing or on video. The quantity and serial numbers of sensitive materials are recorded. Officials, agents, security, observers and media sign an attendance register.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 18; Clause 19(a)-(c)
+
+> At 8:00am or at a time prescribed by the Commission, the Presiding Officer  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 9 (OCR text: confirm against the PDF)
+
+> Agents, accredited observers or officials of the Commission, may  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 9 (OCR text: confirm against the PDF)
+
+> The Presiding Officer shall record the quantity, serial numbers, and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 9 (OCR text: confirm against the PDF)
+
+> Attendance Register in Polling Unit (PU) booklet will be signed by the following  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 9 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-322: Is BVAS compulsory?
+
+**Answer:** Using the BVAS, or another device INEC approves, to verify voters is mandatory. A poll official who fails to verify voters the way INEC prescribes is guilty of dereliction of duty and liable to prosecution.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 20
+
+> Voters by the use of the Bimodal Voter Accreditation System (BVAS) or any  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 9 (OCR text: confirm against the PDF)
+
+> Any poll official who fails to verify voters in the manner prescribed by  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 10 (OCR text: confirm against the PDF)
+
+> the Commission shall be deemed to be guilty of dereliction of duty and  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 10 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-324: What does FA mean on the register?
+
+**Answer:** If the BVAS cannot match you after three trials, the APO I advises you to notify INEC through the Resident Electoral Commissioner, politely asks you to leave the polling unit, and ticks the box marked FA (Failed Accreditation) against your name in the register.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 22
+
+> BVAS after three trials, the voter shall not be allowed to vote. In that case, the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+> (through the Resident Electoral Commissioner) of his/her failure to  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+> Tick the appropriate box against the voter's name labelled FA (denoting  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-325: Which BVAS do I go to?
+
+**Answer:** A polling unit with several BVAS still has one Presiding Officer. INEC displays the list of voters assigned to each BVAS at the polling unit on election day. At the end, the Presiding Officer adds up the accredited voters from all the BVAS on a single result sheet (Form EC8A), which is transmitted to the IReV portal.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 23
+
+> The Commission shall display the list of the register of voters as  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+> There shall be one Presiding Officer for the Polling Unit notwithstanding  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+> Add all the number of accredited voters in all the deployed  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+> There shall be only one result sheet (Form EC8A series) for the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 12 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-326: What happens to the data if the BVAS is replaced?
+
+**Answer:** If the BVAS keeps malfunctioning, the Presiding Officer informs the supervisors and electoral officer, tells voters and polling agents, and suspends accreditation and voting until a new BVAS arrives. When a BVAS is replaced mid-election, the verified voters' data in the faulty BVAS is merged with the replacement.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 26(a), (c)
+
+> Immediately inform Supervisory Presiding Officer (SPO), RATECH,  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 13 (OCR text: confirm against the PDF)
+
+> (ii) Inform the voter and Polling agents of the situation  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 13 (OCR text: confirm against the PDF)
+
+> Where a BVAS is replaced in the middle of an election, the data of  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 13 (OCR text: confirm against the PDF)
+
+> verified voters in the faulty BVAS shall be merged with data in the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 13 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-328: Where should the ballot box be placed?
+
+**Answer:** The Presiding Officer places the ballot boxes not more than two metres from the voting cubicle, towards the Presiding Officer and away from the polling agents.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 35
+
+> Presiding Officers shall place the ballot boxes not more than two meters away  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 14 (OCR text: confirm against the PDF)
+
+> from the voting cubicle, in the direction of the Presiding Officers and away from  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 14 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-355: What is BVAS?
+
+**Answer:** The BVAS (Bimodal Voter Accreditation System) is the electronic device INEC uses to accredit and authenticate voters by fingerprint and facial recognition. RATECHs are registration area technical staff who support election technology and devices.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 115
+
+> “Bimodal Voter Accreditation System (BVAS)” means the electronic  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 36 (OCR text: confirm against the PDF)
+
+> authentication of voters through fingerprint and facial recognition technology  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 36 (OCR text: confirm against the PDF)
+
+> “RATECHS” means Registration Area Technical Support Staff appointed or  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 38 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-357: What does accreditation mean?
+
+**Answer:** Accreditation is the process of verifying a voter's identity and eligibility at the polling unit with the BVAS, or another INEC device, before they are allowed to vote. Failed Accreditation (FA) means the BVAS could not authenticate the voter after the prescribed steps.
+
+**Source:** Regulations and Guidelines for the Conduct of Elections, 2026, Clause 115
+
+> “Accreditation” means the process of verifying and authenticating the  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 36 (OCR text: confirm against the PDF)
+
+> “Failed Accreditation (FA)” means the inability of a voter to be successfully  
+> — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-369: Is the BVAS tested before elections?
+
+**Answer:** Under INEC's election technology policy (PETAD), election technologies must meet high security standards, be simple and widely accessible to citizens, and be tested in real electoral environments before deployment. INEC owns the systems, including their source code.
+
+**Source:** Policy on Election Technology Acquisition and Deployment (PETAD), 2025, Principles; Requirements H
+
+> The security of systems and users shall conform to the highest national and global standards of digital security.  
+> — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 2
+
+> shall be simple, nondiscriminatory and widely accessible  
+> — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 3
+
+> Technologies shall be tested in real electoral environments before deployment.  
+> — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 5
+
+> Full legal ownership of all technology, including source codes  
+> — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 4
 
 [ ] OK  [ ] Fix  [ ] Drop

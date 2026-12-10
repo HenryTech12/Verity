@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_drafted_cards_match_their_passages():
     problems, located = check()
     assert problems == []
-    assert len(located) >= 80
+    assert len(located) >= 260
 
 
 def test_no_card_is_live_without_a_review():
