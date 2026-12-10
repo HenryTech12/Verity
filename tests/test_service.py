@@ -210,7 +210,7 @@ def test_health(verity, audio_dir):
     assert h == {
         "status": "ok", "version": "0.1.0", "cards_live": 6, "audio_missing": 12,
         "languages": ["en", "pcm"], "include_drafts": True,
-        "models": {"language_detector": False, "rumour_sorter": False},
+        "models": {"language_detector": False, "rumour_sorter": False, "image_reader": None},
         "router": {"mode": "off", "model": None, "last_error_code": None},
         "claims": {"threshold": None, "in_use": False, "statements_live": {}, "factchecks_live": {},
                    "expiring_soon": [], "audio_missing": []},

@@ -22,8 +22,9 @@ from datetime import datetime, timezone
 
 from channels.meta import RATE_LIMIT_CODES, GraphError, verify_signature
 from engine.cards import CANT_CONFIRM
+from engine.ocr import MAX_BYTES as OCR_MAX_BYTES, OcrError
 from engine.reply import card_reply, render, source_line
-from engine.service import InputError
+from engine.service import MAX_CHARS, InputError
 from engine.system_lines import line
 
 ANSWERED, SKIPPED, FAILED = "answered", "skipped", "failed"
@@ -254,7 +255,7 @@ class InstagramHandler:
             return seen[0]
         try:
             text = (self.client.mentioned_comment_text(comment_id) if comment_id
-                    else self.client.mentioned_caption_text(media_id))
+                    else self._caption_and_image_text(media_id))
         except GraphError as exc:
             if is_rate_limit(exc):
                 raise RateLimited() from exc
@@ -265,6 +266,26 @@ class InstagramHandler:
             item_id, text, forwarded=True,
             post=lambda msg: self.client.reply_to_mention(media_id, comment_id, msg),
         )
+
+    def _caption_and_image_text(self, media_id: str) -> str:
+        """The caption, plus the text in the post's image when image reading is on."""
+        if not self.verity.images_enabled():
+            return self.client.mentioned_caption_text(media_id)
+        media = self.client.mentioned_media(media_id)
+        caption = media.get("caption") or ""
+        if media.get("media_type") != "IMAGE" or not media.get("media_url"):
+            return caption
+        data = None
+        try:
+            data, mime = self.client.download_image(media["media_url"], OCR_MAX_BYTES)
+            read = self.verity.image_text(data, mime)
+        except (GraphError, OcrError) as exc:
+            # The caption alone is still worth answering.
+            print(f"instagram: image not read: {type(exc).__name__}", file=sys.stderr)
+            return caption
+        finally:
+            data = None  # drop the image straight away
+        return " ".join(part for part in (caption.strip(), read) if part)[:MAX_CHARS]
 
     def handle_comment_change(self, value: dict) -> str | None:
         """A `comments` webhook. Unified Login and Facebook Login send {comment_id,

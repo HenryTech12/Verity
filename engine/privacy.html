@@ -30,13 +30,14 @@ Verity picks the stored answer that matches your question. Verity is an independ
 voter-information service, <strong>not INEC</strong>: it answers from INEC's official documents, and it is
 nonpartisan.</p>
 
-<p>The short version: <strong>Verity does not keep your messages, voice notes, phone number,
+<p>The short version: <strong>Verity does not keep your messages, voice notes, pictures, phone number,
 WhatsApp ID, Instagram ID or username.</strong></p>
 
 <h2 id="what-we-receive">What Verity receives</h2>
 <ul>
-  <li><strong>WhatsApp:</strong> the messages and voice notes you send to Verity's number, and the
-    WhatsApp ID Meta sends with them, so the reply reaches you.</li>
+  <li><strong>WhatsApp:</strong> the messages, voice notes and pictures (such as screenshots or
+    posters) you send to Verity's number, and the WhatsApp ID Meta sends with them, so the reply
+    reaches you.</li>
   <li><strong>Instagram:</strong> comments on Verity's posts and posts that mention Verity, with
     the comment and post IDs.</li>
   <li><strong>Phone:</strong> the text of what you say, as recognised by Twilio's speech
@@ -44,11 +45,15 @@ WhatsApp ID, Instagram ID or username.</strong></p>
   <li><strong>Web:</strong> the question you type or record.</li>
 </ul>
 <p>This is used for one thing: to choose the matching answer and send it back to you.</p>
+<p><strong>Pictures:</strong> Verity reads the words in a picture on its own server and looks
+them up like a forwarded message: what INEC or a fact-checker has published about it, or "we
+can't confirm this yet". The picture is not sent to any other service, and it is deleted from
+memory as soon as the words are read. Verity does not judge whether a picture is real.</p>
 
 <h2 id="what-we-keep">What Verity keeps</h2>
 <ul>
-  <li><strong>Never stored:</strong> message text, transcripts, audio, phone numbers, WhatsApp IDs,
-    Instagram user IDs and usernames. None of these are written to logs, files or a database.</li>
+  <li><strong>Never stored:</strong> message text, transcripts, audio, pictures and the text read
+    from them, phone numbers, WhatsApp IDs, Instagram user IDs and usernames. None of these are written to logs, files or a database.</li>
   <li><strong>Held in memory for a short time only (WhatsApp):</strong> while Verity asks which
     language you want, your question waits for up to 10 minutes; your language choice is
     remembered for up to 30 minutes; and your WhatsApp ID is used to limit how many messages

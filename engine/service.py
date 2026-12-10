@@ -18,7 +18,7 @@ from engine.factchecks import FACTCHECK, STATEMENT, ClaimMatch, FactCheckMatcher
 from engine.reply import (Reply, audio_path_for, card_reply, decide, factcheck_reply, statement_reply,
                           system_reply)
 from engine.system_lines import language_options, language_question, line, small_talk, wants_human
-from engine import speech
+from engine import ocr, speech
 from engine import langid, triage
 from engine.partisan import is_partisan
 from engine.langid import LanguageDetector, load_detector
@@ -454,6 +454,69 @@ class Verity:
         self._log(channel, reply.lang, reply, t0, turn=turn)
         return reply, text
 
+    def ask_image(
+        self,
+        image: bytes,
+        mime_type: str | None,
+        channel: str = "web",
+        caption: str = "",
+        lang: str | None = None,
+        lang_hint: str | None = None,
+    ) -> tuple[Reply, str]:
+        """Answer a screenshot, poster or forwarded image. Returns (reply, text read); the
+        text is never logged.
+
+        The text in the image (plus any caption) is handled like a forwarded message: an
+        INEC statement or published fact-check that matches it, else "we can't confirm
+        this yet". Verity never judges the image itself. It never asks "English or
+        Pidgin?" for an image: unsure means the language chosen earlier, else English.
+        """
+        t0 = time.monotonic()
+        if lang is not None and lang not in LANGS:
+            self._log(channel, lang, None, t0, error="invalid_input")
+            raise InputError("invalid_input", f"unknown language {lang!r}")
+        try:
+            lines = ocr.read_lines(image, mime_type, self.settings)
+        except ocr.OcrError as exc:
+            self._log(channel, lang, None, t0, error=exc.code)
+            raise
+        caption = (caption or "").strip()
+        text = " ".join(part for part in [caption, *lines] if part)[:MAX_CHARS]
+        live = self.live_languages()
+        if lang is None:
+            chosen = self.detect_language(text, lang_hint) if text else None
+            if chosen in (None, "ask") or chosen not in live:
+                chosen = lang_hint if lang_hint in live else ("en" if "en" in live else None)
+            lang = chosen
+        turn = _Turn(self, text) if text else None
+        # A screenshot carries other text too (a page name, "share this", the time), which
+        # can keep the whole from matching. So the caption, each line and each run of a few
+        # lines are also tried against INEC statements and fact-checks; the best that passes
+        # the same coverage check and FACTCHECK_THRESHOLD wins.
+        found = None
+        for part in [caption, *ocr.segments(lines)] if text else []:
+            claim = self._claim_reply(part[:MAX_CHARS], lang, None) if part else None
+            if claim is not None and (found is None or (claim.score or 0) > (found.score or 0)):
+                found = claim
+        if found is not None:
+            reply = found
+        elif text:
+            reply = self._answer(text, lang, None, channel, True, turn)
+        else:
+            # Nothing readable: no claim to look up, so "we can't confirm this yet".
+            reply = self._event_claim("", lang, None, lang, True)
+        if turn is not None:
+            reply.router = turn.status
+        self._log(channel, reply.lang, reply, t0, turn=turn, error=None if text else "no_text")
+        return reply, text
+
+    def image_text(self, image: bytes, mime_type: str | None) -> str:
+        """Only the text read from an image (for Instagram, which answers it as a forward)."""
+        return ocr.read_text(image, mime_type, self.settings)
+
+    def images_enabled(self) -> bool:
+        return ocr.enabled(self.settings)
+
     # -- helpers ---------------------------------------------------------------
 
     def audio_file(self, card_id: str, lang: str) -> Path | None:
@@ -487,6 +550,7 @@ class Verity:
             "models": {
                 "language_detector": self.detector is not None,
                 "rumour_sorter": self.sorter is not None,
+                "image_reader": self.settings.ocr_provider if self.images_enabled() else None,
             },
             "router": {
                 "mode": self.settings.router,

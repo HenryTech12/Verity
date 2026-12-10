@@ -17,6 +17,8 @@ flowchart LR
   WA --> S
   API --> S
   WA -. voice note .-> STT[Speech-to-text<br/>Deepgram or YarnGPT]
+  WA -. picture .-> OCR[Picture reading<br/>RapidOCR, on this server]
+  OCR --> S
   API -. audio .-> STT
   STT --> S
   S --> LID[Language detector<br/>models/langid.joblib]
@@ -46,6 +48,7 @@ flowchart LR
 | `engine/system_lines.py` | Every non-card line, in English and Pidgin | Python | Henry (Pidgin review: [TO FILL]) |
 | `engine/service.py` | The pipeline every channel calls | Python | Henry |
 | `engine/speech.py` | ffmpeg conversion, limits, speech provider registry | ffmpeg, httpx | Henry; provider choice Muiz |
+| `engine/ocr.py` | Picture reading: checks, shrinks, reads lines (RapidOCR) | rapidocr, onnxruntime, Pillow | Henry |
 | `engine/yarngpt.py` | YarnGPT transcription and voices | httpx | Henry |
 | `engine/log.py` | Request log without personal data | SQLite | Henry |
 | `engine/api.py` | HTTP API, webhooks, static web page | FastAPI | Henry |
@@ -58,7 +61,12 @@ flowchart LR
 
 ## 3. Data flow
 
-1. **Input:** typed text (web, WhatsApp), a voice note (WhatsApp, web) or speech on a call.
+1. **Input:** typed text (web, WhatsApp), a voice note (WhatsApp, web), a picture (WhatsApp,
+   an Instagram post that tags Verity, web) or speech on a call. A picture's text is read on
+   this server (`engine/ocr.py`) and then handled as a forwarded message: each line and each
+   run of up to 3 lines is tried against INEC statements and fact-checks, then the whole text
+   goes the forwarded way (C-002 or C-000 when nothing matches). Pictures never get the
+   language question.
 2. **Speech:** voice notes are converted in memory to 16 kHz mono WAV (0.3–60 s, 5 MB max)
    and sent to the speech provider. Calls are transcribed by Twilio.
 3. **Language:** chosen by the caller's key press on the phone; otherwise detected by the

@@ -100,6 +100,20 @@ Response `200`: a reply object plus `"transcript"` (returned to the caller, neve
 If the language is unclear, `type` is `language_check` ("English or Pidgin?…"); send the
 question again with `lang`. Errors: 400, 413, 415, 502.
 
+### `POST /v1/ask/image`
+
+Check a screenshot or poster. `multipart/form-data`: `file` (JPEG, PNG or WebP, up to 8 MB),
+optional `channel`, `lang`, `caption` (up to 500 characters). Needs `OCR_PROVIDER`.
+
+The text in the picture (with the caption) is handled like a forwarded message: an INEC
+statement or published fact-check that matches, else "we can't confirm this yet". Never an
+answer card, and never a verdict of Verity's own. The language is never asked: unsure means
+English.
+
+Response `200`: a reply object plus `"text_read"` (returned to the caller, never logged).
+Errors: 400, 415 `unsupported_image` (not a readable JPEG, PNG or WebP, or too large),
+502 `image_failed` (picture reading is off, failed or took longer than `OCR_TIMEOUT`).
+
 ### `GET /v1/audio/{card_id}/{lang}`
 
 The card's recorded clip (`audio/ogg`). Only known card IDs and languages are served.
