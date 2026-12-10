@@ -23,16 +23,14 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | `status` | draft, checked, reviewed, live; only live entries are served |
      | `reviewer` | Native-speaker reviewer (required for reviewed or live non-English entries) |
      | `audio_file` | Optional clip path (default `audio/<card_id>.<lang>.ogg`) |
-   - **Counts:** 534 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
-     C-121 to C-369, each in English and Pidgin, all `draft`. C-129, C-133, C-230, C-292 and C-313
-     were merged into other cards on 10 December 2026 because they answered the same question
-     (C-129 became C-101). 260 cards have a drafted English
+   - **Counts:** 544 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
+     C-121 to C-369, each in English and Pidgin, all `draft`. 264 cards have a drafted English
      answer, quoted from the Electoral Act 2026, the 2026 Regulations and Guidelines for the Conduct
      of Elections, the 2026 Regulations and Guidelines for Political Parties, or INEC's 2025 election
-     technology policy (PETAD). The sheet has 1,291 English and 960 Pidgin wordings (questions
-     and paraphrases); no wording appears on two cards. Their passages are in `data/cards/evidence.csv`, checked word for word
+     technology policy (PETAD). Together they have 1,157 English and 850 Pidgin wordings (questions
+     and paraphrases). Their passages are in `data/cards/evidence.csv`, checked word for word
      by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
-     Their Pidgin answers are empty, for a Pidgin speaker to write. C-103, C-113, C-115
+     Their Pidgin answers are empty, for a Pidgin speaker to write. C-101, C-103, C-113, C-115
      and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
      (2006-2023) were not used for answers, since the 2026 texts replace them. **[TO FILL: final counts of live entries per language.]**
      The development set has 6 cards × 2 languages, all marked live for testing.
@@ -162,3 +160,41 @@ cards in `tests/dev_claim_cards.json`.
 8. **Known limitations.** Few published checks cover Nigerian process rumours, and fewer in
    Pidgin; a rumour with no check gets C-002 or C-000. An old statement or check can be matched
    to a new, similar rumour (every reply shows its date, and cards expire).
+
+# Datasheet: language detector training data
+
+1. **Purpose.** Train `models/langid.joblib`, which only decides which language a message is in
+   (English, Pidgin, Yoruba, Hausa, Igbo). It never writes or chooses answer text.
+2. **Sources** (downloaded by `training/download_langid_data.py`, kept in `data/external/`,
+   never committed):
+
+   | Source | Used for | Languages | Licence | Size used |
+   |---|---|---|---|---|
+   | Eng-PidginEdu (`coderGit/Eng_PidginEdu`, plain file `Eng-PidginEdu Dataset.csv`) | training | en, pcm | CC BY 4.0 | 7,443 pairs after cleaning (of a seeded 8,000-pair sample of 26,232) |
+   | Wikipedia (`wikimedia/wikipedia`, 20231101 dumps) | training | yo, ha, ig | CC BY-SA 3.0 / GFDL | yo 3,534, ha 4,331, ig 3,812 sentences after cleaning (of 5,000 each) |
+   | Organisers' FAQ and our cards | training | all five | CC BY 4.0 (ours) | 100 FAQ texts; card questions and paraphrases |
+   | FLORES+ (`openlanguagedata/flores_plus`, gated) | **testing only** | en, yo, ha, ig (no Pidgin) | CC BY-SA 4.0 | 2,009 sentences per language |
+
+3. **FLORES+ terms.** Access was granted after accepting two conditions: not to re-host
+   FLORES+ where crawlers can find it, and to keep its contents out of the training data.
+   Its card also says it "should not be used as training data". So it is stored only in
+   `data/external/flores_test/` (git-ignored), and every training line that matches a FLORES+
+   sentence after normalising is removed before training: 0 matched (9–10 December 2026).
+4. **How Eng-PidginEdu was made** (from its dataset card): Nigerian secondary-school
+   materials, machine-translated with `Davlan/mt5-small-en-pcm`, then corrected by native
+   Nigerian Pidgin speakers. The plain `pcm` column is used, never `pcm_augmented` (which
+   inserts glossary notes into the Pidgin).
+5. **Cleaning** (`training/train_langid.py`). Wikipedia: only full sentences (4+ words,
+   ending in . ! or ?), no link fragments, at most 15% digits, and not mostly common English,
+   Spanish, French or Italian words. Dropped: yo 1,466, ig 1,188, ha 669 lines. Eng-PidginEdu:
+   pairs with a side under 4 words, untranslated pairs, and citation or reference lines are
+   dropped (557 pairs). The rules were chosen after reading misclassified held-out lines,
+   which were mostly mislabelled (English lines, Spanish titles and lists on the Igbo pages);
+   held-out data is development data, and FLORES+ was not used to choose them.
+6. **Known limitations.** Eng-PidginEdu is educational and legal text (lowercase English,
+   long sentences), unlike short WhatsApp messages; some Pidgin rows drop part of the
+   sentence. Wikipedia text is encyclopaedic and partly bot-written. Heavily tone-marked Igbo
+   is sometimes taken for Yoruba. English and Pidgin share most words, so short messages are
+   the weak spot (about 84% each); below `LANG_MIN` Verity asks "English or Pidgin?".
+7. **Personal data.** None: public datasets of published text; no user messages are used.
+

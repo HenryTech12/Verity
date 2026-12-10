@@ -106,9 +106,17 @@ recorded in the README.
 ## 6a. Trained helper models (no generation)
 
 - **Language detector** (`training/train_langid.py` → `models/langid.joblib`): character
-  1–5-gram TF-IDF and logistic regression over English, Pidgin, Yoruba, Hausa and Igbo
-  text (card questions and public datasets listed in `training/download_data.py`). Ships
-  only if held-out accuracy is at least 0.95 on at least 50 held-out examples per language.
+  1–5-gram TF-IDF and logistic regression (balanced class weights) over English, Pidgin,
+  Yoruba, Hausa and Igbo. Training data (`training/download_langid_data.py --all`):
+  Eng-PidginEdu for English and Pidgin (a seeded sample of 8,000 pairs), Wikipedia for
+  Yoruba, Hausa and Igbo (5,000 sentences each), the organisers' FAQ and our cards. Lines
+  that are not real sentences in the labelled language (titles, list items, English or
+  Spanish lines on the Yoruba/Igbo pages, untranslated or citation pairs) are dropped; the
+  rules were chosen from held-out errors, never from FLORES+ or the test set.
+  **FLORES+ is test-only:** its card says it "should not be used as training data", and any
+  training line matching a FLORES+ sentence is dropped (0 found). Sources are split 90/10
+  by group (one article, one sentence pair, one card stay together). Ships only if held-out
+  accuracy is at least 0.95 on at least 50 held-out examples per language.
 - **Rumour sorter** (`training/train_rumour_sorter.py` → `models/rumour_sorter.joblib`):
   word and character TF-IDF with balanced logistic regression, trained on the organisers'
   300 claims relabelled by two people into process question / event claim / off-topic or
