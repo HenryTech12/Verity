@@ -22,6 +22,7 @@ from engine import __version__
 from engine.cards import CardError
 from engine.config import Settings
 from engine.service import InputError, Verity
+from engine.ocr import MAX_BYTES as OCR_MAX_BYTES, OcrError
 from engine.speech import MAX_BYTES, SpeechError
 from engine.system_lines import line
 
@@ -35,9 +36,11 @@ STATUS = {
     "not_found": 404,
     "audio_too_long": 413,
     "unsupported_audio": 415,
+    "unsupported_image": 415,
     "rate_limited": 429,
     "internal": 500,
     "speech_failed": 502,
+    "image_failed": 502,
 }
 
 
@@ -54,7 +57,8 @@ def error_response(code: str, message: str | None = None) -> JSONResponse:
     return JSONResponse(status_code=STATUS.get(code, 500), content={"error": {"code": code, "message": message}})
 
 
-_LINE_CODES = {"invalid_input", "audio_too_long", "unsupported_audio", "speech_failed", "rate_limited", "internal"}
+_LINE_CODES = {"invalid_input", "audio_too_long", "unsupported_audio", "speech_failed", "rate_limited", "internal",
+               "image_failed", "unsupported_image"}
 
 
 class CatchErrors:
@@ -228,6 +232,10 @@ def create_app(
     async def _speech_error(request: Request, exc: SpeechError):
         return error_response(exc.code)
 
+    @app.exception_handler(OcrError)
+    async def _ocr_error(request: Request, exc: OcrError):
+        return error_response(exc.code)
+
     @app.exception_handler(RequestValidationError)
     async def _validation_error(request: Request, exc: RequestValidationError):
         return error_response("invalid_input")
@@ -257,6 +265,23 @@ def create_app(
         )
         del data
         return {**reply.public(), "transcript": transcript}
+
+    @app.post("/v1/ask/image")
+    async def ask_image(
+        file: UploadFile = File(...),
+        channel: Channel = Form("web"),
+        lang: Optional[Lang] = Form(None),
+        caption: str = Form("", max_length=500),
+    ):
+        """A screenshot or poster: the text in it is matched like a forwarded message."""
+        data = await file.read(OCR_MAX_BYTES + 1)
+        if len(data) > OCR_MAX_BYTES:
+            return error_response("unsupported_image")
+        reply, text = await run_in_threadpool(
+            verity.ask_image, data, file.content_type, channel, caption, lang
+        )
+        del data
+        return {**reply.public(), "text_read": text}
 
     @app.get("/v1/audio/{card_id}/{lang}")
     def audio(card_id: str, lang: str):

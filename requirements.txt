@@ -6,4 +6,8 @@ pydantic>=2.7
 python-dotenv>=1.0
 scikit-learn==1.10.0  # pinned: models/langid.joblib is a pickle trained with this version
 numpy>=1.24
+# Picture reading (OCR_PROVIDER=rapidocr). rapidocr 3.10 is the first 3.x release that uses
+# headless OpenCV (no libGL needed on the server); its models are inside the package.
+rapidocr==3.10.1
+onnxruntime>=1.20
 pytest>=8.0

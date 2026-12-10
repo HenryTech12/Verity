@@ -79,6 +79,7 @@ curl -X POST localhost:8000/v1/ask -H 'Content-Type: application/json' \
 curl -X POST localhost:8000/v1/ask -H 'Content-Type: application/json' \
      -d '{"text":"Can I vote without a PVC?","forwarded":true}'
 curl -X POST localhost:8000/v1/ask/audio -F file=@question.ogg -F channel=web
+curl -X POST localhost:8000/v1/ask/image -F file=@screenshot.jpg -F channel=web   # needs OCR_PROVIDER
 ```
 
 API docs: http://localhost:8000/docs. Placeholder web page: http://localhost:8000/web/.
@@ -243,6 +244,7 @@ Check before relying on it: that `en-NG` speech recognition and the `TWILIO_SAY_
 | --- | --- | --- |
 | Card clips | `YARNGPT_API_KEY`, `YARNGPT_VOICE_EN`, `YARNGPT_VOICE_PCM`, `YARNGPT_VOICE_YO` (voice ids from `--list-voices`; they change, so never hardcode one) | Run `python scripts/make_card_audio.py --dry-run` first: it lists what would be made and how many characters, and spends nothing. Then `make audio` makes `audio/<card>.<lang>.ogg` for every usable entry: the card's answer, then "This is from [document]." Each job's ID and Idempotency-Key go in `audio/manifest.json`; the key comes from card ID, language, voice and text, so re-runs skip clips that are up to date and never pay twice, and edited text is remade. Clips recorded by hand (no manifest entry) are kept unless `--force`. `--voice-en`/`--voice-pcm` override the voices. `--prompts` makes the phone prompts in `audio/prompts/`. **Someone who speaks the language must listen to each clip before it goes live.** |
 | Real-time phone voice | `VOICE_PROVIDER=yarngpt` (key: `VOICE_API_KEY`, else `YARNGPT_API_KEY`) | Every line the phone line speaks without a recorded clip (card text and prompts) is voiced by YarnGPT's real-time endpoint, cached in memory, and played with `<Play>`. If YarnGPT fails, Twilio's `<Say>` reads it instead. |
+| Pictures (OCR) | `OCR_PROVIDER=rapidocr`, `OCR_TIMEOUT` (default 20) | Screenshots and posters sent on WhatsApp, or posts that tag Verity on Instagram, are read on this server; no picture leaves it, and neither the picture nor its text is stored or logged. The text is checked like a forwarded message: an INEC statement or fact-check that matches (each line and each run of up to 3 lines is also tried, since a screenshot carries other text), else "we can't confirm this yet". Verity never judges whether a picture is real. Photos with no words can't be checked. Memory: about 120 MB more, loaded with the first picture. Unset: pictures get "I can read text and listen to voice notes". |
 | Speech-to-text | `STT_PROVIDER=yarngpt`, `STT_TIMEOUT` (default 20); key: `STT_API_KEY`, else `YARNGPT_API_KEY` | Voice notes and web audio are uploaded to YarnGPT's transcription job and polled until done (a few seconds). The whole job, upload and retries included, must finish within `STT_TIMEOUT` seconds; otherwise the user gets "Sorry, I couldn't hear that". YarnGPT doesn't report which language was spoken, so the matcher picks the language and Verity never asks "English or Pidgin?". |
 
 Things to know before using it:
@@ -352,7 +354,7 @@ The Fact Check API is used **only to discover links**. Its results live in `data
 
 `scripts/fetch_inec_news.py` collects new INEC press releases into `data/inec_news/` (gitignored) for the team to review. **It does nothing unless `INEC_FETCH_APPROVED=true`**, which the team sets only after the organisers confirm in writing that an automated once-a-day read of INEC's public news pages is acceptable (record who and when in `docs/verity/DATASHEET.md`). Until then it prints the manual procedure: a teammate reads the news page by hand. When approved, it reads robots.txt first and stops if it can't, uses a feed if the page offers one, fetches only new items, waits 3 seconds between requests, stops after 30, never follows redirects, and never touches voter verification, the polling-unit locator, IReV, the CVR portal or any login or form. Its User-Agent names the project and the contact in `INEC_FETCH_CONTACT`. Raw texts are deleted after 30 days.
 
-A teammate then writes S-cards from the statement itself (our own summary of at most 30 words, the statement's date and link) and exports them with `export_statements.py`.
+A teammate then writes S-cards from the statement itself (our own summary of at most 30 words, the statement's date and link) and exports them with `export_statements.py`. The link must be on inecnigeria.org or a post on INEC's official X account (`https://x.com/inecnigeria/status/…`): INEC often issues denials only on X. Drafts S-003 to S-006 (2026 denials: the neis.ng mock results, the chairman resignation rumour, a party-leadership poster, a governorship notice for six states) wait for their X post links and a check.
 
 ### Legal and rules
 
@@ -390,9 +392,10 @@ None of this is legal advice. It applies the published rules and terms conservat
 | `engine/factchecks.py` | INEC statement (S-) and fact-check (F-) cards: loading, expiry, and the claim matcher with its coverage check and `FACTCHECK_THRESHOLD` |
 | `engine/router.py`, `engine/groq_client.py`, `engine/redact.py` | optional Groq router (`ROUTER=groq`): personal details removed first, fixed labels, strict checks, 2-second limit, never raises |
 | `engine/speech.py` | ffmpeg to 16 kHz mono WAV, 0.3–60 s and 5 MB limits, provider registry; Deepgram and YarnGPT are registered as candidates |
+| `engine/ocr.py` | Picture reading: checks the image (JPEG, PNG or WebP, 8 MB), shrinks it to 2,000 px, reads its lines with RapidOCR on this server (`OCR_PROVIDER=rapidocr`, `OCR_TIMEOUT`), drops unsure text |
 | `engine/yarngpt.py` | YarnGPT client: transcription jobs, TTS jobs for card clips, real-time TTS for the phone |
 | `engine/log.py` | SQLite request log with no text, audio or sender columns; the router columns accept only fixed labels |
-| `engine/api.py` | FastAPI app: `/v1/ask`, `/v1/ask/audio`, `/v1/audio/{card}/{lang}`, `/v1/reload`, `/v1/health`, WhatsApp and phone webhooks, `/web` |
+| `engine/api.py` | FastAPI app: `/v1/ask`, `/v1/ask/audio`, `/v1/ask/image`, `/v1/audio/{card}/{lang}`, `/v1/reload`, `/v1/health`, WhatsApp and phone webhooks, `/web` |
 | `channels/phone.py` | Twilio Voice: TwiML call flow, Twilio signature check, card clips as MP3 for `<Play>`, optional YarnGPT voice |
 | `channels/meta.py`, `channels/whatsapp.py` | webhook signature check, Graph API client, WhatsApp handler (dedup, 10 messages/minute rate limit, "English or Pidgin?" follow-up, voice-note replies) |
 
