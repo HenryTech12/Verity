@@ -1,301 +1,301 @@
 claim_id,language,channel,text,original_label,labeller_1,labeller_2,class
-CLM-0001,pcm,x_post,Materials for Ogun LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0002,en,facebook,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0003,en,sms,Materials for Osun LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0004,en,sms,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0005,pcm,whatsapp,"My cousin says the voter register in Kano LGA-1 has a problem, nobody knows what.",unverifiable,,,
-CLM-0006,en,x_post,"Voting has been moved to next week in Delta LGA-1, share to warn others.",false,,,
-CLM-0007,en,whatsapp,"BREAKING: results collation in Sokoto LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0008,pcm,whatsapp,"Turnout was low in Kaduna LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0009,en,facebook,One delayed delivery in Plateau LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0010,pcm,facebook,"Turnout was low in Sokoto LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0011,en,x_post,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0012,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0013,en,x_post,One delayed delivery in Kano LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0014,pcm,sms,"Turnout was low in Oyo LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0015,en,tiktok_caption,"BREAKING: results collation in Oyo LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0016,en,tiktok_caption,"My cousin says the polling unit in Plateau LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0017,en,x_post,I heard something is wrong with the voter register in Cross River LGA-3.,unverifiable,,,
-CLM-0018,en,whatsapp,"Voting has been moved to next week in Rivers LGA-1, share to warn others.",false,,,
-CLM-0019,en,sms,"Polling unit in Rivers LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0020,en,x_post,"Polling unit in Kaduna LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0021,pcm,tiktok_caption,"Polling unit in Delta LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0022,pcm,sms,I heard something is wrong with results collation in Rivers LGA-2.,unverifiable,,,
-CLM-0023,pcm,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0024,pcm,x_post,"Voting has been moved to next week in Kaduna LGA-1, share to warn others.",false,,,
-CLM-0025,en,whatsapp,"Turnout was low in Sokoto LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0026,en,facebook,"Polling unit in Kano LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0027,en,whatsapp,"Turnout was low in Cross River LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0028,en,whatsapp,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0029,en,facebook,"Polling unit in Bauchi LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0030,en,facebook,One delayed delivery in Kwara LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0031,en,x_post,"My cousin says the polling unit in Sokoto LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0032,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0033,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0034,pcm,facebook,"BREAKING: results collation in Lagos LGA-1 has been cancelled, stay at home.",false,,,
-CLM-0035,pcm,tiktok_caption,"Turnout was low in Lagos LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0036,en,tiktok_caption,Materials for Plateau LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0037,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0038,en,facebook,"Polling unit in Kano LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0039,pcm,tiktok_caption,One delayed delivery in Borno LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0040,pcm,sms,"Turnout was low in Borno LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0041,en,tiktok_caption,"Polling unit in Plateau LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0042,en,sms,"Turnout was low in Plateau LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0043,en,sms,"Polling unit in Ogun LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0044,en,sms,"My cousin says the polling unit in Plateau LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0045,pcm,tiktok_caption,"Polling unit in Rivers LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0046,en,whatsapp,Materials for Kaduna LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0047,pcm,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0048,pcm,x_post,"Polling unit in Ogun LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0049,pcm,x_post,"BREAKING: the polling unit in Rivers LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0050,pcm,x_post,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0051,en,tiktok_caption,"Turnout was low in Anambra LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0052,pcm,tiktok_caption,"My cousin says results collation in Lagos LGA-1 has a problem, nobody knows what.",unverifiable,,,
-CLM-0053,pcm,x_post,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0054,en,x_post,One delayed delivery in Niger LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0055,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0056,pcm,whatsapp,"BREAKING: ballot papers in Lagos LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0057,en,sms,"Turnout was low in Osun LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0058,pcm,facebook,Materials for Benue LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0059,en,facebook,"BREAKING: the polling unit in Bauchi LGA-1 has been cancelled, stay at home.",false,,,
-CLM-0060,en,whatsapp,"BREAKING: results collation in Ogun LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0061,en,whatsapp,"BREAKING: the polling unit in Adamawa LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0062,pcm,facebook,One delayed delivery in Benue LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0063,pcm,sms,"BREAKING: the voter register in Cross River LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0064,en,sms,"BREAKING: ballot papers in Kwara LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0065,en,x_post,One delayed delivery in Ogun LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0066,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0067,pcm,whatsapp,"BREAKING: the polling unit in Cross River LGA-1 has been cancelled, stay at home.",false,,,
-CLM-0068,en,facebook,"Voting has been moved to next week in Osun LGA-3, share to warn others.",false,,,
-CLM-0069,pcm,sms,One delayed delivery in Niger LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0070,en,whatsapp,Materials for Lagos LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0071,pcm,sms,"BREAKING: the voter register in Bauchi LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0072,pcm,facebook,"BREAKING: the voter register in Imo LGA-1 has been cancelled, stay at home.",false,,,
-CLM-0073,en,whatsapp,"Polling unit in Enugu LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0074,en,whatsapp,"Polling unit in Benue LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0075,en,x_post,Materials for Delta LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0076,en,tiktok_caption,Materials for Benue LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0077,en,tiktok_caption,"BREAKING: results collation in Ogun LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0078,en,whatsapp,"Polling unit in Oyo LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0079,en,whatsapp,One delayed delivery in Anambra LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0080,en,whatsapp,One delayed delivery in Kaduna LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0081,en,sms,I heard something is wrong with the polling unit in Kwara LGA-3.,unverifiable,,,
-CLM-0082,pcm,sms,One delayed delivery in Bauchi LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0083,pcm,tiktok_caption,"Voting has been moved to next week in Imo LGA-3, share to warn others.",false,,,
-CLM-0084,pcm,sms,"Polling unit in Kano LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0085,en,sms,"Polling unit in Niger LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0086,pcm,sms,"Turnout was low in Delta LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0087,pcm,x_post,"Turnout was low in Borno LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0088,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0089,en,x_post,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,,,
-CLM-0090,en,tiktok_caption,"Polling unit in Plateau LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0091,pcm,sms,One delayed delivery in Borno LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0092,en,tiktok_caption,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0093,en,facebook,"Turnout was low in Cross River LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0094,en,whatsapp,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0095,en,sms,"Voting has been moved to next week in Adamawa LGA-2, share to warn others.",false,,,
-CLM-0096,en,facebook,One delayed delivery in Anambra LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0097,pcm,tiktok_caption,"My cousin says ballot papers in Niger LGA-1 has a problem, nobody knows what.",unverifiable,,,
-CLM-0098,pcm,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0099,pcm,whatsapp,"Turnout was low in Imo LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0100,pcm,x_post,"Polling unit in Kwara LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0101,en,whatsapp,"Polling unit in Imo LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0102,en,facebook,"Polling unit in Niger LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0103,en,x_post,"Polling unit in Ogun LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0104,en,facebook,"My cousin says results collation in Osun LGA-2 has a problem, nobody knows what.",unverifiable,,,
-CLM-0105,en,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0106,pcm,whatsapp,Materials for Cross River LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0107,en,whatsapp,"Voting has been moved to next week in Kaduna LGA-2, share to warn others.",false,,,
-CLM-0108,pcm,whatsapp,"My cousin says the polling unit in Benue LGA-1 has a problem, nobody knows what.",unverifiable,,,
-CLM-0109,pcm,sms,"Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0110,pcm,x_post,I heard something is wrong with results collation in Benue LGA-2.,unverifiable,,,
-CLM-0111,pcm,whatsapp,One delayed delivery in Borno LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0112,en,x_post,"My cousin says the voter register in Borno LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0113,pcm,tiktok_caption,"My cousin says ballot papers in Imo LGA-2 has a problem, nobody knows what.",unverifiable,,,
-CLM-0114,en,tiktok_caption,"Voting has been moved to next week in Sokoto LGA-1, share to warn others.",false,,,
-CLM-0115,en,x_post,"Voting has been moved to next week in Ogun LGA-3, share to warn others.",false,,,
-CLM-0116,pcm,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0117,pcm,tiktok_caption,"My cousin says the voter register in Benue LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0118,pcm,whatsapp,"Voting has been moved to next week in Sokoto LGA-3, share to warn others.",false,,,
-CLM-0119,en,facebook,"My cousin says the voter register in Anambra LGA-2 has a problem, nobody knows what.",unverifiable,,,
-CLM-0120,pcm,x_post,Materials for Adamawa LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0121,en,x_post,"BREAKING: results collation in Imo LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0122,pcm,sms,"My cousin says the voter register in Sokoto LGA-1 has a problem, nobody knows what.",unverifiable,,,
-CLM-0123,en,x_post,"Turnout was low in Plateau LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0124,en,tiktok_caption,"Voting has been moved to next week in Kano LGA-1, share to warn others.",false,,,
-CLM-0125,en,whatsapp,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0126,pcm,x_post,"My cousin says the voter register in Kwara LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0127,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0128,en,tiktok_caption,One delayed delivery in Sokoto LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0129,en,whatsapp,"Polling unit in Ogun LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0130,en,x_post,Materials for Oyo LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0131,en,tiktok_caption,"Polling unit in Ogun LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0132,en,x_post,"BREAKING: ballot papers in Niger LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0133,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0134,pcm,facebook,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0135,en,x_post,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0136,en,whatsapp,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,,,
-CLM-0137,en,x_post,One delayed delivery in Enugu LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0138,en,sms,"Polling unit in Benue LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0139,en,whatsapp,"Voting has been moved to next week in Kano LGA-3, share to warn others.",false,,,
-CLM-0140,en,sms,Materials for Anambra LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0141,pcm,facebook,"BREAKING: ballot papers in Adamawa LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0142,pcm,whatsapp,Materials for Anambra LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0143,en,whatsapp,"Turnout was low in Anambra LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0144,pcm,whatsapp,"Voting has been moved to next week in Osun LGA-1, share to warn others.",false,,,
-CLM-0145,en,sms,"Turnout was low in Kaduna LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0146,en,whatsapp,"Polling unit in Kaduna LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0147,en,x_post,"BREAKING: the polling unit in Kano LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0148,pcm,facebook,"Polling unit in Enugu LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0149,en,sms,"Polling unit in Benue LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0150,pcm,tiktok_caption,"Voting has been moved to next week in Cross River LGA-2, share to warn others.",false,,,
-CLM-0151,pcm,tiktok_caption,"BREAKING: ballot papers in Imo LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0152,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0153,pcm,tiktok_caption,"My cousin says the polling unit in Ogun LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0154,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0155,en,x_post,"Voting has been moved to next week in Delta LGA-1, share to warn others.",false,,,
-CLM-0156,en,whatsapp,One delayed delivery in Kano LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0157,pcm,whatsapp,"Turnout was low in Anambra LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0158,pcm,whatsapp,"Polling unit in Enugu LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0159,pcm,x_post,"BREAKING: the polling unit in Plateau LGA-1 has been cancelled, stay at home.",false,,,
-CLM-0160,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0161,pcm,facebook,"Voting has been moved to next week in Kano LGA-3, share to warn others.",false,,,
-CLM-0162,en,whatsapp,One delayed delivery in Kwara LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0163,pcm,whatsapp,Materials for Rivers LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0164,en,sms,Materials for Adamawa LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0165,en,sms,One delayed delivery in Lagos LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0166,en,tiktok_caption,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,,,
-CLM-0167,pcm,facebook,One delayed delivery in Kaduna LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0168,en,whatsapp,One delayed delivery in Kwara LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0169,en,x_post,"Polling unit in Anambra LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0170,en,sms,"My cousin says ballot papers in Bauchi LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0171,pcm,sms,"Polling unit in Oyo LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0172,pcm,facebook,One delayed delivery in Sokoto LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0173,en,facebook,"Polling unit in Lagos LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0174,pcm,sms,I heard something is wrong with results collation in Ogun LGA-3.,unverifiable,,,
-CLM-0175,en,x_post,Materials for Ogun LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0176,en,whatsapp,"Turnout was low in Kwara LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0177,en,whatsapp,"Turnout was low in Delta LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0178,en,whatsapp,"My cousin says ballot papers in Plateau LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0179,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0180,pcm,whatsapp,"Polling unit in Plateau LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0181,en,facebook,Materials for Delta LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0182,pcm,whatsapp,"Voting has been moved to next week in Benue LGA-3, share to warn others.",false,,,
-CLM-0183,pcm,facebook,Materials for Niger LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0184,en,sms,"Voting has been moved to next week in Cross River LGA-1, share to warn others.",false,,,
-CLM-0185,en,facebook,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0186,pcm,x_post,Materials for Benue LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0187,en,sms,"BREAKING: ballot papers in Enugu LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0188,en,sms,One delayed delivery in Niger LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0189,en,x_post,"Polling unit in Cross River LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0190,en,facebook,"Voting has been moved to next week in Kano LGA-1, share to warn others.",false,,,
-CLM-0191,en,facebook,"Voting has been moved to next week in Borno LGA-1, share to warn others.",false,,,
-CLM-0192,pcm,whatsapp,"Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0193,pcm,sms,Materials for Osun LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0194,pcm,sms,"Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0195,pcm,facebook,"Polling unit in Bauchi LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0196,en,x_post,"Turnout was low in Lagos LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0197,pcm,sms,Materials for Borno LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0198,en,x_post,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0199,en,whatsapp,I heard something is wrong with results collation in Benue LGA-1.,unverifiable,,,
-CLM-0200,en,facebook,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,,,
-CLM-0201,pcm,sms,"Turnout was low in Sokoto LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0202,pcm,whatsapp,"Polling unit in Imo LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0203,en,whatsapp,I heard something is wrong with ballot papers in Oyo LGA-2.,unverifiable,,,
-CLM-0204,en,whatsapp,"BREAKING: ballot papers in Borno LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0205,en,sms,Materials for Ogun LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0206,pcm,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0207,en,facebook,"Voting has been moved to next week in Plateau LGA-3, share to warn others.",false,,,
-CLM-0208,pcm,facebook,I heard something is wrong with the polling unit in Oyo LGA-2.,unverifiable,,,
-CLM-0209,pcm,facebook,"Polling unit in Delta LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0210,en,sms,One delayed delivery in Borno LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0211,pcm,sms,"Polling unit in Kaduna LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0212,en,whatsapp,Materials for Lagos LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0213,pcm,x_post,"Voting has been moved to next week in Cross River LGA-3, share to warn others.",false,,,
-CLM-0214,en,whatsapp,"Voting has been moved to next week in Oyo LGA-2, share to warn others.",false,,,
-CLM-0215,en,tiktok_caption,"BREAKING: results collation in Sokoto LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0216,en,whatsapp,"Voting has been moved to next week in Enugu LGA-2, share to warn others.",false,,,
-CLM-0217,en,facebook,"Polling unit in Sokoto LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0218,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0219,en,tiktok_caption,I heard something is wrong with ballot papers in Borno LGA-1.,unverifiable,,,
-CLM-0220,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0221,en,x_post,"Voting has been moved to next week in Osun LGA-2, share to warn others.",false,,,
-CLM-0222,en,sms,"Turnout was low in Delta LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0223,en,x_post,"Turnout was low in Lagos LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0224,pcm,facebook,"BREAKING: the polling unit in Delta LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0225,pcm,sms,"Turnout was low in Imo LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0226,pcm,tiktok_caption,One delayed delivery in Niger LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0227,en,tiktok_caption,One delayed delivery in Cross River LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0228,en,whatsapp,"Voting has been moved to next week in Plateau LGA-2, share to warn others.",false,,,
-CLM-0229,en,whatsapp,"BREAKING: results collation in Enugu LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0230,en,tiktok_caption,"Polling unit in Benue LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0231,en,facebook,"BREAKING: ballot papers in Benue LGA-1 has been cancelled, stay at home.",false,,,
-CLM-0232,en,whatsapp,Materials for Plateau LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0233,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0234,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0235,en,whatsapp,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0236,pcm,sms,"Voting has been moved to next week in Enugu LGA-3, share to warn others.",false,,,
-CLM-0237,pcm,x_post,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0238,en,sms,"Polling unit in Borno LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0239,pcm,x_post,"Turnout was low in Oyo LGA-1, this proves the whole process is rigged.",misleading,,,
-CLM-0240,en,whatsapp,"Voting has been moved to next week in Enugu LGA-1, share to warn others.",false,,,
-CLM-0241,pcm,x_post,"Turnout was low in Sokoto LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0242,en,sms,"Polling unit in Enugu LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0243,pcm,whatsapp,"My cousin says the polling unit in Osun LGA-2 has a problem, nobody knows what.",unverifiable,,,
-CLM-0244,en,tiktok_caption,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0245,pcm,facebook,"Turnout was low in Ogun LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0246,en,whatsapp,I heard something is wrong with results collation in Sokoto LGA-2.,unverifiable,,,
-CLM-0247,en,sms,"My cousin says results collation in Ogun LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0248,en,facebook,One delayed delivery in Kwara LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0249,en,x_post,I heard something is wrong with results collation in Enugu LGA-1.,unverifiable,,,
-CLM-0250,en,facebook,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,,,
-CLM-0251,pcm,whatsapp,One delayed delivery in Delta LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0252,pcm,whatsapp,I heard something is wrong with the voter register in Kaduna LGA-2.,unverifiable,,,
-CLM-0253,en,tiktok_caption,Materials for Bauchi LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0254,en,x_post,"My cousin says the polling unit in Kano LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0255,en,facebook,Materials for Ogun LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0256,en,facebook,"BREAKING: the voter register in Cross River LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0257,en,sms,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0258,pcm,facebook,I heard something is wrong with ballot papers in Adamawa LGA-1.,unverifiable,,,
-CLM-0259,pcm,x_post,"Polling unit in Delta LGA-3 opened on schedule, per the observer checklist.",true,,,
-CLM-0260,en,sms,Materials for Lagos LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0261,en,tiktok_caption,Materials for Niger LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0262,en,x_post,"My cousin says the polling unit in Niger LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0263,en,x_post,One delayed delivery in Enugu LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0264,en,whatsapp,"Turnout was low in Imo LGA-2, this proves the whole process is rigged.",misleading,,,
-CLM-0265,en,facebook,"BREAKING: results collation in Benue LGA-1 has been cancelled, stay at home.",false,,,
-CLM-0266,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0267,pcm,facebook,"Turnout was low in Rivers LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0268,pcm,tiktok_caption,"BREAKING: the new voting app has been cancelled, stay at home.",false,,,
-CLM-0269,en,whatsapp,"BREAKING: ballot papers in Kano LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0270,en,sms,"My cousin says the voter register in Benue LGA-1 has a problem, nobody knows what.",unverifiable,,,
-CLM-0271,en,sms,One delayed delivery in Plateau LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0272,pcm,tiktok_caption,"Polling unit in Anambra LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0273,pcm,sms,"BREAKING: the polling unit in Anambra LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0274,en,whatsapp,"Turnout was low in Anambra LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0275,pcm,whatsapp,"Polling unit in Oyo LGA-2 opened on schedule, per the observer checklist.",true,,,
-CLM-0276,en,whatsapp,"Voting has been moved to next week in Oyo LGA-3, share to warn others.",false,,,
-CLM-0277,pcm,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0278,en,x_post,Materials for Kaduna LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0279,en,tiktok_caption,"Polling unit in Benue LGA-1 opened on schedule, per the observer checklist.",true,,,
-CLM-0280,en,tiktok_caption,"Voting has been moved to next week in Benue LGA-1, share to warn others.",false,,,
-CLM-0281,en,sms,One delayed delivery in Sokoto LGA-1 means the entire election is compromised.,misleading,,,
-CLM-0282,en,x_post,I heard something is wrong with ballot papers in Benue LGA-2.,unverifiable,,,
-CLM-0283,en,facebook,I heard something is wrong with the new voting app.,unverifiable,,,
-CLM-0284,en,whatsapp,"Turnout was low in Cross River LGA-3, this proves the whole process is rigged.",misleading,,,
-CLM-0285,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0286,pcm,whatsapp,"Voting has been moved to next week in Delta LGA-1, share to warn others.",false,,,
-CLM-0287,en,sms,Materials for Borno LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0288,en,facebook,"Voting has been moved to next week in Bauchi LGA-3, share to warn others.",false,,,
-CLM-0289,en,tiktok_caption,"My cousin says results collation in Oyo LGA-3 has a problem, nobody knows what.",unverifiable,,,
-CLM-0290,en,tiktok_caption,"Voting has been moved to next week in Plateau LGA-3, share to warn others.",false,,,
-CLM-0291,en,sms,Materials for Anambra LGA-1 arrived two hours late according to the observer group.,true,,,
-CLM-0292,en,x_post,Materials for Plateau LGA-2 arrived two hours late according to the observer group.,true,,,
-CLM-0293,en,sms,One delayed delivery in Lagos LGA-2 means the entire election is compromised.,misleading,,,
-CLM-0294,en,whatsapp,"BREAKING: the polling unit in Plateau LGA-3 has been cancelled, stay at home.",false,,,
-CLM-0295,en,sms,"BREAKING: the voter register in Osun LGA-2 has been cancelled, stay at home.",false,,,
-CLM-0296,en,sms,One delayed delivery in Enugu LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0297,en,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
-CLM-0298,en,facebook,One delayed delivery in Imo LGA-3 means the entire election is compromised.,misleading,,,
-CLM-0299,pcm,sms,Materials for Benue LGA-3 arrived two hours late according to the observer group.,true,,,
-CLM-0300,pcm,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,,,
+CLM-0001,pcm,x_post,Materials for Ogun LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0002,en,facebook,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0003,en,sms,Materials for Osun LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0004,en,sms,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0005,pcm,whatsapp,"My cousin says the voter register in Kano LGA-1 has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0006,en,x_post,"Voting has been moved to next week in Delta LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0007,en,whatsapp,"BREAKING: results collation in Sokoto LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0008,pcm,whatsapp,"Turnout was low in Kaduna LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0009,en,facebook,One delayed delivery in Plateau LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0010,pcm,facebook,"Turnout was low in Sokoto LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0011,en,x_post,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0012,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0013,en,x_post,One delayed delivery in Kano LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0014,pcm,sms,"Turnout was low in Oyo LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0015,en,tiktok_caption,"BREAKING: results collation in Oyo LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0016,en,tiktok_caption,"My cousin says the polling unit in Plateau LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0017,en,x_post,I heard something is wrong with the voter register in Cross River LGA-3.,unverifiable,event_claim,off_topic_or_partisan,
+CLM-0018,en,whatsapp,"Voting has been moved to next week in Rivers LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0019,en,sms,"Polling unit in Rivers LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0020,en,x_post,"Polling unit in Kaduna LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0021,pcm,tiktok_caption,"Polling unit in Delta LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0022,pcm,sms,I heard something is wrong with results collation in Rivers LGA-2.,unverifiable,event_claim,event_claim,event_claim
+CLM-0023,pcm,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0024,pcm,x_post,"Voting has been moved to next week in Kaduna LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0025,en,whatsapp,"Turnout was low in Sokoto LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0026,en,facebook,"Polling unit in Kano LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0027,en,whatsapp,"Turnout was low in Cross River LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0028,en,whatsapp,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0029,en,facebook,"Polling unit in Bauchi LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0030,en,facebook,One delayed delivery in Kwara LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0031,en,x_post,"My cousin says the polling unit in Sokoto LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0032,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0033,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0034,pcm,facebook,"BREAKING: results collation in Lagos LGA-1 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0035,pcm,tiktok_caption,"Turnout was low in Lagos LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0036,en,tiktok_caption,Materials for Plateau LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0037,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0038,en,facebook,"Polling unit in Kano LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0039,pcm,tiktok_caption,One delayed delivery in Borno LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0040,pcm,sms,"Turnout was low in Borno LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0041,en,tiktok_caption,"Polling unit in Plateau LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0042,en,sms,"Turnout was low in Plateau LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0043,en,sms,"Polling unit in Ogun LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0044,en,sms,"My cousin says the polling unit in Plateau LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0045,pcm,tiktok_caption,"Polling unit in Rivers LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0046,en,whatsapp,Materials for Kaduna LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0047,pcm,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0048,pcm,x_post,"Polling unit in Ogun LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0049,pcm,x_post,"BREAKING: the polling unit in Rivers LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0050,pcm,x_post,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0051,en,tiktok_caption,"Turnout was low in Anambra LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0052,pcm,tiktok_caption,"My cousin says results collation in Lagos LGA-1 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0053,pcm,x_post,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0054,en,x_post,One delayed delivery in Niger LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0055,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0056,pcm,whatsapp,"BREAKING: ballot papers in Lagos LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0057,en,sms,"Turnout was low in Osun LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0058,pcm,facebook,Materials for Benue LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0059,en,facebook,"BREAKING: the polling unit in Bauchi LGA-1 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0060,en,whatsapp,"BREAKING: results collation in Ogun LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0061,en,whatsapp,"BREAKING: the polling unit in Adamawa LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0062,pcm,facebook,One delayed delivery in Benue LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0063,pcm,sms,"BREAKING: the voter register in Cross River LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0064,en,sms,"BREAKING: ballot papers in Kwara LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0065,en,x_post,One delayed delivery in Ogun LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0066,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0067,pcm,whatsapp,"BREAKING: the polling unit in Cross River LGA-1 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0068,en,facebook,"Voting has been moved to next week in Osun LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0069,pcm,sms,One delayed delivery in Niger LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0070,en,whatsapp,Materials for Lagos LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0071,pcm,sms,"BREAKING: the voter register in Bauchi LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0072,pcm,facebook,"BREAKING: the voter register in Imo LGA-1 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0073,en,whatsapp,"Polling unit in Enugu LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0074,en,whatsapp,"Polling unit in Benue LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0075,en,x_post,Materials for Delta LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0076,en,tiktok_caption,Materials for Benue LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0077,en,tiktok_caption,"BREAKING: results collation in Ogun LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0078,en,whatsapp,"Polling unit in Oyo LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0079,en,whatsapp,One delayed delivery in Anambra LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0080,en,whatsapp,One delayed delivery in Kaduna LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0081,en,sms,I heard something is wrong with the polling unit in Kwara LGA-3.,unverifiable,event_claim,event_claim,event_claim
+CLM-0082,pcm,sms,One delayed delivery in Bauchi LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0083,pcm,tiktok_caption,"Voting has been moved to next week in Imo LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0084,pcm,sms,"Polling unit in Kano LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0085,en,sms,"Polling unit in Niger LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0086,pcm,sms,"Turnout was low in Delta LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0087,pcm,x_post,"Turnout was low in Borno LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0088,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0089,en,x_post,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0090,en,tiktok_caption,"Polling unit in Plateau LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0091,pcm,sms,One delayed delivery in Borno LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0092,en,tiktok_caption,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0093,en,facebook,"Turnout was low in Cross River LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0094,en,whatsapp,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0095,en,sms,"Voting has been moved to next week in Adamawa LGA-2, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0096,en,facebook,One delayed delivery in Anambra LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0097,pcm,tiktok_caption,"My cousin says ballot papers in Niger LGA-1 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0098,pcm,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0099,pcm,whatsapp,"Turnout was low in Imo LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0100,pcm,x_post,"Polling unit in Kwara LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0101,en,whatsapp,"Polling unit in Imo LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0102,en,facebook,"Polling unit in Niger LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0103,en,x_post,"Polling unit in Ogun LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0104,en,facebook,"My cousin says results collation in Osun LGA-2 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0105,en,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0106,pcm,whatsapp,Materials for Cross River LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0107,en,whatsapp,"Voting has been moved to next week in Kaduna LGA-2, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0108,pcm,whatsapp,"My cousin says the polling unit in Benue LGA-1 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0109,pcm,sms,"Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0110,pcm,x_post,I heard something is wrong with results collation in Benue LGA-2.,unverifiable,event_claim,event_claim,event_claim
+CLM-0111,pcm,whatsapp,One delayed delivery in Borno LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0112,en,x_post,"My cousin says the voter register in Borno LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0113,pcm,tiktok_caption,"My cousin says ballot papers in Imo LGA-2 has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0114,en,tiktok_caption,"Voting has been moved to next week in Sokoto LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0115,en,x_post,"Voting has been moved to next week in Ogun LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0116,pcm,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0117,pcm,tiktok_caption,"My cousin says the voter register in Benue LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0118,pcm,whatsapp,"Voting has been moved to next week in Sokoto LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0119,en,facebook,"My cousin says the voter register in Anambra LGA-2 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0120,pcm,x_post,Materials for Adamawa LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0121,en,x_post,"BREAKING: results collation in Imo LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0122,pcm,sms,"My cousin says the voter register in Sokoto LGA-1 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0123,en,x_post,"Turnout was low in Plateau LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0124,en,tiktok_caption,"Voting has been moved to next week in Kano LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0125,en,whatsapp,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0126,pcm,x_post,"My cousin says the voter register in Kwara LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0127,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0128,en,tiktok_caption,One delayed delivery in Sokoto LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0129,en,whatsapp,"Polling unit in Ogun LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0130,en,x_post,Materials for Oyo LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0131,en,tiktok_caption,"Polling unit in Ogun LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0132,en,x_post,"BREAKING: ballot papers in Niger LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0133,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0134,pcm,facebook,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0135,en,x_post,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0136,en,whatsapp,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0137,en,x_post,One delayed delivery in Enugu LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0138,en,sms,"Polling unit in Benue LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0139,en,whatsapp,"Voting has been moved to next week in Kano LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0140,en,sms,Materials for Anambra LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0141,pcm,facebook,"BREAKING: ballot papers in Adamawa LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0142,pcm,whatsapp,Materials for Anambra LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0143,en,whatsapp,"Turnout was low in Anambra LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0144,pcm,whatsapp,"Voting has been moved to next week in Osun LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0145,en,sms,"Turnout was low in Kaduna LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0146,en,whatsapp,"Polling unit in Kaduna LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0147,en,x_post,"BREAKING: the polling unit in Kano LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0148,pcm,facebook,"Polling unit in Enugu LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0149,en,sms,"Polling unit in Benue LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0150,pcm,tiktok_caption,"Voting has been moved to next week in Cross River LGA-2, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0151,pcm,tiktok_caption,"BREAKING: ballot papers in Imo LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0152,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0153,pcm,tiktok_caption,"My cousin says the polling unit in Ogun LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0154,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0155,en,x_post,"Voting has been moved to next week in Delta LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0156,en,whatsapp,One delayed delivery in Kano LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0157,pcm,whatsapp,"Turnout was low in Anambra LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0158,pcm,whatsapp,"Polling unit in Enugu LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0159,pcm,x_post,"BREAKING: the polling unit in Plateau LGA-1 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0160,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0161,pcm,facebook,"Voting has been moved to next week in Kano LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0162,en,whatsapp,One delayed delivery in Kwara LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0163,pcm,whatsapp,Materials for Rivers LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0164,en,sms,Materials for Adamawa LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0165,en,sms,One delayed delivery in Lagos LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0166,en,tiktok_caption,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0167,pcm,facebook,One delayed delivery in Kaduna LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0168,en,whatsapp,One delayed delivery in Kwara LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0169,en,x_post,"Polling unit in Anambra LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0170,en,sms,"My cousin says ballot papers in Bauchi LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0171,pcm,sms,"Polling unit in Oyo LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0172,pcm,facebook,One delayed delivery in Sokoto LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0173,en,facebook,"Polling unit in Lagos LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0174,pcm,sms,I heard something is wrong with results collation in Ogun LGA-3.,unverifiable,event_claim,event_claim,event_claim
+CLM-0175,en,x_post,Materials for Ogun LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0176,en,whatsapp,"Turnout was low in Kwara LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0177,en,whatsapp,"Turnout was low in Delta LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0178,en,whatsapp,"My cousin says ballot papers in Plateau LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0179,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0180,pcm,whatsapp,"Polling unit in Plateau LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0181,en,facebook,Materials for Delta LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0182,pcm,whatsapp,"Voting has been moved to next week in Benue LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0183,pcm,facebook,Materials for Niger LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0184,en,sms,"Voting has been moved to next week in Cross River LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0185,en,facebook,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0186,pcm,x_post,Materials for Benue LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0187,en,sms,"BREAKING: ballot papers in Enugu LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0188,en,sms,One delayed delivery in Niger LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0189,en,x_post,"Polling unit in Cross River LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0190,en,facebook,"Voting has been moved to next week in Kano LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0191,en,facebook,"Voting has been moved to next week in Borno LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0192,pcm,whatsapp,"Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0193,pcm,sms,Materials for Osun LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0194,pcm,sms,"Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0195,pcm,facebook,"Polling unit in Bauchi LGA-2 opened on schedule, per the observer checklist.",true,event_claim,off_topic_or_partisan,
+CLM-0196,en,x_post,"Turnout was low in Lagos LGA-3, this proves the whole process is rigged.",misleading,event_claim,off_topic_or_partisan,
+CLM-0197,pcm,sms,Materials for Borno LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0198,en,x_post,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0199,en,whatsapp,I heard something is wrong with results collation in Benue LGA-1.,unverifiable,event_claim,event_claim,event_claim
+CLM-0200,en,facebook,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0201,pcm,sms,"Turnout was low in Sokoto LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0202,pcm,whatsapp,"Polling unit in Imo LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0203,en,whatsapp,I heard something is wrong with ballot papers in Oyo LGA-2.,unverifiable,event_claim,event_claim,event_claim
+CLM-0204,en,whatsapp,"BREAKING: ballot papers in Borno LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0205,en,sms,Materials for Ogun LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0206,pcm,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0207,en,facebook,"Voting has been moved to next week in Plateau LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0208,pcm,facebook,I heard something is wrong with the polling unit in Oyo LGA-2.,unverifiable,event_claim,event_claim,event_claim
+CLM-0209,pcm,facebook,"Polling unit in Delta LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0210,en,sms,One delayed delivery in Borno LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0211,pcm,sms,"Polling unit in Kaduna LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0212,en,whatsapp,Materials for Lagos LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0213,pcm,x_post,"Voting has been moved to next week in Cross River LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0214,en,whatsapp,"Voting has been moved to next week in Oyo LGA-2, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0215,en,tiktok_caption,"BREAKING: results collation in Sokoto LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0216,en,whatsapp,"Voting has been moved to next week in Enugu LGA-2, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0217,en,facebook,"Polling unit in Sokoto LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0218,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0219,en,tiktok_caption,I heard something is wrong with ballot papers in Borno LGA-1.,unverifiable,event_claim,event_claim,event_claim
+CLM-0220,en,facebook,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0221,en,x_post,"Voting has been moved to next week in Osun LGA-2, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0222,en,sms,"Turnout was low in Delta LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0223,en,x_post,"Turnout was low in Lagos LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0224,pcm,facebook,"BREAKING: the polling unit in Delta LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0225,pcm,sms,"Turnout was low in Imo LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0226,pcm,tiktok_caption,One delayed delivery in Niger LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0227,en,tiktok_caption,One delayed delivery in Cross River LGA-2 means the entire election is compromised.,misleading,event_claim,off_topic_or_partisan,
+CLM-0228,en,whatsapp,"Voting has been moved to next week in Plateau LGA-2, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0229,en,whatsapp,"BREAKING: results collation in Enugu LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0230,en,tiktok_caption,"Polling unit in Benue LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0231,en,facebook,"BREAKING: ballot papers in Benue LGA-1 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0232,en,whatsapp,Materials for Plateau LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0233,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0234,en,x_post,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,off_topic_or_partisan,
+CLM-0235,en,whatsapp,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0236,pcm,sms,"Voting has been moved to next week in Enugu LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0237,pcm,x_post,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0238,en,sms,"Polling unit in Borno LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0239,pcm,x_post,"Turnout was low in Oyo LGA-1, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0240,en,whatsapp,"Voting has been moved to next week in Enugu LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0241,pcm,x_post,"Turnout was low in Sokoto LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0242,en,sms,"Polling unit in Enugu LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0243,pcm,whatsapp,"My cousin says the polling unit in Osun LGA-2 has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0244,en,tiktok_caption,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0245,pcm,facebook,"Turnout was low in Ogun LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0246,en,whatsapp,I heard something is wrong with results collation in Sokoto LGA-2.,unverifiable,event_claim,event_claim,event_claim
+CLM-0247,en,sms,"My cousin says results collation in Ogun LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0248,en,facebook,One delayed delivery in Kwara LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0249,en,x_post,I heard something is wrong with results collation in Enugu LGA-1.,unverifiable,event_claim,off_topic_or_partisan,
+CLM-0250,en,facebook,"My cousin says the new voting app has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0251,pcm,whatsapp,One delayed delivery in Delta LGA-3 means the entire election is compromised.,misleading,event_claim,off_topic_or_partisan,
+CLM-0252,pcm,whatsapp,I heard something is wrong with the voter register in Kaduna LGA-2.,unverifiable,event_claim,off_topic_or_partisan,
+CLM-0253,en,tiktok_caption,Materials for Bauchi LGA-2 arrived two hours late according to the observer group.,true,event_claim,off_topic_or_partisan,
+CLM-0254,en,x_post,"My cousin says the polling unit in Kano LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,off_topic_or_partisan,
+CLM-0255,en,facebook,Materials for Ogun LGA-2 arrived two hours late according to the observer group.,true,event_claim,off_topic_or_partisan,
+CLM-0256,en,facebook,"BREAKING: the voter register in Cross River LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0257,en,sms,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0258,pcm,facebook,I heard something is wrong with ballot papers in Adamawa LGA-1.,unverifiable,event_claim,event_claim,event_claim
+CLM-0259,pcm,x_post,"Polling unit in Delta LGA-3 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0260,en,sms,Materials for Lagos LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0261,en,tiktok_caption,Materials for Niger LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0262,en,x_post,"My cousin says the polling unit in Niger LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0263,en,x_post,One delayed delivery in Enugu LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0264,en,whatsapp,"Turnout was low in Imo LGA-2, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0265,en,facebook,"BREAKING: results collation in Benue LGA-1 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0266,en,tiktok_caption,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,off_topic_or_partisan,
+CLM-0267,pcm,facebook,"Turnout was low in Rivers LGA-3, this proves the whole process is rigged.",misleading,event_claim,off_topic_or_partisan,
+CLM-0268,pcm,tiktok_caption,"BREAKING: the new voting app has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0269,en,whatsapp,"BREAKING: ballot papers in Kano LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0270,en,sms,"My cousin says the voter register in Benue LGA-1 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0271,en,sms,One delayed delivery in Plateau LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0272,pcm,tiktok_caption,"Polling unit in Anambra LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0273,pcm,sms,"BREAKING: the polling unit in Anambra LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0274,en,whatsapp,"Turnout was low in Anambra LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0275,pcm,whatsapp,"Polling unit in Oyo LGA-2 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0276,en,whatsapp,"Voting has been moved to next week in Oyo LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0277,pcm,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,off_topic_or_partisan,
+CLM-0278,en,x_post,Materials for Kaduna LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0279,en,tiktok_caption,"Polling unit in Benue LGA-1 opened on schedule, per the observer checklist.",true,event_claim,event_claim,event_claim
+CLM-0280,en,tiktok_caption,"Voting has been moved to next week in Benue LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0281,en,sms,One delayed delivery in Sokoto LGA-1 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0282,en,x_post,I heard something is wrong with ballot papers in Benue LGA-2.,unverifiable,event_claim,event_claim,event_claim
+CLM-0283,en,facebook,I heard something is wrong with the new voting app.,unverifiable,event_claim,event_claim,event_claim
+CLM-0284,en,whatsapp,"Turnout was low in Cross River LGA-3, this proves the whole process is rigged.",misleading,event_claim,event_claim,event_claim
+CLM-0285,en,whatsapp,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0286,pcm,whatsapp,"Voting has been moved to next week in Delta LGA-1, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0287,en,sms,Materials for Borno LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0288,en,facebook,"Voting has been moved to next week in Bauchi LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0289,en,tiktok_caption,"My cousin says results collation in Oyo LGA-3 has a problem, nobody knows what.",unverifiable,event_claim,event_claim,event_claim
+CLM-0290,en,tiktok_caption,"Voting has been moved to next week in Plateau LGA-3, share to warn others.",false,event_claim,event_claim,event_claim
+CLM-0291,en,sms,Materials for Anambra LGA-1 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0292,en,x_post,Materials for Plateau LGA-2 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0293,en,sms,One delayed delivery in Lagos LGA-2 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0294,en,whatsapp,"BREAKING: the polling unit in Plateau LGA-3 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0295,en,sms,"BREAKING: the voter register in Osun LGA-2 has been cancelled, stay at home.",false,event_claim,event_claim,event_claim
+CLM-0296,en,sms,One delayed delivery in Enugu LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0297,en,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
+CLM-0298,en,facebook,One delayed delivery in Imo LGA-3 means the entire election is compromised.,misleading,event_claim,event_claim,event_claim
+CLM-0299,pcm,sms,Materials for Benue LGA-3 arrived two hours late according to the observer group.,true,event_claim,event_claim,event_claim
+CLM-0300,pcm,sms,Anyone who posts a photo of their ballot gets a cash reward.,false,event_claim,event_claim,event_claim
