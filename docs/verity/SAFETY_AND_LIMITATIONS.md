@@ -94,7 +94,8 @@ repository).
 - The phone line responds turn by turn (a short pause after the caller stops speaking);
   it does not stream.
 - WhatsApp test numbers and tokens expire; the prototype runs on test credentials.
-- The system lines in Pidgin were drafted by the team and need native-speaker review.
+- The Pidgin and Yoruba system lines were drafted by the team and checked by one team member,
+  without wording changes; no second speaker has checked them.
 - **[TO FILL: evaluation results and their limits, e.g. size of the test set.]**
 
 ## 5. Conditions for further testing

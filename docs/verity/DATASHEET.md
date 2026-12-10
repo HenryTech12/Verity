@@ -88,7 +88,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
 
 8. **Known limitations and biases.**
    - Only 18 cards are live, each reviewed by one person; no Hausa or Igbo answers. The fixed
-     Pidgin and Yoruba system lines are still drafts without a speaker review.
+     Pidgin and Yoruba system lines (32 each) were reviewed by Abdulwahab Yusuf on 10 December 2026, with no wording changed.
    - Paraphrases are written by a small team and may not reflect how different regions,
      age groups or less-educated voters phrase questions.
    - Pidgin spelling varies a lot; `spelling_variants.csv` only covers what the team has added.

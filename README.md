@@ -266,7 +266,7 @@ What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV
 - **Phone:** "Fún Yorùbá, ẹ tẹ 3" is added to the greeting, but only when `TWILIO_SPEECH_LANGUAGE_YO` (Twilio's speech-recognition language for Yoruba) and `YARNGPT_VOICE_YO` are also set, because Twilio's own voice can't read Yoruba. Check that Twilio supports Yoruba speech recognition on your account before setting it.
 - **Voice notes:** transcribed by the speech provider as usual; the language detector picks Yoruba from the transcript. Check how well YarnGPT transcribes Yoruba before relying on it.
 
-The Yoruba system lines in `engine/system_lines.py` are **drafts written by the developers**. A Yoruba speaker must review every one (and the card audio) before real use.
+The Yoruba system lines in `engine/system_lines.py` were written by the developers and reviewed by Abdulwahab Yusuf on 10 December 2026, with no wording changed. Card audio still needs a Yoruba speaker's check before real use.
 
 ## The Groq router
 
@@ -387,7 +387,7 @@ None of this is legal advice. It applies the published rules and terms conservat
 | `engine/match.py` | `build_matcher()` picks the matcher named by `MATCHER`. v0: per-language TF-IDF index over each card's question and paraphrases: 0.5 × character 2-4-grams + 0.5 × word 1-2-grams (Pidgin/English stop words removed, but "no" and "not" kept). Never matches C-000 |
 | `engine/partisan.py` | the partisan check: fixed word patterns on the normalized text; a typed match gets C-001 before matching or the router. Tests check every C-001 wording is caught and no answer card's wording is |
 | `engine/reply.py` | below THRESHOLD gives C-000; C-001 gives `not_our_area`; otherwise the card's answer plus `Source: title, section.`; forwarded messages get the rumour prefix |
-| `engine/system_lines.py` | every non-card line (intro, errors, language check). **The Pidgin lines are drafts that a Pidgin speaker must review.** |
+| `engine/system_lines.py` | every non-card line (intro, errors, language check). The Pidgin and Yoruba lines were reviewed by Abdulwahab Yusuf on 10 December 2026, with no wording changed. |
 | `engine/service.py` | `Verity.ask()` / `ask_audio()`: the pipeline every channel calls |
 | `engine/factchecks.py` | INEC statement (S-) and fact-check (F-) cards: loading, expiry, and the claim matcher with its coverage check and `FACTCHECK_THRESHOLD` |
 | `engine/router.py`, `engine/groq_client.py`, `engine/redact.py` | optional Groq router (`ROUTER=groq`): personal details removed first, fixed labels, strict checks, 2-second limit, never raises |
@@ -417,7 +417,7 @@ The tests make no network calls: Meta and the speech provider are faked, and aud
 - A Twilio number connected to the phone line, and a check of Twilio's speech recognition on Pidgin
 - An Instagram account connected to the channel, and App Review for mentions
 - The real web demo (Yusuf); `channels/web/index.html` is a placeholder
-- Hausa and Igbo cards, more Yoruba cards, and a speaker's review of the draft Yoruba system lines
+- Hausa and Igbo cards, more Yoruba cards
 - Live fact-check and INEC statement cards, `FACTCHECK_THRESHOLD`, a live C-002, and the frozen rumour test set (`eval/factcheck_test.csv`, Muiz)
 
 ## Team and contributions
