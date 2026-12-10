@@ -90,6 +90,10 @@ def compare_one(kind, model, store, variants, offtopic) -> dict:
     threshold = round(offtopic_top(matcher, store, offtopic) + 0.01, 3)
     timings = []
     for text in [r["text"] for r in loo[:50]] or offtopic[:20] or ["test"]:
+        if kind != "tfidf":  # time a real encoding, not a cache hit from the hold-one-out runs
+            from engine import match_embed
+
+            match_embed._vectors.pop((model, normalize(text, variants)), None)
         t = time.perf_counter()
         matcher.best(text)
         timings.append((time.perf_counter() - t) * 1000)
