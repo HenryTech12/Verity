@@ -84,19 +84,28 @@ def clear_cache() -> None:
         _vectors.clear()
 
 
+def _encode(texts: list[str], name: str) -> np.ndarray:
+    """Unit vectors for `texts`, computed now and not kept."""
+    encoder = get_encoder(name)
+    prefix = _prefix(name)
+    vecs = np.asarray(
+        encoder.encode([prefix + t for t in texts], batch_size=BATCH_SIZE,
+                       normalize_embeddings=True, show_progress_bar=False),
+        dtype=np.float32,
+    )
+    norms = np.linalg.norm(vecs, axis=1, keepdims=True)
+    return vecs / np.where(norms == 0, 1.0, norms)
+
+
 def embed(texts: list[str], name: str) -> np.ndarray:
-    """Unit vectors for `texts` (one row each), computed once per (model, text)."""
+    """Unit vectors for card texts (one row each), computed once per (model, text).
+
+    Only card texts go through here. A user's question is encoded with _encode and
+    never cached, so message text is not kept in memory after the reply.
+    """
     missing = sorted({t for t in texts if (name, t) not in _vectors})
     if missing:
-        encoder = get_encoder(name)
-        prefix = _prefix(name)
-        vecs = np.asarray(
-            encoder.encode([prefix + t for t in missing], batch_size=BATCH_SIZE,
-                           normalize_embeddings=True, show_progress_bar=False),
-            dtype=np.float32,
-        )
-        norms = np.linalg.norm(vecs, axis=1, keepdims=True)
-        vecs = vecs / np.where(norms == 0, 1.0, norms)
+        vecs = _encode(missing, name)
         with _lock:
             for t, v in zip(missing, vecs):
                 _vectors[(name, t)] = v
@@ -156,7 +165,9 @@ class EmbeddingMatcher:
         candidates = [c for c in candidates if c in self.indexes]
         if not candidates:
             return None
-        qvec = embed([query], self.model)[0]
+        # Card texts are cached; a user's question is not (privacy, and memory would grow).
+        cached = _vectors.get((self.model, query))
+        qvec = cached if cached is not None else _encode([query], self.model)[0]
         best: Match | None = None
         for candidate in candidates:
             card_id, score, matched = self.indexes[candidate].best(qvec)

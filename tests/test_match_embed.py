@@ -157,3 +157,21 @@ def test_final_test_outcomes(fake, store):
     out = compare.final_test(m, rows, threshold=0.9)
     assert out["en"] == {"correct": 1, "wrong": 1, "refused": 1}
     assert out["pcm"] == {"refused": 1}
+
+
+def test_user_questions_are_not_cached(fake, store):
+    """A user's question is encoded for the reply and not kept in memory."""
+    m = EmbeddingMatcher(store)
+    before = dict(match_embed._vectors)
+    question = "my name is Ada and I lost my PVC, can I still vote?"
+    assert m.best(question) is not None
+    assert match_embed._vectors == before
+    assert all(normalize(question) != text for (_, text) in match_embed._vectors)
+
+
+def test_card_texts_asked_as_questions_reuse_the_cache(fake, store):
+    """choose_threshold's hold-one-out asks card paraphrases: those hit the cache."""
+    m = EmbeddingMatcher(store)
+    calls = len(fake.calls)
+    assert m.best("Do I need a PVC to vote?").card_id == "C-101"
+    assert len(fake.calls) == calls
