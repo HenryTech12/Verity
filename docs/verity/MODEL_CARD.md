@@ -13,7 +13,7 @@ and source. It is a retrieval system, not a generative one.
 | Speech | Speech-to-text by an external provider (Deepgram or YarnGPT, **[TO FILL: chosen provider]**); Twilio speech recognition on the phone line; YarnGPT text-to-speech for card audio |
 | Version | 0.1.0 (engine), December 2026 |
 | Authors | Team Verity: Fakorode Henry (backend), Muiz Adeyemi (AI/ML, evaluation), Yusuf Abdulwahab (cards, frontend) |
-| Languages | English and Nigerian Pidgin live; Yoruba, Hausa and Igbo supported by the engine but no reviewed cards yet |
+| Languages | English, Nigerian Pidgin and Yoruba cards live (18 each; Pidgin first drafted by AI, then speaker-approved); Hausa and Igbo supported by the engine but no reviewed cards yet |
 | Channels | Phone call (Twilio), WhatsApp, web; Instagram planned |
 | Licence | Code MIT; docs and data CC BY 4.0 |
 

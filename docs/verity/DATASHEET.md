@@ -24,7 +24,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | `reviewer` | Native-speaker reviewer (required for reviewed or live non-English entries) |
      | `audio_file` | Optional clip path (default `audio/<card_id>.<lang>.ogg`) |
    - **Counts:** 552 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
-     C-121 to C-369, each in English and Pidgin, all `draft`. C-129, C-133, C-230, C-292 and C-313
+     C-121 to C-369, each in English and Pidgin. All are `draft` except the 18 reviewed cards below. C-129, C-133, C-230, C-292 and C-313
      were merged into other cards on 10 December 2026 because they answered the same question
      (C-129 became C-101). 260 cards have a drafted English
      answer, quoted from the Electoral Act 2026, the 2026 Regulations and Guidelines for the Conduct
@@ -32,10 +32,14 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      technology policy (PETAD). The sheet has 1,291 English and 960 Pidgin wordings (questions
      and paraphrases); no wording appears on two cards. Their passages are in `data/cards/evidence.csv`, checked word for word
      by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
-     Their Pidgin answers are empty, for a Pidgin speaker to write. C-103, C-113, C-115
+     Their Pidgin answers are empty, except the 18 reviewed cards below. C-103, C-113, C-115
      and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
      (2006-2023) were not used for answers, since the 2026 texts replace them. **[TO FILL: final counts of live entries per language.]**
-     Yoruba: 18 draft rows (C-000, C-001 and the 16 of C-101 to C-120 with an English answer),
+     Live on 10 December 2026: 18 cards (C-000, C-001 and the 16 of C-101 to C-120 with an
+     English answer) in English, Pidgin and Yoruba, with Abdulwahab Yusuf as reviewer. The Pidgin
+     answers were first drafted by an AI assistant (Claude) from the approved English, and the
+     reviewer, a Pidgin speaker, approved them without changing the wording.
+     Yoruba: 18 rows (C-000, C-001 and the 16 of C-101 to C-120 with an English answer),
      added 10 December 2026. Each question is the developers' Yoruba wording; the organisers'
      FAQ Yoruba wording is the first paraphrase, followed by 3 more (85 Yoruba wordings in all).
      The answers are the developers' Yoruba translations of the English drafts: a Yoruba speaker
@@ -83,8 +87,8 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
    https://github.com/HenryTech12/Verity/issues. No retention issue, since the cards hold no personal data.
 
 8. **Known limitations and biases.**
-   - English and Pidgin only so far, plus unreviewed Yoruba drafts for the demo cards; no
-     reviewed Yoruba, Hausa or Igbo answers.
+   - Only 18 cards are live, each reviewed by one person; no Hausa or Igbo answers. The fixed
+     Pidgin and Yoruba system lines have not had a recorded speaker review.
    - Paraphrases are written by a small team and may not reflect how different regions,
      age groups or less-educated voters phrase questions.
    - Pidgin spelling varies a lot; `spelling_variants.csv` only covers what the team has added.
