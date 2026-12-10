@@ -231,8 +231,15 @@ def test_yarngpt_needs_no_lang_min(settings):
         Verity(settings.with_overrides(stt_provider="deepgram", lang_min=None))
 
 
-def test_matcher_embed_not_built_yet(settings):
-    with pytest.raises(ConfigError, match="engine/match_embed.py"):
+def test_matcher_embed_without_sentence_transformers(settings, monkeypatch):
+    """Matcher v1 exists now; without its library, MATCHER=embed fails with a clear message."""
+    import sys
+
+    from engine import match_embed
+
+    match_embed.clear_cache()
+    monkeypatch.setitem(sys.modules, "sentence_transformers", None)  # import raises ImportError
+    with pytest.raises(ConfigError, match="sentence-transformers"):
         Verity(settings.with_overrides(matcher="embed"))
 
 

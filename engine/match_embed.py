@@ -59,8 +59,15 @@ def _prefix(name: str) -> str:
 
 
 def _load_encoder(name: str):  # replaced by a fake in the tests
-    from sentence_transformers import SentenceTransformer
+    try:
+        from sentence_transformers import SentenceTransformer
+    except ImportError as exc:
+        from engine.config import ConfigError
 
+        raise ConfigError(
+            "MATCHER=embed needs sentence-transformers (pip install sentence-transformers), "
+            "which is not installed. Use MATCHER=tfidf."
+        ) from exc
     return SentenceTransformer(name, device="cpu")
 
 
