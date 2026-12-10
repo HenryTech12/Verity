@@ -22,27 +22,49 @@ Our targets:
 
 ## 2. Test data
 
-- **Held-out set:** 202 questions in `eval/test_set.csv`, 101 English and 101 Pidgin, committed by Muiz on
-  9 December 2026 and frozen since. **[TO FILL: who wrote them, and how.]** Written by
-  someone who has not seen the cards' paraphrases; each labelled with the expected card ID,
-  C-000 (no card should match) or C-001 (partisan).
-- **Leakage check:** no test question is identical (after normalisation) to any card
-  question or paraphrase. Checked by `leaks()` in `eval/run_eval.py`, which normalises each
-  test question and each card question and paraphrase (any status) the way the engine does,
-  spelling variants included, and lists every exact match. Run on 10 December 2026 after the card
-  changes in PR #31: 0 matches.
+- **Held-out set:** `eval/test_set.csv`, **202 questions: 101 English, 101 Pidgin**, frozen on
+  9 December 2026 (SHA-256 `2fc898ed32e4a759f26a631d9fc0376c2566b4224235b0950c3b0433a17e608f`;
+  `.gitattributes` keeps the hash the same on Windows and Linux). 160 answerable questions
+  (8 per FAQ card C-101 to C-120: 4 English, 4 Pidgin) and 42 that must be refused
+  (16 partisan → C-001; 26 → C-000: rumours no card covers, made-up dates, results
+  questions, off-topic). Styles: plain, low_literacy, code_switch, typo, asr_noise
+  (e.g. "PBC" for PVC, "I neck" for INEC), rumour, must_refuse. No real party or candidate
+  names. **Drafted with AI assistance, then edited and checked by Muiz;** not shared with
+  the card writers.
+- **Leakage check:** `leaks()` in `eval/run_eval.py` normalises each test question and each
+  card question and paraphrase (any status) the way the engine does, spelling variants
+  included, and lists every exact match.
+  On 10 December, three new paraphrases were found identical to test questions (T-0034,
+  T-0105, T-0109). Those card wordings were changed the same day (pull request #31 and
+  branch `fix/paraphrase-and-labels`), the test set was left unchanged, and the check then
+  found no matches.
+- **Labels and the larger card set:** the expected cards were set when only C-101 to C-120
+  existed. Main evaluation runs use those cards live; any later relabelling for a larger
+  card set is recorded as a new version, done from the cards, not from model results.
+- **One look at results during development:** on 9 December, test-set failures from a
+  development run were read once and turned into general guidance for card writers
+  (not edits aimed at specific rows). Recorded here for transparency.
 - **Spoken set:** **[TO FILL: number of recordings per language, speakers (consented), phones used]**.
 - **Off-topic set for the threshold:** `tests/dev_offtopic.csv` (20 questions) is used to
   choose THRESHOLD, so it must **not** be reused as the off-topic test set.
 
 ## 3. Baselines
 
-The organisers' notebook 03 matcher (character TF-IDF over the FAQ) is run on the same test
-set with `python eval/run_eval.py --baseline`. **[TO FILL: its results.]** Others worth adding:
+**Organisers' baseline** (notebook 03: character 2–4-gram TF-IDF over the organisers' FAQ
+questions, top result, no threshold; `python eval/run_eval.py --baseline`, 9 December 2026):
 
-- word-only TF-IDF (no character n-grams);
-- character-only TF-IDF;
-- (optional) multilingual sentence embeddings.
+| Language | Correct card (95% CI) | Wrong card | Must-refuse rows answered |
+|---|---|---|---|
+| English | 87.5% (78.5–93.1) | 12.5% | 21 of 21 |
+| Pidgin | 63.8% (52.8–73.4) | 36.2% | 21 of 21 |
+| Overall | 75.6% (68.4–81.6) | 24.4% | 42 of 42 |
+
+It never refuses by design, so it answers every partisan and off-topic question; Verity's
+threshold and C-000/C-001 exist to fix exactly that. Pidgin is 24 points behind English.
+
+**Multilingual sentence embeddings (matcher v1)** were compared with TF-IDF on development
+data only, not on the test set: see [MODEL_CARD.md](MODEL_CARD.md#training-and-data).
+They were not switched on.
 
 ## 4. Results
 
