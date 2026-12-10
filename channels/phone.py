@@ -42,8 +42,7 @@ from urllib.parse import urlencode
 from xml.sax.saxutils import escape, quoteattr
 
 from engine import LANGS
-from engine.cards import CANT_CONFIRM, NOT_OUR_AREA
-from engine.reply import card_reply, render
+from engine.reply import render
 from engine.service import InputError
 from engine.system_lines import CHOICE_NUMBERS, line
 
@@ -263,19 +262,11 @@ class PhoneHandler:
         return self._speak(out["fallback_text"], speak_lang, base_url)
 
     def _replay(self, ref: str, base_url: str) -> str | None:
-        """Rebuild an answer from its card ID and language (no question text kept)."""
+        """Rebuild an answer from its card ID and language (no question text kept). Works for
+        answer cards, C-000/C-001/C-002, INEC statements (S-xxx) and fact-checks (F-xxx)."""
         card_id, _, lang = (ref or "").partition(".")
-        store = self.verity.store
-        card = store.card(card_id)
-        if card is None or lang not in LANGS:
-            return None
-        found = store.entry_for(card_id, lang)
-        if found is None:
-            return None
-        used_lang, entry = found
-        rtype = {CANT_CONFIRM: "cant_confirm", NOT_OUR_AREA: "not_our_area"}.get(card_id, "answer")
-        reply = card_reply(card, used_lang, entry, rtype, self.verity.settings.audio_dir)
-        return self._spoken_reply(reply, base_url)
+        reply = self.verity.replay(card_id, lang)
+        return None if reply is None else self._spoken_reply(reply, base_url)
 
     # -- audio -------------------------------------------------------------------
 

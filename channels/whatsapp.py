@@ -20,6 +20,8 @@ DEDUP_SECONDS = 3600
 RATE_LIMIT = 10
 RATE_WINDOW = 60
 PENDING_SECONDS = 600
+# Replies whose link should show as a preview on WhatsApp (the fact-checker's or INEC's page).
+LINK_PREVIEW_TYPES = ("factcheck", "inec_statement")
 LANG_MEMORY_SECONDS = 1800
 # Replies to the language question: "1", "2", "3" (system_lines.CHOICE_NUMBERS), and
 # reply buttons with IDs lang_<code> (titles: 20 characters at most). Only languages
@@ -249,7 +251,10 @@ class WhatsAppHandler:
             except Exception as exc:  # noqa: BLE001 - fall back to "reply 1 or 2"
                 print(f"whatsapp: buttons failed, sending text: {exc}", file=sys.stderr)
         try:
-            self.graph.send_text(sender, reply.text)
+            if reply.type in LINK_PREVIEW_TYPES:
+                self.graph.send_text(sender, reply.text, preview_url=True)
+            else:
+                self.graph.send_text(sender, reply.text)
         except GraphError as exc:
             print(f"whatsapp: send failed: {exc}", file=sys.stderr)
             return

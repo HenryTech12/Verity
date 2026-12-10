@@ -76,6 +76,13 @@ class Settings:
     # true only once Zero Data Retention is switched on in Groq's Data Controls settings.
     groq_zdr: bool = False
     web_dir: str = "channels/web"
+    # Rumours (Part E): INEC statement cards and published fact-check cards, built by
+    # scripts/export_statements.py and scripts/export_factchecks.py. Optional: missing files mean
+    # none. FACTCHECK_THRESHOLD is their own, strict match threshold
+    # (scripts/choose_factcheck_threshold.py); while it is unset, no claim card is used.
+    factcheck_cards_path: str = "data/factchecks/factcheck_cards.json"
+    statement_cards_path: str = "data/inec_statements/statement_cards.json"
+    factcheck_threshold: float | None = None
 
     @classmethod
     def from_env(cls, env_file: str | os.PathLike | None = ".env", **overrides) -> "Settings":
@@ -134,6 +141,8 @@ class Settings:
                 problems.append("ROUTER=groq needs GROQ_MODEL (see .env.example for the chosen model).")
             if not self.router_timeout > 0:
                 problems.append("ROUTER_TIMEOUT must be a number of seconds above 0.")
+        if self.factcheck_threshold is not None and not 0 <= self.factcheck_threshold <= 1:
+            problems.append("FACTCHECK_THRESHOLD must be a number between 0 and 1.")
         if self.router_clean_threshold is not None and not 0 <= self.router_clean_threshold <= 1:
             problems.append("ROUTER_CLEAN_THRESHOLD must be a number between 0 and 1.")
         if problems:
@@ -239,7 +248,8 @@ INT_SETTINGS = ("whatsapp_max_age_seconds", "ig_poll_seconds", "ig_max_posts")
 
 
 def _coerce(name: str, value: str):
-    if name in ("threshold", "lang_min", "stt_timeout", "router_timeout", "router_clean_threshold"):
+    if name in ("threshold", "lang_min", "stt_timeout", "router_timeout", "router_clean_threshold",
+                "factcheck_threshold"):
         try:
             return float(value)
         except ValueError as exc:

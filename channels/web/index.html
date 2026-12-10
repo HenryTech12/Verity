@@ -76,6 +76,20 @@
         const p = document.createElement("p");
         p.textContent = data.error ? data.error.message : data.text;
         answer.appendChild(p);
+        // An INEC statement or a published fact-check: who said it, when, and a link to read it.
+        const claim = data.type === "factcheck" || data.type === "inec_statement";
+        if (claim && data.source && /^https:\/\//.test(data.source.url || "")) {
+          const meta = document.createElement("p");
+          meta.className = "claim-source";
+          meta.textContent = `${data.source.title} · ${data.source.section} · `;
+          const link = document.createElement("a");
+          link.href = data.source.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = data.type === "factcheck" ? "Read their check" : "Read the statement";
+          meta.appendChild(link);
+          answer.appendChild(meta);
+        }
         if (data.audio_url) {
           const audio = document.createElement("audio");
           audio.controls = true;
