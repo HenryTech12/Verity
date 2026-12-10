@@ -1,0 +1,5 @@
+# Fact-check cards (F-xxx), written by the team after reading each check on the publisher's own page.
+# Never paste the publisher's article text or headline here (a headline may go in notes as
+# "headline: ..." so the export can warn about copied wording). Summaries are in our own words,
+# at most 25 words, and never name private individuals. Export: python scripts/export_factchecks.py
+fc_id,status,publisher,site,review_url,review_date,rating,claim_summary_en,claim_summary_pcm,paraphrases_en,paraphrases_pcm,topic,checked_on,reviewer,expires_on,verified_on_page,notes
