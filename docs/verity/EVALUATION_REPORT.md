@@ -22,18 +22,23 @@ Our targets:
 
 ## 2. Test data
 
-- **Held-out set:** **[TO FILL: n questions per language, who wrote them, how]**. Written by
+- **Held-out set:** 202 questions in `eval/test_set.csv`, 101 English and 101 Pidgin, committed by Muiz on
+  9 December 2026 and frozen since. **[TO FILL: who wrote them, and how.]** Written by
   someone who has not seen the cards' paraphrases; each labelled with the expected card ID,
   C-000 (no card should match) or C-001 (partisan).
 - **Leakage check:** no test question is identical (after normalisation) to any card
-  question or paraphrase. **[TO FILL: how checked, e.g. a script comparing normalised texts.]**
+  question or paraphrase. Checked by `leaks()` in `eval/run_eval.py`, which normalises each
+  test question and each card question and paraphrase (any status) the way the engine does,
+  spelling variants included, and lists every exact match. Run on 10 December 2026 after the card
+  changes in PR #31: 0 matches.
 - **Spoken set:** **[TO FILL: number of recordings per language, speakers (consented), phones used]**.
 - **Off-topic set for the threshold:** `tests/dev_offtopic.csv` (20 questions) is used to
   choose THRESHOLD, so it must **not** be reused as the off-topic test set.
 
 ## 3. Baselines
 
-**[TO FILL]** on the same test set, for example:
+The organisers' notebook 03 matcher (character TF-IDF over the FAQ) is run on the same test
+set with `python eval/run_eval.py --baseline`. **[TO FILL: its results.]** Others worth adding:
 
 - word-only TF-IDF (no character n-grams);
 - character-only TF-IDF;
@@ -98,10 +103,12 @@ phone and by WhatsApp), findings. WCAG 2.2 AA check of the web page (Yusuf).
 make install
 make export            # real cards
 make threshold         # record THRESHOLD
-python eval/run_eval.py ...   # [TO FILL: exact command]
+make run &                                                       # serve the real cards
+python eval/run_eval.py --url http://localhost:8000 --tag router-off
+python eval/run_eval.py --baseline                               # notebook 03 baseline
 ```
 
-Environment: **[TO FILL: OS, Python version, git commit]**. The matcher is deterministic (no
+Environment: Linux, Python 3.13 (3.11+ supported). **[TO FILL: the git commit of the run.]** The matcher is deterministic (no
 random seed). Speech providers may change their models; record the provider and model
 (`STT_MODEL`) and the date.
 

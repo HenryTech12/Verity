@@ -11,7 +11,9 @@
   official documents; the organisers' synthetic FAQ provides the question list; test
   questions are written by the team. No real voters' messages are collected.
 - [x] **Nonpartisan.** No candidate or party names in any card; partisan questions get card
-  C-001 ("Verity only explains how voting works"). No persuasion, targeting or profiling.
+  C-001 ("Verity only explains how voting works"). A fixed pattern check (`engine/partisan.py`)
+  sends typed questions about who to vote for, who will win or which party is best to C-001
+  before matching, and never sends them to the router. No persuasion, targeting or profiling.
 - [x] **Human oversight.** Every answer is written and checked by people before it can be
   served; Verity decides nothing about any person.
 

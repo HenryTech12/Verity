@@ -47,8 +47,13 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
    `en` and `pcm_draft` columns), plus questions the team expects voters to ask.
    Answers: written by the team from official INEC publications and the Electoral Act 2026,
    each recorded in `sources/README.md` with its URL, download date and who downloaded it.
-   No scraping, and no use of live INEC systems. Time frame: **[TO FILL: dates the cards were written and checked]**.
-   **[TO FILL: list the source documents used.]**
+   No scraping, and no use of live INEC systems. Time frame: cards written 2–10 December 2026 (git history of `data/cards/cards.csv`);
+   **[TO FILL: dates the cards were checked.]**
+   Source documents cited by the cards (rows of `cards.csv`, 10 December 2026): Electoral Act 2026
+   (348 rows), Regulations and Guidelines for the Conduct of Elections 2026 (148), Regulations and
+   Guidelines for Political Parties 2026 (20), INEC's contact page (4) and the Policy on Election
+   Technology Acquisition and Deployment (PETAD) 2025 (4); 10 rows (C-000, C-001 and the system
+   cards) cite no document. Files, URLs and download dates are in `sources/README.md`.
 
 4. **Preprocessing.** `scripts/export_cards.py` validates every row and writes
    `cards.json`. At start-up, card texts are normalised exactly like user questions:
@@ -67,8 +72,8 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
 
 7. **Maintenance.** Owner: Yusuf Abdulwahab (card content), with Fakorode Henry (export and
    engine). Recheck every card against its source before each election cycle and whenever
-   INEC publishes new guidance; update `checked_on`. Report errors via **[TO FILL: GitHub
-   issues or team email]**. No retention issue, since the cards hold no personal data.
+   INEC publishes new guidance; update `checked_on`. Report errors via GitHub issues on
+   https://github.com/HenryTech12/Verity/issues. No retention issue, since the cards hold no personal data.
 
 8. **Known limitations and biases.**
    - English and Pidgin only so far; no reviewed Yoruba, Hausa or Igbo answers.

@@ -66,30 +66,33 @@ flowchart LR
    not live (Yoruba, Hausa, Igbo): "Verity is still learning…". Unsure: the language the
    WhatsApp user chose earlier, else "English or Pidgin?". With no model file every live
    language competes and the matcher chooses.
-4. **Router (only when `ROUTER=groq`):** after the free checks (input limits, small talk,
+4. **Partisan check:** a typed question matching the fixed patterns in `engine/partisan.py`
+   (who or which party to vote for or support, who will win, which candidate is best) gets
+   C-001 here, before the router and the matcher. Forwards keep their own path below.
+5. **Router (only when `ROUTER=groq`):** after the free checks (input limits, small talk,
    a language that isn't live), Groq is asked once for fixed labels, within 2 seconds, after emails, phone
    numbers, long numbers and ID-like codes are replaced with placeholders (`engine/redact.py`).
    `partisan` gives C-001; `event_claim` gives C-000, typed or forwarded. If the language
    detector is unsure, a live `lang` label replaces the "English or Pidgin?" question. No
    labels (slow, down, invalid) means the steps below run exactly as with the router off.
-5. **Match:** normalise, score every card, take the best. **Forwarded messages** also go
+6. **Match:** normalise, score every card, take the best. **Forwarded messages** also go
    through the rumour sorter: an event claim (or an unsure call, below 0.6) gets C-000; an
    off-topic or partisan message gets C-001 only if the match is C-001, else C-000; a
    process question gets the matched card with the rumour prefix. With no model file,
    every forwarded message is treated as an event claim and gets C-000 (the plan's
    fallback, "treat forwards as event claims"); `/v1/health` shows `models.rumour_sorter`.
    With labels, a forward gets C-000 if either the sorter or the labels call it an event claim.
-6. **Decide:** below THRESHOLD gives C-000; C-001 gives the partisan refusal; otherwise the
+7. **Decide:** below THRESHOLD gives C-000; C-001 gives the partisan refusal; otherwise the
    card's answer plus "Source: title, section." (with the rumour prefix for forwarded messages).
    With labels and no card from the original text: a `question` label tries its plain
    English version against the English cards (same index, `ROUTER_CLEAN_THRESHOLD`), and
    keeps the card only if it is in the labelled area; the voter gets that card's entry in
    their language. A `small_talk` label gives the intro line.
-7. **Output:** text, plus the card's audio clip for voice questions; on the phone, the clip
+8. **Output:** text, plus the card's audio clip for voice questions; on the phone, the clip
    or the text spoken by YarnGPT or Twilio. The phone call goes: language key (1 English,
    2 Pidgin) → question → answer → menu (1 hear it again, 2 ask another), up to 3
    questions per call. The call's state travels in Twilio's action URLs; nothing is stored.
-8. **Log:** time, channel, language, card ID, score, refused, latency, error code, and the
+9. **Log:** time, channel, language, card ID, score, refused, latency, error code, and the
    router's labels (`router`, `router_kind`, `router_area`, `matched_via`), never text.
 
 **Where personal data appears:** message text, audio, transcripts and sender IDs exist only
@@ -146,9 +149,12 @@ it get C-000.
 ## 7. Deployment and operations
 
 - **Local:** `make install`, `make run-dev` (dummy cards) or `make export && make run`.
-- **Needs:** Python 3.11+ and ffmpeg; no database server or GPU. **[TO FILL: memory use measured on the host.]**
+- **Needs:** Python 3.11+ and ffmpeg; no database server or GPU. On Render (512 MB instance), the backend used about 125–205 MB of memory with the development cards loaded (Render metrics, 10 December 2026).
 - **Public:** one small server or container behind HTTPS, with `PUBLIC_BASE_URL` set.
-  **[TO FILL: where the demo is hosted.]**
+  The demo runs on Render: the backend as a web service (https://verity-wg3x.onrender.com, deployed
+  from `main`) and the web app in `verity-frontend/` as a static site
+  (https://verity-web-bje9.onrender.com, `VITE_API_BASE_URL` set to the backend). The backend's
+  `CORS_ORIGINS` lists the static site.
 - **Monitoring:** `GET /v1/health` (cards live, languages, missing audio); refusal rate and
   latency from the request log.
 - **Offline:** none; the phone line is the low-bandwidth option (works on any phone, no data).
