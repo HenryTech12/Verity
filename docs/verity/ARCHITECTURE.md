@@ -45,7 +45,7 @@ flowchart LR
 | `training/` | Data download and training scripts for both models | Python | Henry |
 | `engine/router.py`, `engine/groq_client.py`, `engine/redact.py`, `engine/prompts/router_v1.txt` | Optional Groq router (`ROUTER=groq`, off by default): fixed labels only, never text for voters | httpx | Henry |
 | `engine/reply.py` | Threshold, refusal cards, source line, rumour prefix, audio | Python | Henry |
-| `engine/system_lines.py` | Every non-card line, in English and Pidgin | Python | Henry (Pidgin review: [TO FILL]) |
+| `engine/system_lines.py` | Every non-card line, in English, Pidgin and Yoruba | Python | Henry (Pidgin and Yoruba review: Abdulwahab Yusuf, 10 December 2026) |
 | `engine/service.py` | The pipeline every channel calls | Python | Henry |
 | `engine/speech.py` | ffmpeg conversion, limits, speech provider registry | ffmpeg, httpx | Henry; provider choice Muiz |
 | `engine/ocr.py` | Picture reading: checks, shrinks, reads lines (RapidOCR) | rapidocr, onnxruntime, Pillow | Henry |
