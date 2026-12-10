@@ -291,6 +291,7 @@ Before anything is sent, `engine/redact.py` replaces email addresses, phone numb
 | `GROQ_BASE_URL` | `https://api.groq.com/openai/v1` | |
 | `GROQ_MODEL` | `openai/gpt-oss-20b` in `.env.example` | A production model with strict Structured Outputs |
 | `GROQ_REASONING_EFFORT` | `low` | Sent to reasoning models; `none` sends nothing |
+| `GROQ_MAX_TOKENS` | `512` | Most tokens Groq may write per request, reasoning included. Groq counts the prompt plus this against the tokens-per-minute limit (6,000 on the free plan), so with no cap every request can get 429 |
 | `ROUTER_TIMEOUT` | `2.0` | Seconds for the whole call, one retry included |
 | `ROUTER_CLEAN_THRESHOLD` | `THRESHOLD` | Threshold for pass 2. Tune it on the development set, never the test set |
 | `GROQ_ZDR` | `false` | Set to `true` only once Zero Data Retention is on |

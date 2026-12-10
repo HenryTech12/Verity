@@ -53,6 +53,10 @@ class GroqClient:
             "model": s.groq_model,
             "messages": messages,
             "temperature": 0,
+            # Caps the reply, reasoning included. Groq checks prompt + this cap against the
+            # tokens-per-minute limit; with no cap it assumes the model's maximum.
+            # https://console.groq.com/docs/rate-limits
+            "max_completion_tokens": s.groq_max_tokens,
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": name, "strict": True, "schema": schema},
@@ -77,7 +81,7 @@ class GroqClient:
                 failure = GroqError("network", f"network error: {type(exc).__name__}")
                 continue
             if resp.status_code == 429:
-                raise GroqError("rate_limited", "Groq returned 429 (rate limited)")
+                raise GroqError("rate_limited", _error_text(resp))
             if resp.status_code >= 500:
                 failure = GroqError(f"http_{resp.status_code}", f"Groq returned {resp.status_code}")
                 continue
