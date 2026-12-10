@@ -254,7 +254,7 @@ Things to know before using it:
 
 ## Yoruba
 
-The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
+The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Draft Yoruba rows for C-000, C-001 and the demo cards are in `data/cards/cards.csv`, waiting for a Yoruba speaker's review. For testing now, `CARDS_PATH=data/cards/dev_cards_yo.json` serves the development cards with Yoruba added (test answers only). Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
 
 What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV, each with a native-speaker `reviewer`):
 

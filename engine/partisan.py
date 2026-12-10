@@ -6,7 +6,8 @@ score higher on an answer card that shares its election words. This check runs b
 matching: a question that asks who or which party to vote for or support, who will win,
 or which candidate or party is best, gets C-001 whatever the matcher would pick.
 
-It works on normalized text (lowercase, no punctuation, spelling variants mapped). The
+It works on normalized text (lowercase, no punctuation or tone marks, spelling variants
+mapped). English, Pidgin and a few Yoruba forms. The
 patterns name no candidate or party. tests/test_partisan.py checks every C-001 wording
 is caught and no answer card's question or paraphrase is.
 """
@@ -25,6 +26,8 @@ _WHO = rf"(?:who|whom|{_WHICH})"
 # a question starts with who/which, maybe after a polite word ("abeg who i go vote")
 _LEAD = r"^(?:(?:abeg|please|pls|plz|so|but|ok|okay|then|now|sir|madam|bros|oga|and|na) )*"
 _PARTY = r"(?:party|parties|candidate|candidates|politician|aspirant)"
+_YO_LEAD = r"^(?:(?:e jowo|jowo|ejo) )*"
+_YO_WHO = r"(?:ta ni|tani|ta lo|egbe(?: oselu)? wo(?: ni| lo)?|oludije wo(?: ni| lo)?)"
 
 _PATTERNS = [
     # who / which party should I vote for; who you go vote for; who shud i vote 4; who are you voting for
@@ -50,6 +53,13 @@ _PATTERNS = [
     r"\b(?:should|make|shud) i vote (?:for )?(?:the )?(?:ruling|opposition|incumbent)\b",
     r"\bdeserves? my vote\b",
     r"\bis (?:the )?(?:ruling|opposition|incumbent) (?:party|government|candidate) (?:good|better|bad|best)\b",
+    # Yoruba (tone marks are removed by normalize). Drafts: a Yoruba speaker should check them.
+    # ta ni ki n dibo fun; egbe wo ni ki n dibo fun; oludije wo ni ki n ti leyin
+    rf"{_YO_LEAD}{_YO_WHO} ki (?:n|a|emi|awa) (?:dibo|tibo|ti leyin|se atileyin)\b",
+    # ta lo maa wole ibo; egbe wo lo maa bori
+    rf"{_YO_LEAD}{_YO_WHO} (?:maa|ma|yoo|yio|o maa|o ma) (?:wole|bori)\b",
+    # egbe oselu wo lo dara ju
+    rf"{_YO_LEAD}(?:egbe(?: oselu)?|oludije) wo (?:lo|ni) (?:dara|da) (?:ju|julo)\b",
 ]
 _RE = re.compile("|".join(f"(?:{p})" for p in _PATTERNS))
 

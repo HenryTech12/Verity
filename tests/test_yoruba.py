@@ -193,3 +193,26 @@ def test_phone_offers_yoruba_only_when_ready(yo_verity, yo_settings, verity, set
     assert root.find("Play") is not None
     # English callers keep the English speech language.
     assert parse(phone.language("1", retry=False)).find("Gather").get("language") == "en-NG"
+
+
+# -- the Yoruba practice file served on Render (data/cards/dev_cards_yo.*) ----------
+
+
+def test_yoruba_practice_file_matches_the_development_cards():
+    import csv as _csv
+    from tests.conftest import DEV_CSV
+
+    yo_csv = DEV_CSV.with_name("dev_cards_yo.csv")
+    with open(yo_csv, newline="", encoding="utf-8") as fh:
+        rows = list(_csv.DictReader(fh))
+    # English and Pidgin rows are exactly the development cards'; only Yoruba rows are added.
+    assert [r for r in rows if r["lang"] != "yo"] == dev_rows()
+    yo = [r for r in rows if r["lang"] == "yo"]
+    assert {r["card_id"] for r in yo} == {r["card_id"] for r in dev_rows()}
+    for r in yo:
+        if r["card_id"].startswith("C-9"):
+            assert r["answer"] == TEST_ANSWER
+    # The committed JSON is a fresh export of the CSV (Render serves it as it is).
+    cards, report = build_cards(rows, include_drafts=True)
+    assert not report["errors"]
+    assert json.loads(yo_csv.with_suffix(".json").read_text(encoding="utf-8")) == json.loads(json.dumps(cards))

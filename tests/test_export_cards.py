@@ -58,7 +58,7 @@ def test_clean_export_of_dev_cards():
 def test_card_sheet_exports_nothing_live_but_is_valid():
     cards, report = build_cards(read_rows(SKELETON_CSV), include_drafts=False)
     assert cards == [] and report["errors"] == []
-    assert len(read_rows(SKELETON_CSV)) == 534  # C-000..C-002, C-101..C-369 less 5 merged cards, en and pcm; all draft
+    assert len(read_rows(SKELETON_CSV)) == 552  # C-000..C-002, C-101..C-369 less 5 merged cards, en and pcm; 18 yo; all draft
 
 
 def test_bad_id_lang_status():
