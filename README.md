@@ -172,7 +172,7 @@ Start the server (`make run` or `make run-dev`) and open a tunnel to port 8000, 
 
 Verity only ever replies to messages people send it; it never messages anyone first.
 
-What users see: blue ticks and "typing…" straight away; the answer with its source; for a voice note, the text answer and the card's audio clip. If the language is unclear, two buttons (English, Pidgin); typing 1 or 2 also works. Messages Meta redelivers after downtime are skipped if older than `WHATSAPP_MAX_AGE_SECONDS` (default 600). Voice notes need `STT_PROVIDER` set; a transcription that takes longer than `STT_TIMEOUT` (20 s) gets the "couldn't hear that" line.
+What users see: blue ticks and "typing…" straight away; the answer with its source; for a voice note, the text answer and the card's audio clip. If the language is unclear, two buttons (English, Pidgin); typing 1 or 2 also works. A message that matches no card in any language ("Hu") skips the buttons and gets the "can't confirm" reply. Messages Meta redelivers after downtime are skipped if older than `WHATSAPP_MAX_AGE_SECONDS` (default 600). Voice notes need `STT_PROVIDER` set; a transcription that takes longer than `STT_TIMEOUT` (20 s) gets the "couldn't hear that" line.
 
 ### 3. Instagram (replies under comments on Verity's posts)
 
@@ -254,7 +254,7 @@ Things to know before using it:
 
 ## Yoruba
 
-The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
+The engine and every channel are ready for Yoruba; it switches on by itself once **reviewed Yoruba cards** are live. Draft Yoruba rows for C-000, C-001 and the demo cards are in `data/cards/cards.csv`, waiting for a Yoruba speaker's review. For testing now, `CARDS_PATH=data/cards/dev_cards_yo.json` serves the development cards with Yoruba added (test answers only). Until then nothing changes for voters: Yoruba questions get "Verity is still learning Yoruba…".
 
 What turns on when Yoruba cards are live (rows with `lang` `yo` in the cards CSV, each with a native-speaker `reviewer`):
 

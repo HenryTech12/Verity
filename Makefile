@@ -3,7 +3,7 @@ PYTHON ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo pytho
 CARDS ?= data/cards/cards.json
 PORT ?= 8000
 
-.PHONY: install export export-dev threshold threshold-dev audio run run-dev test
+.PHONY: install export export-dev export-dev-yo threshold threshold-dev audio run run-dev test
 
 install:
 	python -m venv .venv
@@ -11,6 +11,9 @@ install:
 
 export:
 	$(PYTHON) scripts/export_cards.py --in data/cards/cards.csv --out data/cards/cards.json
+
+export-dev-yo:
+	$(PYTHON) scripts/export_cards.py --in data/cards/dev_cards_yo.csv --out data/cards/dev_cards_yo.json --include-drafts
 
 export-dev:
 	$(PYTHON) scripts/export_cards.py --in data/cards/dev_cards.csv --out data/cards/dev_cards.json --include-drafts

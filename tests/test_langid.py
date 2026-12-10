@@ -99,6 +99,14 @@ def test_unsure_detection_asks_english_or_pidgin(verity_with):
     assert reply.type == "language_check" and reply.refused
 
 
+def test_unsure_detection_skips_the_question_when_nothing_matches(verity_with):
+    # "Hu" matches no card in any language: C-000 straight away, no "English or Pidgin?".
+    v = verity_with(FixedDetector("en", 0.4))
+    reply = v.ask("Hu")
+    assert reply.type == "cant_confirm" and reply.card_id == "C-000" and reply.lang == "en"
+    assert v.ask("Hu", lang_hint="pcm").lang == "pcm"
+
+
 def test_unsure_detection_uses_the_users_earlier_choice(verity_with):
     v = verity_with(FixedDetector("en", 0.4))
     assert v.ask("Can I vote without a PVC?", lang_hint="pcm").lang == "pcm"
