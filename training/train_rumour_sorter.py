@@ -12,7 +12,7 @@ Training data:
 - process_question: every card question and paraphrase, and the organisers' FAQ questions
 - off_topic_or_partisan: tests/dev_offtopic.csv and the C-001 paraphrases
 
-Split before training: the claims 80/20 by claim_id, cards and FAQ rows by card,
+Split before training: the claims 80/20 by sentence template (place names removed), cards and FAQ rows by card,
 off-topic rows one by one. The frozen test set is never used.
 
 Model: logistic regression on TF-IDF features (words 1-2 and characters 2-5). The
@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -41,6 +42,16 @@ OFFTOPIC_PATH = ROOT / "tests/dev_offtopic.csv"
 
 
 # ------------------------------------------------------------------ labels
+
+PLACE = re.compile(r"\b[A-Z][a-z]+(?: [A-Z][a-z]+)? LGA-\d+\b")
+
+
+def claim_template(text: str) -> str:
+    """The claim with its place name removed. The 300 claims are about 21 sentences repeated
+    for different places, so they are split by this, never by claim_id: a held-out claim
+    must not have a twin in training that differs only in the state or LGA."""
+    return PLACE.sub("<PLACE>", text.strip())
+
 
 def make_template(path: Path = LABELS_PATH) -> int:
     if path.exists():
@@ -72,7 +83,7 @@ def read_labels(path: Path = LABELS_PATH) -> tuple[list[dict], list[str]]:
             if label not in CLASSES:
                 problems.append(f"row {n}: class {label!r} is not one of {', '.join(CLASSES)}")
                 continue
-            items.append({"text": row["text"], "label": label, "group": f"claim:{row['claim_id']}",
+            items.append({"text": row["text"], "label": label, "group": f"claim:{claim_template(row['text'])}",
                           "source": "claims", "lang": row.get("language", "")})
     if unlabelled:
         problems.append(f"{unlabelled} rows have no agreed class yet (skipped)")

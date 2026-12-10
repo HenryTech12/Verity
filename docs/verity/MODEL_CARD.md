@@ -135,7 +135,15 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
   The sorter ships only if no held-out event claim reaches the matcher. Until it ships
   (no `models/rumour_sorter.joblib`), every forward and Instagram tag gets C-000, so a
   forwarded rumour can never get an answer card; forwarded genuine questions get C-000 too.
-  **[TO FILL: sorter results from `training/train_rumour_sorter.py`, with date.]**
+  **Result (10 December 2026): it does not ship.** The organisers' 300 claims are 21 sentences
+  repeated for different places, so they are split by sentence (place names removed), never
+  by claim ID: a split by claim ID put twins of every held-out claim in training and passed
+  (0 of 60 reached the matcher), which only measured memorising. Split by sentence (seed 13),
+  10 of 63 held-out event claims would reach the matcher (all one observer-report sentence,
+  "Polling unit in ... opened on schedule", which reads like a process question); 98.8% of
+  process questions were kept. Other seeds gave 0 to 47; the seed was not chosen from these.
+  So `models/rumour_sorter.joblib` is not shipped and every forward gets C-000, as above.
+  More varied event claims are needed. Report: `eval/results/rumour_sorter_20261210T215955Z.json`.
 - **Two questions in one message:** Verity answers the best match and adds "Ask one
   question at a time".
 - **Router (ROUTER=groq):** any failure, delay over `ROUTER_TIMEOUT` or invalid label
