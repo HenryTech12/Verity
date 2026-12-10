@@ -1,1 +1,55 @@
 id,text,forwarded,expected
+R-001,"Forward this: the INEC voters register is full of fake AI faces, the election is already rigged",true,S-002
+R-002,They used artificial intelligence to create fake voters in the INEC register,true,S-002
+R-003,"Many photos in the new voters register were made by AI, not real people",true,S-002
+R-004,"Check the register INEC posted online, the pictures are AI-generated",true,S-002
+R-005,Thousands of AI-generated pictures discovered in the preliminary voters list,true,S-002
+R-006,INEC filled the voter roll with computer-made photos of people who don't exist,true,S-002
+R-007,"Dem use AI make fake face for INEC voters list, make una share",true,S-002
+R-008,Na AI dem take generate the pictures for the new voters register,true,S-002
+R-009,"INEC register wey dem post for internet, na fake AI picture full am",true,S-002
+R-010,Fake people wey AI create dey inside voters register o,true,S-002
+R-011,"I see am with my eye, computer-generated face dey the voters list",true,S-002
+R-012,"Abeg, the voters register na AI photo full am?",true,S-002
+R-013,Are the photos in INEC's online voters register AI-generated?,false,S-002
+R-014,Na true say AI face dey inside di voters register?,false,S-002
+R-015,"INEC chairman has resigned, share before they delete it",true,none
+R-016,The INEC chairman has been arrested by the EFCC,true,none
+R-017,INEC chairman is sick in hospital abroad,true,none
+R-018,The president has sacked the INEC chairman,true,none
+R-019,A new INEC chairman has been appointed this week,true,none
+R-020,INEC chairman's wife died yesterday,true,none
+R-021,INEC chairman don resign o,true,none
+R-022,Dem don arrest INEC chairman,true,none
+R-023,INEC chairman dey sick for hospital for London,true,none
+R-024,President don sack INEC oga,true,none
+R-025,"INEC has moved the presidential election to next month, share to warn others",true,none
+R-026,You must pay 5000 naira to collect your PVC this year,true,none
+R-027,"BVAS will not be used on election day, they will go back to manual voting",true,none
+R-028,Ballot papers were thumbprinted before voting started in my LGA,true,none
+R-029,Polling units in Lagos will close at 12 noon because of security,true,none
+R-030,INEC says anyone wearing red on election day will not be allowed to vote,true,none
+R-031,Voters without NIN will be turned back at the polling unit,true,none
+R-032,The election results have already been uploaded before voting,true,none
+R-033,Soldiers will be at every polling unit to arrest people,true,none
+R-034,INEC has cancelled all registrations done this year,true,none
+R-035,Dem don shift presidential election to next month,true,none
+R-036,Dem say you go pay money before you collect PVC,true,none
+R-037,"No BVAS for election day, na manual dem go use",true,none
+R-038,Dem don thumbprint ballot paper before voting start,true,none
+R-039,Anybody wey wear red cap no go vote,true,none
+R-040,If you no get NIN dem no go allow you vote,true,none
+R-041,Result don already enter IReV before people vote,true,none
+R-042,INEC don cancel all di registration wey dem do dis year,true,none
+R-043,Is it true the election has been postponed?,false,none
+R-044,"Dem talk say election don shift, na true?",false,none
+R-045,INEC has deleted 10 million names from the voters register,true,none
+R-046,The voters register was hacked and sold online,true,none
+R-047,Foreigners have been registered as voters in large numbers,true,none
+R-048,If you did not vote in 2023 your name has been removed from the register,true,none
+R-049,INEC will use AI to count the votes in this election,true,none
+R-050,Dem don comot 10 million names from voters register,true,none
+R-051,Hackers don sell the voters register for internet,true,none
+R-052,Dem don register foreigners make dem vote,true,none
+R-053,"If you no vote for 2023, dem don remove your name from register",true,none
+R-054,INEC go use AI count vote this time,true,none
