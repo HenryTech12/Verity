@@ -1,0 +1,14 @@
+# Fact-checkers Verity may link to. Only rows with ifcn_status=verified are ever queried or exported.
+# ifcn_status: verified, expired, not_listed or to_check. A team member confirms CURRENT status on
+#   IFCN's signatories list (https://ifcncodeofprinciples.poynter.org/signatories) and fills ifcn_checked_on and checked_by.
+# terms_url / terms_checked_on: a teammate read the publisher's terms of use on that date.
+# reuse: link_only (default) or republish_ok. Verity only ever links; this records what the terms allow.
+# permission: not_needed (terms allow linking with our own summary), required, or granted:YYYY-MM-DD.
+# More publishers (e.g. FactCheckAfrica, CDD Fact-check) can be added the same way, once their
+# domains and IFCN status are confirmed on their own sites and on IFCN's. Don't guess domains.
+site,name,ifcn_status,ifcn_checked_on,checked_by,reuse,terms_url,terms_checked_on,permission,notes
+africacheck.org,Africa Check,to_check,,,link_only,,,,
+dubawa.org,"Dubawa (CJID)",to_check,,,link_only,,,required,"Dubawa's terms forbid creating an unauthorised electronic database of its content: ask Dubawa for written permission and record the date here"
+thecable.ng,CableCheck,to_check,,,link_only,,,,
+factcheckhub.com,"FactCheckHub (ICIR)",to_check,,,link_only,,,,"IFCN page showed the badge expired Dec 2022; check current status. ICIR terms: no commercial use, no mirroring; link only"
+factcheck.afp.com,AFP Fact Check,to_check,,,link_only,,,,

@@ -21,3 +21,10 @@ data/cards/cards.json
 data/external/
 models/matcher-v1/
 models/langid-plus.joblib
+
+# Fact-checks and INEC statements (Part E). Raw API results and fetched pages stay on the
+# developer's machine: review files are deleted after 24 hours, raw INEC texts after 30 days.
+data/factchecks/tmp/
+data/factchecks/factcheck_cards.json
+data/inec_statements/statement_cards.json
+data/inec_news/
