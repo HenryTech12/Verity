@@ -11,7 +11,8 @@ Every reply is one of:
 
 1. a human-checked **answer card**, quoted word for word, followed by its source;
 2. card **C-000**: "We can't confirm that", plus the official INEC route;
-3. card **C-001**: "Verity only explains how voting works" (partisan questions);
+3. card **C-001**: "Verity only explains how voting works" (partisan questions, caught by the
+   matcher or, before matching, by the fixed patterns in `engine/partisan.py`);
 4. a fixed **system line** (greeting, "please ask one question at a time", errors).
 
 ## 2. Data

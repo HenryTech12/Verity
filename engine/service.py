@@ -20,6 +20,7 @@ from engine.reply import (Reply, audio_path_for, card_reply, decide, factcheck_r
 from engine.system_lines import language_options, language_question, line, small_talk, wants_human
 from engine import speech
 from engine import langid, triage
+from engine.partisan import is_partisan
 from engine.langid import LanguageDetector, load_detector
 from engine import router
 from engine.router import Labels
@@ -214,6 +215,13 @@ class Verity:
                 # review) rather than an English intro that looks like it wasn't understood.
                 return self._not_live(chat_lang)
             return system_reply(key, self._small_talk_lang(chat_lang, lang), refused=False)
+        if not forwarded and is_partisan(norm):
+            # A typed question asking for a view on candidates or parties gets C-001 whatever
+            # the matcher picks: a reworded one can share election words with an answer card.
+            # It returns before the router, so the question is never sent to Groq. Forwards
+            # keep their own path (rumour sorter, C-000 fallback).
+            match = engine.matcher.best(text, lang=lang, langs=langs)
+            return self._card_reply(NOT_OUR_AREA, "not_our_area", lang or (match.lang if match else None))
         # The free checks are done: from here the router may be asked (ROUTER=groq).
         labels = turn.labels() if turn else None
         match = engine.matcher.best(text, lang=lang, langs=langs)

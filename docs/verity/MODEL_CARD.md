@@ -90,7 +90,11 @@ large enough.
 Development check only (dummy cards, **not** a result): on the 6 development cards, holding
 out each of 31 paraphrases at THRESHOLD = 0.338 gave 27 correct, 3 wrong card, 1 refused.
 
-**Baseline:** **[TO FILL]**, e.g. word-only TF-IDF or exact keyword match, on the same test set.
+**Baseline:** the organisers' notebook 03 matcher (character TF-IDF over the FAQ questions in
+`data/synthetic/voter_info_faq_multilingual.csv`), run on the same test set with
+`python eval/run_eval.py --baseline` (9 December 2026): correct card English 87.5%,
+Pidgin 63.8%; it never refuses, so it answered all 42 must-refuse questions (16 partisan).
+See [EVALUATION_REPORT.md](EVALUATION_REPORT.md#3-baselines).
 
 ## Error analysis
 
@@ -191,7 +195,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 
 ## Maintenance
 
-- Owner: Team Verity. **[TO FILL: contact for issues, e.g. a team email or GitHub issues.]**
+- Owner: Team Verity. Report issues on https://github.com/HenryTech12/Verity/issues.
 - Cards are rechecked against sources before each election cycle (`checked_on` per card).
 - After any card change: export, rerun `make threshold`, rerun the evaluation, then reload.
 - Monitoring: refusal rate and card frequency from the request log; a rising refusal rate

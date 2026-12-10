@@ -31,8 +31,9 @@ Our targets:
   (e.g. "PBC" for PVC, "I neck" for INEC), rumour, must_refuse. No real party or candidate
   names. **Drafted with AI assistance, then edited and checked by Muiz;** not shared with
   the card writers.
-- **Leakage check:** `eval/run_eval.py` normalises every test question and every card
-  question and paraphrase the same way the engine does, and stops if any are identical.
+- **Leakage check:** `leaks()` in `eval/run_eval.py` normalises each test question and each
+  card question and paraphrase (any status) the way the engine does, spelling variants
+  included, and lists every exact match.
   On 10 December, three new paraphrases were found identical to test questions (T-0034,
   T-0105, T-0109). Those card wordings were changed the same day (pull request #31 and
   branch `fix/paraphrase-and-labels`), the test set was left unchanged, and the check then
@@ -124,10 +125,12 @@ phone and by WhatsApp), findings. WCAG 2.2 AA check of the web page (Yusuf).
 make install
 make export            # real cards
 make threshold         # record THRESHOLD
-python eval/run_eval.py ...   # [TO FILL: exact command]
+make run &                                                       # serve the real cards
+python eval/run_eval.py --url http://localhost:8000 --tag router-off
+python eval/run_eval.py --baseline                               # notebook 03 baseline
 ```
 
-Environment: **[TO FILL: OS, Python version, git commit]**. The matcher is deterministic (no
+Environment: Linux, Python 3.13 (3.11+ supported). **[TO FILL: the git commit of the run.]** The matcher is deterministic (no
 random seed). Speech providers may change their models; record the provider and model
 (`STT_MODEL`) and the date.
 
