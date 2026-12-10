@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verity privacy policy</title>
+<style>
+  :root { --bg: #ffffff; --text: #1b2621; --muted: #55625c; --accent: #0b6e4f; --line: #dfe7e3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1714; --text: #e6eeea; --muted: #a3b2ab; --accent: #4fc79a; --line: #26332e; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { color: var(--accent); margin-bottom: 4px; }
+  h2 { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 1.2em; }
+  .updated { color: var(--muted); margin-top: 0; }
+  a { color: var(--accent); }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Verity privacy policy</h1>
+<p class="updated">Last updated: {{UPDATED}}</p>
+
+<p>Verity answers questions about how to vote in Nigeria, on WhatsApp, Instagram, by phone and
+on the web, in English and Pidgin. Every answer is written and checked by people beforehand;
+Verity picks the stored answer that matches your question. Verity is an independent
+voter-information service, <strong>not INEC</strong>: it answers from INEC's official documents, and it is
+nonpartisan.</p>
+
+<p>The short version: <strong>Verity does not keep your messages, voice notes, phone number,
+WhatsApp ID, Instagram ID or username.</strong></p>
+
+<h2 id="what-we-receive">What Verity receives</h2>
+<ul>
+  <li><strong>WhatsApp:</strong> the messages and voice notes you send to Verity's number, and the
+    WhatsApp ID Meta sends with them, so the reply reaches you.</li>
+  <li><strong>Instagram:</strong> comments on Verity's posts and posts that mention Verity, with
+    the comment and post IDs.</li>
+  <li><strong>Phone:</strong> the text of what you say, as recognised by Twilio's speech
+    recognition, and the keys you press. Verity never reads your phone number.</li>
+  <li><strong>Web:</strong> the question you type or record.</li>
+</ul>
+<p>This is used for one thing: to choose the matching answer and send it back to you.</p>
+
+<h2 id="what-we-keep">What Verity keeps</h2>
+<ul>
+  <li><strong>Never stored:</strong> message text, transcripts, audio, phone numbers, WhatsApp IDs,
+    Instagram user IDs and usernames. None of these are written to logs, files or a database.</li>
+  <li><strong>Held in memory for a short time only (WhatsApp):</strong> while Verity asks which
+    language you want, your question waits for up to 10 minutes; your language choice is
+    remembered for up to 30 minutes; and your WhatsApp ID is used to limit how many messages
+    are answered per minute. This memory is lost whenever the service restarts.</li>
+  <li><strong>Phone calls:</strong> nothing about the call is stored on Verity's side, and no
+    recording is made.</li>
+  <li><strong>An anonymous request log:</strong> the time, the channel, the language, which stored
+    answer was sent, how close the match was, whether Verity declined to answer, how long it
+    took, and any error code. It contains nothing that identifies you.</li>
+  <li><strong>Instagram comment and post IDs</strong>, so Verity never replies to the same comment
+    twice. These IDs don't include who wrote the comment.</li>
+</ul>
+<p>Verity does not use cookies, does not show ads, does not sell data and does not use your
+questions to train any model.</p>
+
+<h2 id="providers">Services that handle your data</h2>
+<p>Verity runs on the following services. Each processes data under its own privacy policy:</p>
+<ul>
+  <li><strong>Meta</strong> (WhatsApp and Instagram) delivers messages and comments between you
+    and Verity.</li>
+  <li><strong>Twilio</strong> connects phone calls and turns what you say into text.</li>
+{{SPEECH}}
+{{GROQ}}
+  <li><strong>Render</strong> hosts Verity. Its standard request logs record the network address
+    of whoever connects to the service (for WhatsApp, Instagram and phone, that is Meta's or
+    Twilio's servers, not your phone).</li>
+</ul>
+<p>Some replies link to fact-checks published by independent fact-checking organisations; opening a
+link takes you to their website. Verity never sends your messages to fact-checkers.</p>
+
+<h2 id="data-deletion">Deleting your data</h2>
+<p>Verity keeps nothing that is linked to you, so there is nothing for Verity to delete. To
+remove the conversation from your own device or account:</p>
+<ul>
+  <li><strong>WhatsApp:</strong> delete the chat with Verity in WhatsApp.</li>
+  <li><strong>Instagram:</strong> delete your comment on Instagram.</li>
+</ul>
+<p>Copies held by Meta or Twilio follow their own policies and deletion tools.</p>
+{{CONTACT}}
+<h2 id="changes">Changes</h2>
+<p>If this policy changes, this page will be updated and the date at the top will change.</p>
+</main>
+</body>
+</html>

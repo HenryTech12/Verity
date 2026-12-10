@@ -4,7 +4,9 @@
 
 - [x] **No live or institutional system accessed or tested.** Verity never calls or scrapes INEC
   portals (voter verification, polling unit locator, IReV). Card answers come from
-  published documents, downloaded and listed in `sources/`.
+  published documents, downloaded and listed in `sources/`. The INEC news fetcher
+  (`scripts/fetch_inec_news.py`) is **off** until the organisers confirm in writing that an
+  automated read of INEC's public news pages is acceptable.
 - [x] **Only synthetic, public or authorised data.** Cards are written by the team from public
   official documents; the organisers' synthetic FAQ provides the question list; test
   questions are written by the team. No real voters' messages are collected.
@@ -23,8 +25,16 @@
 | **Bias against a language or accent** | Pidgin speakers, Yoruba/Hausa/Igbo speakers, strong accents | High (speech) | Medium | Separate Pidgin index; "English or Pidgin?" check; voice and text both available; per-language evaluation | Medium: no reviewed Yoruba, Hausa or Igbo cards yet |
 | **Privacy breach** | Voters whose number or voice is exposed | Low (our side) | High | Verity stores no text, transcripts, audio, phone numbers or IDs; log has no such columns; secrets only in `.env` | Third-party retention (see §3) |
 | **Misuse by bad actors** (screenshot out of context, fake "Verity" accounts) | The public | Medium | Medium | Every answer includes its source; official channels to be listed publicly | Medium |
-| **Adversarial manipulation** (spam, forged webhooks, prompt-style tricks) | Service availability, costs | Medium | Low–Medium | Webhook signatures checked (Meta HMAC, Twilio signature); 10 messages/minute per WhatsApp sender; duplicate messages dropped; no language model to manipulate | Low |
+| **Adversarial manipulation** (spam, forged webhooks, prompt-style tricks) | Service availability, costs | Medium | Low–Medium | Webhook signatures checked (Meta HMAC, Twilio signature); 10 messages/minute per WhatsApp sender; duplicate messages dropped; the LLM's output is limited to fixed labels; anything else is ignored and today's path is used; the voter's text is sent as data, never as instructions | Low |
 | **Over-reliance** (treating Verity as INEC) | Voters | Medium | Medium | Footer and replies say answers come from INEC sources; refusals point to INEC; "not approved for operational use" | Medium |
+| **Groq slow or down** (ROUTER=groq) | Voters waiting for a reply | Medium | Low | 2-second limit for the whole call, retries included; any failure or invalid label gives exactly the reply the router-off path gives; `/v1/health` shows the last error code; the log counts fallbacks | Low |
+| **Wrong router label** (ROUTER=groq) | Voters refused a question Verity could answer | Medium | Low | A label can only lead to C-000, C-001 or a checked card: the original text is matched first, so a wrong area never blocks today's answer; ships only if the eval comparison shows more correct cards and no drop in correct refusals | Low |
+| **Wrong fact-check match** (a published check of a different claim) | A voter who believes a rumour was checked when it wasn't | Low–Medium | High | Separate, strict `FACTCHECK_THRESHOLD` (unset means no claim card is used); at least 75% of the message's content words must appear in the card; frozen test set (`eval/factcheck_test.csv`) with a target of **0** wrong cards | Low |
+| **Stale fact-check or statement** | Voters given an old check for a changed situation | Medium | Medium | Every reply shows the publisher's or INEC's date; cards have `expires_on` and stop being used after it; `/v1/health` lists cards expiring within 14 days; daily review during elections | Low–Medium |
+| **An old INEC statement used for a new rumour** | Voters, INEC | Low–Medium | Medium | Every statement reply starts "INEC said on {date}"; statement cards expire; the matcher requires the rumour's content words to appear in the card | Low–Medium |
+| **A fact-checker's own error** | Voters | Low | Medium | Only IFCN-verified publishers; Verity shows their verdict, date and link, never its own; they own corrections, and the team updates or retires the card | Low |
+| **Rumours with no check yet** | Voters looking for an answer | High | Low | C-002 "We can't confirm this yet" with INEC's official contacts (or C-000); never a guess | Low |
+| **Automated reading of INEC's website** (hackathon rule 2) | The team (disqualification) | Low | High | `fetch_inec_news.py` stays off until the organisers confirm in writing; it reads only public news pages, obeys robots.txt, is rate-limited and never touches voter, results or login systems | Low |
 | **Wrong pronunciation in generated audio** | Listeners, especially in Pidgin | Medium | Medium | Clips are listened to before use; text is always sent alongside on WhatsApp | Low–Medium |
 
 ## 3. Privacy and data protection
@@ -48,6 +58,7 @@ duplicates. Phone callers' numbers are never read.
 | Twilio (phone line) | The call audio and caller's number; Twilio's speech recognition produces the transcript | No recording is requested by Verity. **[TO FILL: check Twilio's retention of call logs and speech results.]** |
 | Speech-to-text provider | The voice note audio | **YarnGPT's documentation says uploaded transcription audio is kept for 12 months and the transcript after that.** **[TO FILL: the chosen provider and its retention.]** |
 | YarnGPT text-to-speech | Card text only (no personal data) | |
+| Groq (only when `ROUTER=groq`) | The text of typed messages and of voice-note and call transcripts, to label them, with emails, phone numbers, other numbers of 7+ digits and ID-like codes (VINs) replaced by placeholders first (`engine/redact.py`) | Groq's [Your Data page](https://console.groq.com/docs/your-data) (read 2026-12-09): inference data isn't retained by default; inputs and outputs may be logged for up to 30 days (longer if legally required) when troubleshooting failures or investigating abuse; Zero Data Retention (Data Controls) stops that. Retained data is stored in Google Cloud in the **United States** (Groq cites standard contractual clauses). The docs don't say where requests are processed (reread 2026-12-10; there is no regions page). Sending text to Groq is a cross-border transfer under the NDPA 2023; the privacy page says so, and it must be covered in the NDPA assessment. Groq's [Services Agreement](https://console.groq.com/docs/legal/services-agreement) (22 June 2026), §4.2: Groq may not use inputs or outputs to train or fine-tune any model unless the customer allows it (Verity doesn't). Its [Data Processing Addendum](https://console.groq.com/docs/legal/customer-data-processing-addendum), §2.3: personal data is processed only to provide the service, on instructions or as the law requires, and isn't sold or shared. Switch ZDR on and set `GROQ_ZDR=true` before production use; the Your Data page (2026-12-10) says "All customers may enable Zero Data Retention". |
 
 **Lawful basis and consent:** **[TO FILL with a legal reviewer.]** Likely basis: the user
 starts the conversation to get public information. Before real use, a short notice at
@@ -62,6 +73,14 @@ repository).
 ## 4. Known limitations
 
 - Only answers questions that have a card. Anything else gets "we can't confirm that".
+- Claim cards cover only rumours that INEC or a verified fact-checker has already addressed;
+  coverage of Pidgin rumours is thin. Everything else gets C-002 or C-000.
+- Fact-check replies quote the publisher's own rating word (for example "False"), in quotes
+  and attributed. Verity's own lines never use verdict words.
+- Typed claims about events: with the router off, only forwards go through the rumour
+  check, so a typed claim ("INEC has moved the election") can reach an answer card if it
+  shares words with one. With `ROUTER=groq`, an `event_claim` label gives C-000 for typed
+  messages too.
 - No personal lookups: Verity can't check registration status or find someone's polling unit.
 - Live in English and Pidgin only; Yoruba, Hausa and Igbo speakers are asked to use
   English or Pidgin.

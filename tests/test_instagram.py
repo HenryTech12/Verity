@@ -404,13 +404,30 @@ def test_webhook_signature(client, ig):
 
 
 def test_webhook_ig_app_secret(igsettings, verity, ig):
+    """Unified Login signs with META_APP_SECRET; an older Instagram Login app may sign
+    with IG_APP_SECRET. Either is accepted, nothing else."""
     s = igsettings.with_overrides(ig_app_secret="ig-secret")
     with TestClient(create_app(s, verity=verity, ig_client=ig, start_background=False)) as c:
         payload = {"entry": [{"changes": [{"field": "mentions", "value": {"media_id": "m1"}}]}]}
         ig.mention_texts["media:m1"] = QUESTION
-        assert post(c, payload).status_code == 403
+        assert post(c, payload, secret="wrong").status_code == 403
         assert post(c, payload, secret="ig-secret").status_code == 200
+        assert post(c, payload).status_code == 200  # META_APP_SECRET
     assert ig.mention_replies[0][:2] == ("m1", None)
+    assert len(ig.mention_replies) == 1  # the second delivery is a duplicate
+
+
+def test_webhook_unified_login_comment(client, ig):
+    """Unified Login comments use comment_id; the same comment arriving again as a
+    mention isn't answered twice."""
+    ig.mention_texts["c9"] = "@verity_ng " + QUESTION
+    payload = {"object": "instagram", "entry": [{"id": OUR_ID, "time": 1, "changes": [
+        {"field": "comments", "value": {"from": {"id": "5", "username": "voter"}, "comment_id": "c9",
+                                        "text": QUESTION, "media": {"id": "m9"}}},
+        {"field": "mentions", "value": {"comment_id": "c9", "media_id": "m9"}},
+    ]}]}
+    assert post(client, payload).status_code == 200
+    assert len(ig.replies) + len(ig.mention_replies) == 1
 
 
 def test_webhook_mentions(client, ig):
@@ -471,6 +488,7 @@ def resp(status=200, json=None):
 
 
 def test_client_requests(igsettings):
+    """Unified Login (the default): graph.facebook.com, Bearer token, explicit account ID."""
     http = FakeHttp([
         resp(json={"data": [{"id": "m1", "comments_count": 2}]}),
         resp(json={"data": [{"id": "c1"}], "paging": {"cursors": {"after": "A"}, "next": "https://next"}}),
@@ -479,7 +497,9 @@ def test_client_requests(igsettings):
         resp(json={"id": "r1"}),
         resp(json={"id": "r2"}),
         resp(json={"mentioned_comment": {"text": "hi @verity", "id": "c1"}, "id": OUR_ID}),
-        resp(json={"user_id": OUR_ID, "username": "verity_ng"}),
+        resp(json={"data": [{"id": OUR_ID, "username": "verity_ng"}], "paging": {}}),
+        resp(json={"success": True}),
+        resp(json={"data": [{"id": "app", "subscribed_fields": ["comments", "mentions"]}]}),
     ])
     c = InstagramClient(igsettings, sleep=lambda s: None, http=http)
     assert c.list_media(5) == [{"id": "m1", "comments_count": 2}]
@@ -487,25 +507,44 @@ def test_client_requests(igsettings):
     c.reply_to_comment("c1", "answer")
     c.reply_to_mention("m1", None, "answer")
     assert c.mentioned_comment_text("c1") == "hi @verity"
-    assert c.me()["username"] == "verity_ng"
+    assert c.accounts() == [{"id": OUR_ID, "username": "verity_ng"}]
+    c.subscribe()
+    assert c.subscribed_fields() == ["comments", "mentions"]
 
     calls = http.calls
-    assert calls[0]["url"] == f"https://graph.instagram.com/v23.0/{OUR_ID}/media"
+    assert calls[0]["url"] == f"https://graph.facebook.com/v23.0/{OUR_ID}/media"
     assert calls[0]["params"]["fields"] == "id,timestamp,comments_count" and calls[0]["params"]["limit"] == 5
-    assert all(call["params"]["access_token"] == "ig-token" for call in calls)
+    assert all(call["headers"]["Authorization"] == "Bearer ig-token" for call in calls)
+    assert all("access_token" not in (call.get("params") or {}) for call in calls)  # never in a URL
     assert "from{id,username}" in calls[1]["params"]["fields"]
     assert calls[2]["params"]["after"] == "A" and calls[3]["params"]["after"] == "B"
     assert calls[4]["method"] == "POST" and calls[4]["url"].endswith("/c1/replies")
     assert calls[4]["params"]["message"] == "answer"
     assert calls[5]["url"].endswith(f"/{OUR_ID}/mentions") and "comment_id" not in calls[5]["params"]
     assert calls[6]["params"]["fields"] == "mentioned_comment.comment_id(c1){text}"
-    assert calls[7]["url"].endswith("/me") and calls[7]["params"]["fields"] == "user_id,username"
+    assert calls[7]["url"].endswith("/me/assigned_instagram_accounts")
+    assert calls[8]["method"] == "POST" and calls[8]["url"].endswith(f"/{OUR_ID}/subscribed_apps")
+    assert calls[8]["params"]["subscribed_fields"] == "comments,mentions"
+    assert calls[9]["method"] == "GET" and calls[9]["url"].endswith(f"/{OUR_ID}/subscribed_apps")
+
+
+def test_client_legacy_instagram_login(igsettings):
+    """An older app on graph.instagram.com: token as a query parameter, /me is the account."""
+    s = igsettings.with_overrides(ig_api_host="graph.instagram.com")
+    http = FakeHttp([resp(json={"data": []}), resp(json={"user_id": OUR_ID, "username": "verity_ng"})])
+    c = InstagramClient(s, sleep=lambda s: None, http=http)
+    c.list_media()
+    assert c.accounts() == [{"id": OUR_ID, "username": "verity_ng"}]
+    assert http.calls[0]["url"] == f"https://graph.instagram.com/v23.0/{OUR_ID}/media"
+    assert all(call["params"]["access_token"] == "ig-token" for call in http.calls)
+    assert all("Authorization" not in (call.get("headers") or {}) for call in http.calls)
+    assert http.calls[1]["url"].endswith("/me") and http.calls[1]["params"]["fields"] == "user_id,username"
 
 
 def test_client_errors_hide_token(igsettings, capsys):
     http = FakeHttp([resp(400, json={"error": {"code": 190, "message": "Invalid OAuth access token"}})])
     with pytest.raises(GraphError) as e:
-        InstagramClient(igsettings, sleep=lambda s: None, http=http).me()
+        InstagramClient(igsettings, sleep=lambda s: None, http=http).accounts()
     assert "ig-token" not in str(e.value) and e.value.code == 190
     assert "IG_TOKEN is expired or invalid" in capsys.readouterr().err
     http = FakeHttp([resp(500), resp(502)])

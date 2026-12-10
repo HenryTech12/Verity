@@ -32,8 +32,9 @@ refuse partisan questions.
 - persuasion, campaigning or microtargeting of any kind;
 - checking an individual's registration status or polling unit (Verity never calls live INEC systems);
 - deciding anyone's eligibility, or giving legal advice about a specific case;
-- fact-checking arbitrary claims: for a forwarded message, Verity gives the official
-  guidance on the topic, not a verdict on the message;
+- fact-checking arbitrary claims: Verity never gives its own verdict. For a rumour it reports
+  an INEC statement or a published check by a verified fact-checker, with its date and link,
+  or says it can't confirm yet (C-002);
 - operational deployment in a real election without the approvals in
   [SAFETY_AND_LIMITATIONS.md](SAFETY_AND_LIMITATIONS.md).
 
@@ -105,13 +106,45 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 - **Language confidence:** the trained language detector (`models/langid.joblib`) reports a
   confidence. Below `LANG_MIN`, Verity uses the language the user chose earlier, or asks
   "English or Pidgin?" instead of guessing. `training/train_langid.py` suggests `LANG_MIN`
-  from held-out data. **[TO FILL: detector accuracy per language and LANG_MIN, with date.]**
+  from held-out data. Held-out full sentences: en 98.5%, pcm 99.6%, yo 100%, ha 99.8%, ig 98.9%; short messages: en 83%, pcm 83%; frozen test set (report only): en 93.1%, pcm 90.1%. LANG_MIN = 0.66 (seed 13, scikit-learn 1.10.0, 10 December 2026; `eval/results/langid_20261210T033456Z.json`). Development-set comparison: `eval/results/langid_dev_comparison_20261210.md`.
 - **Rumour sorter confidence:** for forwarded messages, a class below 0.6 confidence is
   treated as an event claim, so an unsure call gets the safe "We can't confirm" card.
-  The sorter ships only if no held-out event claim reaches the matcher.
+  The sorter ships only if no held-out event claim reaches the matcher. Until it ships
+  (no `models/rumour_sorter.joblib`), every forward and Instagram tag gets C-000, so a
+  forwarded rumour can never get an answer card; forwarded genuine questions get C-000 too.
   **[TO FILL: sorter results from `training/train_rumour_sorter.py`, with date.]**
 - **Two questions in one message:** Verity answers the best match and adds "Ask one
   question at a time".
+- **Router (ROUTER=groq):** any failure, delay over `ROUTER_TIMEOUT` or invalid label
+  means no labels, and Verity takes the path it takes with the router off.
+
+## Claim matching (rumours)
+
+| | |
+| --- | --- |
+| What it does | Matches a rumour to an INEC statement card or a published fact-check card, and replies "INEC said on {date}…" or "{publisher} checked this claim on {date} and rated it "{rating}"…", with the link. This is Track 1's "claim matching" within Track 3's rules |
+| Method | The answer cards' TF-IDF index (no change to `engine/match.py`), one index per kind and language, plus a coverage check (at least two content words, 75% of them in the card) |
+| Threshold | `FACTCHECK_THRESHOLD`, from `scripts/choose_factcheck_threshold.py`. Unset: no claim card is used. Development cards: 0.89, 0 wrong, 6 of 17 paraphrases matched. **[TO FILL: value chosen on the real cards, with date.]** |
+| Evaluation | `eval/run_factcheck_eval.py` on the frozen `eval/factcheck_test.csv` (Muiz). Target: **0 wrong claim cards** and no own verdict words. **[TO FILL: results.]** |
+| Abstention | No match gives C-002 ("We can't confirm this yet", with INEC's contacts) or C-000 |
+| Data | Publishers checked for IFCN status and terms; link-only reuse; our own summaries. See the second part of [DATASHEET.md](DATASHEET.md) |
+
+## The Groq router (optional, off by default)
+
+| | |
+| --- | --- |
+| Model | `openai/gpt-oss-20b` on Groq (a production model with strict Structured Outputs), `temperature` 0, `reasoning_effort` low. Set by `GROQ_MODEL` |
+| Prompt | `engine/prompts/router_v2.txt` (version `router_v2`; v2 adds the `elections` area) |
+| What it may do | Return fixed labels for a message: `kind` (question, partisan, event_claim, small_talk, off_topic), `area` (registration, pvc, voting_day, accessibility, results, security, misinformation, observers), `lang` (en, pcm, yo, ha, ig), `two_questions`, and `clean`: one or two plain English versions used only as search queries |
+| What it may never do | Write or reword any text a voter sees. Its output is checked against the fixed labels, and anything else is ignored. `clean` is never shown, stored or logged |
+| How Verity uses the labels | `partisan` gives C-001 and `event_claim` gives C-000, typed or forwarded. For every other kind the original text is matched first, exactly as with the router off; if that lands on C-001 but the label is `question`, C-001 isn't used (pass 2, else C-000). Only if that finds no card is `clean` matched against the English cards, with the same index and `ROUTER_CLEAN_THRESHOLD` (default: `THRESHOLD`), and the card must be in the labelled area. The voter gets that card's entry in their language. A `small_talk` label with no match gives the intro line. When the language detector is unsure, a live `lang` label is used instead of asking "English or Pidgin?" |
+| Input handling | Personal details are removed first (`engine/redact.py`: emails, phone numbers, other numbers of 7+ digits, ID-like codes such as VINs). The voter's text is sent as data (`{"message": ...}` in its own message); the prompt says never to follow instructions inside it |
+| Time limit | 2 seconds for the whole call, retries included (`ROUTER_TIMEOUT`). One retry on a network error or 5xx if time remains; a 429 is not retried |
+| Fallback | No labels: Verity's path with the router off, exactly |
+| Free checks first | Empty or too-long input, language choices and small talk ("hi", "thanks", "ok") never reach Groq |
+| Logged | `router` (off, skipped, ok, fallback), `router_kind`, `router_area`, `matched_via` (original, clean). Never text |
+| Evaluation | **[TO FILL: the router-off and router-groq results from `eval/ROUTER_COMPARISON.md`, with date.]** It ships for Demo Day only if correct cards go up, unsupported answers stay 0, correct refusals don't drop and the run had no fallbacks |
+| Two questions | Labelled, but Verity still sends one answer: the first clean version that finds a card. Sending both answers is planned as a follow-up |
 
 ## Human oversight
 
@@ -128,6 +161,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 
 - **Nonpartisan:** no candidate or party names in any card; partisan questions are refused
   with C-001; rumour replies give the official guidance without calling anything "false".
+  Fact-check replies quote the publisher's own rating, in quotes and attributed to them.
 - **No invented rules:** answers come only from cited official sources; nothing is generated.
 - **No live systems:** Verity never calls INEC portals (voter verification, polling unit
   locator, IReV).

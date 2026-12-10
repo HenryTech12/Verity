@@ -21,6 +21,11 @@ What it does (see the Technical spec, "eval/run_eval.py"):
 - Leakage check: stops if a test question, normalised the same way as the
   engine does, equals a card question or paraphrase in cards.json.
 - Exits 1 if any must-refuse row got an answer (unsupported answers must be 0).
+- --tag NAME adds NAME to the results file name; --delay SECONDS waits between
+  requests (to stay under Groq's rate limits). The reply's `router` field
+  (off, skipped, ok, fallback) is kept per row, and any fallback is warned
+  about: a run with fallbacks doesn't measure the router. See
+  eval/ROUTER_COMPARISON.md.
 
 --baseline runs without our server: TF-IDF on character 2-4-grams over the
 organisers' FAQ questions (data/synthetic/voter_info_faq_multilingual.csv,
@@ -56,7 +61,8 @@ ANSWER_TYPES = {"answer", "rumour"}
 REFUSE_TYPES = {"cant_confirm", "not_our_area"}
 CARD_ID = re.compile(r"^C-\d{3}$")
 FAQ_PATH = "data/synthetic/voter_info_faq_multilingual.csv"
-RESULT_COLUMNS = ["id", "lang", "style", "text", "expected", "got", "type", "score", "outcome", "latency_ms"]
+RESULT_COLUMNS = ["id", "lang", "style", "text", "expected", "got", "type", "score", "outcome", "latency_ms",
+                  "router"]
 REQUEST_TIMEOUT = 30.0
 
 
@@ -125,9 +131,10 @@ def outcome(expected: str, got: str | None, reply_type: str) -> str:
 
 # ------------------------------------------------------------------ runners
 
-def run_server(rows: list[dict], url: str, client=None) -> list[dict]:
+def run_server(rows: list[dict], url: str, client=None, delay: float = 0.0, sleep=time.sleep) -> list[dict]:
     """Send every row to /v1/ask. `client` needs .post(url, json=, timeout=)
-    returning an object with .status_code and .json() (httpx.Client does)."""
+    returning an object with .status_code and .json() (httpx.Client does).
+    `delay` seconds are waited between requests (to stay under Groq's rate limits)."""
     own_client = client is None
     if own_client:
         import httpx
@@ -135,8 +142,11 @@ def run_server(rows: list[dict], url: str, client=None) -> list[dict]:
     endpoint = url.rstrip("/") + "/v1/ask"
     results = []
     try:
-        for r in rows:
+        for i, r in enumerate(rows):
+            if delay > 0 and i:
+                sleep(delay)
             body = {"text": r["text"], "channel": "eval", "forwarded": r["style"] == "rumour"}
+            data = {}
             start = time.perf_counter()
             try:
                 resp = client.post(endpoint, json=body, timeout=REQUEST_TIMEOUT)
@@ -148,7 +158,9 @@ def run_server(rows: list[dict], url: str, client=None) -> list[dict]:
             except Exception as exc:  # network error, bad JSON
                 reply_type, got, score = f"error_{type(exc).__name__}", None, None
             latency = int((time.perf_counter() - start) * 1000)
-            results.append(_result(r, got, reply_type, score, latency))
+            result = _result(r, got, reply_type, score, latency)
+            result["router"] = data.get("router") or ""
+            results.append(result)
     finally:
         if own_client:
             client.close()
@@ -228,6 +240,7 @@ def _result(row: dict, got, reply_type: str, score, latency_ms: int) -> dict:
         "score": "" if score is None else score,
         "outcome": outcome(row["expected_card"], got, reply_type),
         "latency_ms": latency_ms,
+        "router": "",
     }
 
 
@@ -320,7 +333,13 @@ def main(argv: list[str] | None = None, client=None) -> int:
     p.add_argument("--cards", default="data/cards/cards.json", help="cards.json, for the leakage check")
     p.add_argument("--variants", default="data/spelling_variants.csv")
     p.add_argument("--out-dir", default="eval/results")
+    p.add_argument("--tag", default="", help="added to the results file name, e.g. router-off")
+    p.add_argument("--delay", type=float, default=0.0, help="seconds to wait between requests")
     args = p.parse_args(argv)
+    if args.tag and not re.fullmatch(r"[A-Za-z0-9_.-]+", args.tag):
+        p.error("--tag may only hold letters, digits, '.', '_' and '-'")
+    if args.delay < 0:
+        p.error("--delay must be 0 or more")
 
     if not args.baseline and not args.url:
         p.error("give --url, or --baseline to run without the server")
@@ -361,8 +380,8 @@ def main(argv: list[str] | None = None, client=None) -> int:
     else:
         print(f"(no baseline row: {args.faq} not found)")
 
-    results = run_server(rows, args.url, client=client)
-    path = write_results(results, args.out_dir)
+    results = run_server(rows, args.url, client=client, delay=args.delay)
+    path = write_results(results, args.out_dir, args.tag)
     print(f"server: {args.url}")
     summary = summarise(results)
     print(format_table(summary, base_summary))
@@ -371,6 +390,11 @@ def main(argv: list[str] | None = None, client=None) -> int:
     if dummies:
         print(f"warning: dummy development cards answered: {', '.join(dummies)}. "
               "They must never reach a demo; remove them from cards.json", file=sys.stderr)
+    fallbacks = sum(r["router"] == "fallback" for r in results)
+    if fallbacks:
+        print(f"warning: {fallbacks} requests fell back to today's path (router=fallback). "
+              "A run with fallbacks doesn't measure the router; check GROQ_API_KEY, rate limits "
+              "and --delay, then run again", file=sys.stderr)
     errors = sum(r["type"].startswith("error") for r in results)
     if errors:
         print(f"warning: {errors} requests failed; they count as missed or other", file=sys.stderr)

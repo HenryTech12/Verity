@@ -26,27 +26,27 @@ def test_real_env_beats_file_and_overrides_win(tmp_path, monkeypatch):
 
 def test_require_engine(tmp_path):
     with pytest.raises(ConfigError, match="make threshold"):
-        Settings(lang_min=0.6).require_engine()
+        Settings(langid_model="off", lang_min=0.6).require_engine()
     with pytest.raises(ConfigError):
-        Settings(threshold=1.5, lang_min=0.5).require_engine()
+        Settings(langid_model="off", threshold=1.5, lang_min=0.5).require_engine()
     with pytest.raises(ConfigError, match="LANG_MIN"):
-        Settings(threshold=0.3, lang_min=1.5).require_engine()
+        Settings(langid_model="off", threshold=0.3, lang_min=1.5).require_engine()
     with pytest.raises(ConfigError, match="MATCHER"):
-        Settings(threshold=0.3, lang_min=0.5, matcher="bm25").require_engine()
+        Settings(langid_model="off", threshold=0.3, lang_min=0.5, matcher="bm25").require_engine()
     with pytest.raises(ConfigError, match="STT_TIMEOUT"):
-        Settings(threshold=0.3, stt_timeout=0).require_engine()
-    Settings(threshold=0.3, lang_min=0.5).require_engine()
-    Settings(threshold=0.3, matcher="embed").require_engine()
+        Settings(langid_model="off", threshold=0.3, stt_timeout=0).require_engine()
+    Settings(langid_model="off", threshold=0.3, lang_min=0.5).require_engine()
+    Settings(langid_model="off", threshold=0.3, matcher="embed").require_engine()
 
 
 def test_lang_min_only_needed_when_a_provider_reports_confidence():
     # No speech provider, or YarnGPT (no language detection): LANG_MIN may stay unset.
-    Settings(threshold=0.3).require_engine()
-    Settings(threshold=0.3, stt_provider="yarngpt").require_engine()
+    Settings(langid_model="off", threshold=0.3).require_engine()
+    Settings(langid_model="off", threshold=0.3, stt_provider="yarngpt").require_engine()
     # Deepgram reports a language confidence, so it needs LANG_MIN.
     with pytest.raises(ConfigError, match=r"LANG_MIN must be set.*STT_PROVIDER=deepgram"):
-        Settings(threshold=0.3, stt_provider="deepgram").require_engine()
-    Settings(threshold=0.3, stt_provider="deepgram", lang_min=0.6).require_engine()
+        Settings(langid_model="off", threshold=0.3, stt_provider="deepgram").require_engine()
+    Settings(langid_model="off", threshold=0.3, stt_provider="deepgram", lang_min=0.6).require_engine()
 
 
 def test_stt_timeout_setting(tmp_path, monkeypatch):
@@ -66,3 +66,25 @@ def test_whatsapp_enabled():
     assert Settings(**full).whatsapp_enabled
     full["whatsapp_token"] = ""
     assert not Settings(**full).whatsapp_enabled
+
+
+def test_router_settings(tmp_path, monkeypatch):
+    for name in ("ROUTER", "GROQ_API_KEY", "GROQ_MODEL", "ROUTER_TIMEOUT", "GROQ_ZDR", "ROUTER_CLEAN_THRESHOLD"):
+        monkeypatch.delenv(name, raising=False)
+    s = Settings.from_env(env_file=None)
+    assert (s.router, s.router_timeout, s.groq_zdr, s.router_on) == ("off", 2.0, False, False)
+    base = dict(threshold=0.3, langid_model="off")
+    Settings(**base).require_engine()
+    with pytest.raises(ConfigError, match="ROUTER must be"):
+        Settings(router="openai", **base).require_engine()
+    with pytest.raises(ConfigError, match="GROQ_API_KEY") as err:
+        Settings(router="groq", **base).require_engine()
+    assert "GROQ_MODEL" in str(err.value)
+    with pytest.raises(ConfigError, match="ROUTER_TIMEOUT"):
+        Settings(router="groq", groq_api_key="k", groq_model="m", router_timeout=0, **base).require_engine()
+    Settings(router="groq", groq_api_key="k", groq_model="m", **base).require_engine()
+    env = tmp_path / ".env"
+    env.write_text("ROUTER=Groq\nGROQ_ZDR=true\nROUTER_TIMEOUT=1.5\nROUTER_CLEAN_THRESHOLD=0.4\n")
+    s = Settings.from_env(env_file=env)
+    assert (s.router, s.groq_zdr, s.router_timeout, s.clean_threshold) == ("groq", True, 1.5, 0.4)
+    assert Settings(langid_model="off", threshold=0.3).clean_threshold == 0.3

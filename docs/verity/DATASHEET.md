@@ -12,9 +12,9 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      `card_id, faq_id, topic, lang, question, paraphrases, answer, source_title, source_url, source_section, checked_on, status, reviewer, audio_file`.
      | Field | Meaning |
      | --- | --- |
-     | `card_id` | `C-000` can't confirm; `C-001` partisan refusal; `C-1NN` the organisers' FAQ-0NN; `C-121+` new questions; `C-9xx` dummy development cards |
+     | `card_id` | `C-000` can't confirm; `C-001` partisan refusal; `C-002` a rumour with no INEC statement or published check yet (no question or paraphrases); `C-1NN` the organisers' FAQ-0NN; `C-121+` new questions; `C-9xx` dummy development cards |
      | `faq_id` | The organisers' FAQ ID, if any |
-     | `topic` | registration, pvc, voting_day, accessibility, results, security, misinformation, observers, system |
+     | `topic` | registration, pvc, voting_day, accessibility, results, security, misinformation, observers, elections, system |
      | `lang` | en, pcm (Nigerian Pidgin), yo, ha, ig |
      | `question`, `paraphrases` | How voters might ask (paraphrases separated by `\|`); these are what the matcher compares against |
      | `answer` | The reply text, 60 words maximum |
@@ -23,8 +23,16 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      | `status` | draft, checked, reviewed, live; only live entries are served |
      | `reviewer` | Native-speaker reviewer (required for reviewed or live non-English entries) |
      | `audio_file` | Optional clip path (default `audio/<card_id>.<lang>.ogg`) |
-   - **Counts:** the skeleton has 44 rows (C-000, C-001 and C-101 to C-120, each in English
-     and Pidgin), all `draft`. **[TO FILL: final counts of live entries per language.]**
+   - **Counts:** 544 rows: C-000, C-001, C-002, the organisers' C-101 to C-120 and new questions
+     C-121 to C-369, each in English and Pidgin, all `draft`. 264 cards have a drafted English
+     answer, quoted from the Electoral Act 2026, the 2026 Regulations and Guidelines for the Conduct
+     of Elections, the 2026 Regulations and Guidelines for Political Parties, or INEC's 2025 election
+     technology policy (PETAD). Together they have 1,157 English and 850 Pidgin wordings (questions
+     and paraphrases). Their passages are in `data/cards/evidence.csv`, checked word for word
+     by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
+     Their Pidgin answers are empty, for a Pidgin speaker to write. C-101, C-103, C-113, C-115
+     and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
+     (2006-2023) were not used for answers, since the 2026 texts replace them. **[TO FILL: final counts of live entries per language.]**
      The development set has 6 cards × 2 languages, all marked live for testing.
      The off-topic set has 20 questions (10 English, 10 Pidgin).
    - **Missing data:** Yoruba, Hausa and Igbo entries do not exist yet; the organisers'
@@ -69,3 +77,86 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      off-topic questions that share words with a card.
    - Disability-related questions (FAQ-009, FAQ-010) need review by people with lived
      experience. **[TO FILL: who reviewed them.]**
+
+---
+
+# Datasheet: INEC statement cards and fact-check cards (Part E)
+
+Covers `data/inec_statements/statement_cards.csv` (S-cards), `data/factchecks/factcheck_cards.csv`
+(F-cards), `data/factchecks/publishers.csv`, `data/factchecks/queries.txt` and the development
+cards in `tests/dev_claim_cards.json`.
+
+1. **Motivation.** So that Verity can answer a forwarded rumour by reporting what INEC or an
+   independent, verified fact-checker has published about it, with the date and a link,
+   without ever giving a verdict of its own.
+
+2. **Composition.** Each record is one claim:
+   `card_id` (`S-NNN` or `F-NNN`), the publisher and site, the URL of the statement or check,
+   its date, the publisher's rating word (F-cards only, quoted exactly), **our own summary**
+   (at most 30 words for S-cards, 25 for F-cards; verdict words such as "fake", "false",
+   "true" and "lie" are refused), 3–5 English and up to 5 Pidgin paraphrases of the claim,
+   a topic, `checked_on`, `reviewer`, `status` (draft, checked, live) and `expires_on`.
+   **No article text, headlines, claimants or private individuals' names.** The headline may be
+   kept in `notes` only so the export can warn if a summary copies it.
+   - **Counts:** no live S- or F-cards yet. S-001 (the rumour about the chairman's death) is a
+     seed **draft** with its URL and date still to fill from INEC's own statement.
+     **[TO FILL: counts of live cards per kind and language.]**
+   - **Development cards** (`tests/dev_claim_cards.json`, F-901 to F-904, S-901, S-902) are marked
+     TEST and are only for tests and choosing the threshold.
+
+3. **Collection process.**
+   - **Fact-checks.** `scripts/fetch_factchecks.py` asks Google's Fact Check Tools API
+     (`claims:search`) for each query in `queries.txt`, filtered to publishers marked
+     `verified` in `publishers.csv`. The API is used **only to discover links**: results go to a
+     review sheet in `data/factchecks/tmp/` (gitignored, deleted after 24 hours) with only the
+     review URL, publisher, site, review date, rating and claim date. A teammate then opens
+     the fact-checker's own page and writes the card from it.
+   - **Publishers.** A publisher is used only after a teammate has confirmed its IFCN signatory
+     status on the IFCN page (`ifcn_status`, `ifcn_checked_on`, `checked_by`), read its terms
+     (`terms_url`, `terms_checked_on`) and recorded any permission it requires. Reuse is
+     **link-only** for every publisher: facts (publisher, date, rating word, link) and our own
+     summary. **Dubawa:** its terms forbid an unauthorised database of its content, so Dubawa
+     cards can't be exported until its written permission is recorded
+     (`permission=granted:YYYY-MM-DD`). Status: **not yet requested. [TO FILL]**
+     FactCheckHub (ICIR): non-commercial use only; the IFCN page showed its badge as expired in
+     December 2022, so its current status must be rechecked. **[TO FILL: IFCN checks and terms
+     for every publisher, with dates and who checked.]**
+   - **INEC statements.** From INEC's public news page at https://inecnigeria.org, read by a
+     teammate by hand. `scripts/fetch_inec_news.py` can do the reading instead, **only once the
+     organisers have confirmed in writing** that an automated once-a-day read of INEC's public
+     news pages is acceptable (`INEC_FETCH_APPROVED=true`). When on, it:
+     - runs about once a day, offline, on a teammate's machine (never on the server);
+     - reads `https://inecnigeria.org/robots.txt` first and stops if it can't read it or if it
+       disallows the news pages;
+     - identifies itself as `VerityBot/0.1 (+https://github.com/HenryTech12/Verity; contact: …)`,
+       with the contact from `INEC_FETCH_CONTACT`;
+     - reads only published news pages (the listing or its feed, then new items), 3 seconds
+       apart, at most 30 requests, never following redirects; it refuses voter verification,
+       the polling-unit locator, IReV, the CVR portal, search, logins and forms;
+     - writes a candidates sheet and raw texts to `data/inec_news/` (gitignored); raw texts are
+       deleted after 30 days.
+   - **Organisers' approval of the automated read:** **[TO FILL: date, who confirmed, and how
+     (link or copy of the written confirmation).]** Until filled, `INEC_FETCH_APPROVED` stays `false`.
+
+4. **Preprocessing.** `scripts/export_factchecks.py` and `scripts/export_statements.py` validate
+   every row (https links on the publisher's own site, dates, word limits, verdict words,
+   partisan terms, paraphrase counts and overlaps, publisher checks and permissions) and write
+   the gitignored JSON the engine loads. Unfinished drafts are skipped with a warning.
+
+5. **Uses.** Intended: reporting INEC's statement or a published check of a rumour, with its date
+   and link. Must not be used for: Verity's own verdicts; republishing articles; training a
+   model to rate claims.
+
+6. **Distribution.** The sheets are in this repository (our summaries and paraphrases are
+   CC BY 4.0). Statements and fact-checks remain their publishers' property and are only linked.
+
+7. **Maintenance.** During elections, the fetchers run and cards are reviewed once a day.
+   Every card has `expires_on`; an expired card stops being used the next day, and
+   `/v1/health` reports cards expiring within 14 days. A fact-checker owns its corrections:
+   when a check is updated, the team updates the card's date and rating or retires it.
+   No personal data, so no retention issue for the cards; the API review sheets and raw INEC
+   texts are deleted automatically (24 hours and 30 days).
+
+8. **Known limitations.** Few published checks cover Nigerian process rumours, and fewer in
+   Pidgin; a rumour with no check gets C-002 or C-000. An old statement or check can be matched
+   to a new, similar rumour (every reply shows its date, and cards expire).

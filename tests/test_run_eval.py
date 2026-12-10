@@ -323,3 +323,38 @@ def test_main_stops_on_leakage(tmp_path, capsys):
                           "--out-dir", str(tmp_path / "r")], client=client)
     assert code == 1 and client.sent == []
     assert "T-0001 = text on C-105" in capsys.readouterr().err
+
+
+# ------------------------------------------------------------------ router comparison flags
+
+def test_tag_and_delay(tmp_path):
+    test = write_test_set(tmp_path, ROWS[:4])
+    out = tmp_path / "r"
+    code = run_eval.main(["--url", "http://x", "--test", str(test), "--cards", str(tmp_path / "none.json"),
+                          "--faq", str(write_faq(tmp_path)), "--out-dir", str(out), "--tag", "router-off"],
+                         client=FakeClient(GOOD_SERVER))
+    assert code == 0
+    assert [p.name.endswith("_router-off.csv") for p in out.glob("*.csv")] == [True]
+    waits = []
+    run_eval.run_server(run_eval.load_test_set(test), "http://x", client=FakeClient(GOOD_SERVER),
+                        delay=0.5, sleep=waits.append)
+    assert waits == [0.5] * 3  # between requests, not before the first
+
+
+def test_bad_tag_or_delay_rejected(tmp_path):
+    test = str(write_test_set(tmp_path))
+    for extra in (["--tag", "../x"], ["--tag", "a b"], ["--delay", "-1"]):
+        with pytest.raises(SystemExit):
+            run_eval.main(["--url", "http://x", "--test", test] + extra)
+
+
+def test_router_field_is_kept_and_fallbacks_warned(tmp_path, capsys):
+    test = write_test_set(tmp_path, ROWS[:1])
+    client = FakeClient({"can i vote without a pvc": (200, {"type": "answer", "card_id": "C-105",
+                                                            "score": 0.9, "router": "fallback"})})
+    out = tmp_path / "r"
+    run_eval.main(["--url", "http://x", "--test", str(test), "--cards", str(tmp_path / "none.json"),
+                   "--out-dir", str(out)], client=client)
+    assert "warning: 1 requests fell back" in capsys.readouterr().err
+    with open(next(out.glob("*.csv")), newline="", encoding="utf-8") as f:
+        assert next(csv.DictReader(f))["router"] == "fallback"

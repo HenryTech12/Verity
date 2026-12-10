@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hmac
+import html
 import sys
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -12,8 +13,9 @@ from typing import Literal, Optional
 from fastapi import FastAPI, File, Form, Header, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from engine import __version__
@@ -55,6 +57,126 @@ def error_response(code: str, message: str | None = None) -> JSONResponse:
 _LINE_CODES = {"invalid_input", "audio_too_long", "unsupported_audio", "speech_failed", "rate_limited", "internal"}
 
 
+class CatchErrors:
+    """Turns an unhandled exception into our JSON 500 inside the middleware stack.
+
+    Starlette sends `Exception` handlers from ServerErrorMiddleware, which sits
+    outside every user middleware, so a 500 made there skips CORSMiddleware and
+    the browser reports a CORS error instead of our JSON. Added before
+    CORSMiddleware, this runs inside it, so the 500 gets the CORS headers too.
+    https://www.starlette.io/exceptions/ (500 handlers run in ServerErrorMiddleware)
+    """
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        started = False
+
+        async def send_wrapper(message):
+            nonlocal started
+            if message["type"] == "http.response.start":
+                started = True
+            await send(message)
+
+        try:
+            await self.app(scope, receive, send_wrapper)
+        except Exception as exc:
+            if started:
+                raise  # too late for a JSON body: let ServerErrorMiddleware handle it
+            print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
+            await error_response("internal")(scope, receive, send)
+
+
+# https://www.starlette.io/middleware/#corsmiddleware
+# Starlette always adds the CORS-safelisted headers (Accept, Accept-Language, Content-Language).
+# Only what the browser demo needs. X-Reload-Token is deliberately absent:
+# /v1/reload stays a server-side call, never a browser one.
+CORS_METHODS = ["GET", "POST", "OPTIONS"]
+CORS_HEADERS = ["Content-Type"]
+CORS_MAX_AGE = 600
+
+
+PRIVACY_TEMPLATE = Path(__file__).with_name("privacy.html")
+PRIVACY_UPDATED = "10 December 2026"
+SPEECH_NAMES = {"yarngpt": "YarnGPT", "deepgram": "Deepgram"}
+
+
+# What the privacy page says about Groq follows "Your Data in GroqCloud",
+# https://console.groq.com/docs/your-data (read 9 December 2026):
+# - "By default, Groq does not retain customer data for inference requests."
+# - Inputs and outputs may be logged temporarily only when troubleshooting errors that
+#   degrade platform reliability or investigating suspected abuse; "These logs are
+#   retained for up to 30 days, unless legally required to retain longer."
+# - "When ZDR is enabled, Groq will not retain customer data for system reliability and
+#   abuse monitoring." Chat completions are ZDR eligible.
+# - "All customer data is retained in Google Cloud Platform (GCP) buckets located in the
+#   United States." ... "Where applicable, Customers can rely on standard contractual clauses
+#   (SCCs) for transfers between third countries and the U.S." Reread 10 December 2026: the page
+#   says where retained data is stored, but not where inference runs, and the docs have no
+#   regions page (https://console.groq.com/docs/regions is a 404), so the privacy page says
+#   exactly that.
+# Groq Services Agreement, https://console.groq.com/docs/legal/services-agreement (last
+# modified 22 June 2026), section 4.2: "Groq does not access, use, store, or retain Inputs or
+# Outputs except as necessary to provide Cloud Services, in accordance with the Customer's
+# permission or instruction, comply with the applicable law, ensure the reliable operation of
+# the Cloud Services, or confirm Customer's compliance with the AUP." and "For clarity, Groq is
+# not permitted to use Inputs or Outputs for training or fine-tuning any AI Model Services or
+# other models, unless explicitly granted permission or instructed by Customer." Verity never
+# gives that permission.
+# Groq Data Processing Addendum, https://console.groq.com/docs/legal/customer-data-processing-addendum,
+# section 2.3: Groq processes personal data only to provide the services, on the customer's
+# documented instructions, or as the law requires, and "will not 'sell' or 'share'" it.
+GROQ_LINE = (
+    "  <li><strong>Groq</strong> receives the text of your question (typed, or turned into text from a\n"
+    "    voice note or a call) only to label it: what kind of message it is, its topic and its language.\n"
+    "    Verity uses the labels to pick a checked answer; Groq never writes the answers, and Verity's log\n"
+    "    keeps only the labels, never your words. Before the text is sent, Verity removes email\n"
+    "    addresses, phone numbers, other long numbers and ID codes such as your VIN. Groq's terms don't\n"
+    "    allow it to use this text to train any model, or to sell or share it. {retention}\n"
+    "    Groq is a United States company. Its documentation doesn't say in which country it processes the text,\n"
+    "    and says any data it keeps is stored in the United States. Sending your text to Groq is\n"
+    "    therefore a transfer of personal data out of Nigeria under the Nigeria Data Protection Act 2023.</li>\n"
+)
+GROQ_RETENTION = {
+    True: "Zero Data Retention is switched on for Verity, so Groq does not keep it.",
+    False: (
+        "Groq does not keep it by default. It may keep it for up to 30 days (longer only if the\n"
+        "    law requires) when troubleshooting failures or investigating abuse, stored in the United States."
+    ),
+}
+
+
+def privacy_page(settings: Settings) -> str:
+    """The privacy policy, filled in from settings (speech providers and contact)."""
+    stt = settings.stt_provider.strip().lower()
+    voice = settings.voice_provider.strip().lower()
+    jobs: dict[str, list[str]] = {}
+    if stt:
+        jobs.setdefault(stt, []).append("turns voice notes into text")
+    if voice:
+        jobs.setdefault(voice, []).append("reads answers aloud")
+    speech = "".join(
+        f"  <li><strong>{html.escape(SPEECH_NAMES.get(name, name))}</strong> {' and '.join(what)}.</li>\n"
+        for name, what in jobs.items()
+    )
+    contact = settings.privacy_contact.strip()
+    contact_html = (
+        f'<p>Questions about this policy: <a href="mailto:{html.escape(contact)}">{html.escape(contact)}</a></p>\n'
+        if "@" in contact and " " not in contact
+        else (f"<p>Questions about this policy: {html.escape(contact)}</p>\n" if contact else "")
+    )
+    return (
+        PRIVACY_TEMPLATE.read_text(encoding="utf-8")
+        .replace("{{UPDATED}}", PRIVACY_UPDATED)
+        .replace("{{SPEECH}}\n", speech)
+        .replace("{{GROQ}}\n", GROQ_LINE.format(retention=GROQ_RETENTION[settings.groq_zdr]) if settings.router_on else "")
+        .replace("{{CONTACT}}\n", contact_html)
+    )
+
+
 def create_app(
     settings: Settings | None = None,
     verity: Verity | None = None,
@@ -85,6 +207,18 @@ def create_app(
     )
     app.state.verity = verity
     app.state.settings = settings
+
+    # The last middleware added runs first, so CatchErrors sits inside CORSMiddleware.
+    app.add_middleware(CatchErrors)
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(settings.cors_origins),
+            allow_methods=CORS_METHODS,
+            allow_headers=CORS_HEADERS,
+            allow_credentials=False,
+            max_age=CORS_MAX_AGE,
+        )
 
     @app.exception_handler(InputError)
     async def _input_error(request: Request, exc: InputError):
@@ -143,6 +277,15 @@ def create_app(
         except CardError as exc:
             return error_response("invalid_cards", str(exc))
         return {"cards_live": count}
+
+    @app.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
+    def privacy():
+        return HTMLResponse(privacy_page(settings))
+
+    @app.get("/data-deletion", response_class=HTMLResponse, include_in_schema=False)
+    def data_deletion():
+        # Served directly (200), not as a redirect: Meta's URL check may not follow redirects.
+        return HTMLResponse(privacy_page(settings))
 
     @app.get("/v1/health")
     def health():

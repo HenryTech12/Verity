@@ -1,0 +1,21 @@
+# Search terms for scripts/fetch_factchecks.py, one per line. Lines starting with # are ignored.
+# Add a term when a new election rumour starts spreading (e.g. a new place or a new official's title).
+# Keep terms about the election process; no candidate or party names.
+the INEC chairman
+election postponed
+election date
+election cancelled
+PVC
+voter registration
+BVAS
+IReV
+result upload
+collation
+polling unit
+vote buying
+ballot
+Electoral Act
+Nigeria election
+governorship election
+presidential election
+by-election

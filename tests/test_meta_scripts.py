@@ -18,15 +18,25 @@ class FakeGraphInfo:
         return {"display_phone_number": "+1 555 0100", "verified_name": "Verity"}
 
 
-class FakeMe:
-    def __init__(self, me=None, fail=None):
-        self._me = me or {"user_id": OUR_ID, "username": "verity_ng"}
+class FakeAccounts:
+    def __init__(self, accounts=None, fail=None, fields=("comments", "mentions")):
+        self._accounts = accounts if accounts is not None else [{"id": OUR_ID, "username": "verity_ng"}]
         self.fail = fail
+        self.fields = list(fields)
+        self.subscribed = []
 
-    def me(self):
+    def accounts(self):
         if self.fail:
             raise self.fail
-        return self._me
+        return self._accounts
+
+    def subscribe(self, fields):
+        self.subscribed.append(fields)
+        self.fields = fields.split(",")
+        return {"success": True}
+
+    def subscribed_fields(self):
+        return self.fields
 
 
 @pytest.fixture
@@ -37,9 +47,10 @@ def igs(settings):
 def test_check_meta_ok(igs, capsys):
     from scripts.check_meta import main
 
-    assert main(igs, graph=FakeGraphInfo(), ig=FakeMe()) == 0
+    assert main([], settings=igs, graph=FakeGraphInfo(), ig=FakeAccounts()) == 0
     out = capsys.readouterr().out
-    assert "WhatsApp: OK (Verity" in out and "Instagram: OK (@verity_ng)" in out
+    assert "WhatsApp: OK (Verity" in out and "Instagram: OK (@verity_ng, via graph.facebook.com)" in out
+    assert "webhooks subscribed (comments, mentions)" in out
     assert "fake-token" not in out and "ig-token" not in out
 
 
@@ -47,10 +58,30 @@ def test_check_meta_failures(igs, capsys):
     from scripts.check_meta import main
 
     err = GraphError("GET https://graph.facebook.com/v23.0/123456 failed: HTTP 401, Meta error 190", 401, 190)
-    assert main(igs, graph=FakeGraphInfo(err), ig=FakeMe({"user_id": "other", "username": "x"})) == 1
+    assert main([], settings=igs, graph=FakeGraphInfo(err),
+                ig=FakeAccounts([{"id": "other", "username": "x"}])) == 1
     out = capsys.readouterr().out
     assert "WhatsApp: FAILED" in out and "Meta error 190" in out
-    assert "IG_USER_ID is" in out and "IG_HANDLE doesn't match" in out
+    assert f"IG_USER_ID {OUR_ID} isn't an account this token can use" in out and "other (@x)" in out
+
+
+def test_check_meta_handle_and_subscription(igs, capsys):
+    from scripts.check_meta import main
+
+    ig = FakeAccounts([{"id": OUR_ID, "username": "someone_else"}], fields=["comments"])
+    assert main([], settings=igs, graph=FakeGraphInfo(), ig=ig) == 1
+    out = capsys.readouterr().out
+    assert "IG_HANDLE doesn't match" in out and "not subscribed to mentions" in out
+    assert ig.subscribed == []  # read-only without --subscribe
+
+
+def test_check_meta_subscribe(igs, capsys):
+    from scripts.check_meta import main
+
+    ig = FakeAccounts(fields=[])
+    assert main(["--subscribe"], settings=igs, graph=FakeGraphInfo(), ig=ig) == 0
+    assert ig.subscribed == ["comments,mentions"]
+    assert "subscribed this app to comments,mentions" in capsys.readouterr().out
 
 
 def test_fake_webhooks_are_accepted(igs, verity, graph):

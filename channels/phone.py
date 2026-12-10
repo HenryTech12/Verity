@@ -42,16 +42,15 @@ from urllib.parse import urlencode
 from xml.sax.saxutils import escape, quoteattr
 
 from engine import LANGS
-from engine.cards import CANT_CONFIRM, NOT_OUR_AREA
-from engine.reply import card_reply, render
+from engine.reply import render
 from engine.service import InputError
-from engine.system_lines import line
+from engine.system_lines import CHOICE_NUMBERS, line
 
 MAX_QUESTIONS = 3
-PHONE_LANGS = ("en", "pcm")
+PHONE_LANGS = ("en", "pcm")  # always offered; Yoruba too when phone_langs() allows it
 KEY_TIMEOUT = 8  # seconds to wait for a key press
 GATHER_TIMEOUT = 6  # seconds of silence before Twilio stops listening for a question
-PROMPT_KEYS = ("phone_greeting", "phone_ask", "phone_not_heard", "phone_menu", "phone_menu_last", "phone_goodbye")
+PROMPT_KEYS = ("phone_greeting", "phone_greeting_yo", "phone_ask", "phone_not_heard", "phone_menu", "phone_menu_last", "phone_goodbye")
 MAX_SPEECH_CHARS = 500
 TTS_CACHE_SIZE = 500
 TTS_TIMEOUT = 8.0  # Twilio waits 15 s for TwiML; leave room for the rest
@@ -83,6 +82,21 @@ class PhoneHandler:
 
             tts = YarnGPTClient.for_voice(settings, http_timeout=TTS_TIMEOUT)
         self.tts = tts
+
+    def phone_langs(self) -> tuple[str, ...]:
+        """English and Pidgin, plus Yoruba once Yoruba cards are live, Twilio has a
+        Yoruba speech language (TWILIO_SPEECH_LANGUAGE_YO) and YarnGPT has a Yoruba
+        voice (YARNGPT_VOICE_YO): Twilio's own <Say> has no Yoruba voice."""
+        yo_ready = (
+            "yo" in self.verity.live_languages()
+            and bool(self.settings.twilio_speech_language_yo)
+            and self.tts is not None
+            and self.settings.voice_for("yo") is not None
+        )
+        return PHONE_LANGS + (("yo",) if yo_ready else ())
+
+    def _lang(self, lang: str) -> str:
+        return lang if lang in self.phone_langs() else "en"
 
     # -- TwiML helpers -----------------------------------------------------------
 
@@ -136,10 +150,13 @@ class PhoneHandler:
         attrs = {"input": "dtmf", "numDigits": "1", "timeout": str(KEY_TIMEOUT), "action": action, "method": "POST"}
         return f"<Gather {self._attrs(attrs)}>{inner}</Gather>"
 
-    def _gather_speech(self, inner: str, action: str) -> str:
+    def _gather_speech(self, inner: str, action: str, lang: str = "en") -> str:
+        language = self.settings.twilio_speech_language
+        if lang == "yo" and self.settings.twilio_speech_language_yo:
+            language = self.settings.twilio_speech_language_yo
         attrs = {
             "input": "speech",
-            "language": self.settings.twilio_speech_language,
+            "language": language,
             "speechTimeout": "auto",
             "timeout": str(GATHER_TIMEOUT),
             "action": action,
@@ -167,30 +184,31 @@ class PhoneHandler:
     def voice(self, retry: bool = False, base_url: str = "") -> str:
         """Greeting: choose the language with the keypad."""
         fallback = self._url("ask", lang="en", n=0, miss=0) if retry else self._url("voice", retry=1)
+        greeting = "phone_greeting_yo" if "yo" in self.phone_langs() else "phone_greeting"
         return self._response(
-            self._gather_keys(self._prompt("phone_greeting", "en", base_url), self._url("language", retry=int(retry))),
+            self._gather_keys(self._prompt(greeting, "en", base_url), self._url("language", retry=int(retry))),
             self._redirect(fallback),
         )
 
     def language(self, digits: str | None, retry: bool, base_url: str = "") -> str:
         """The key pressed at the greeting."""
-        choice = {"1": "en", "2": "pcm"}.get((digits or "").strip())
-        if choice is None:
+        choice = CHOICE_NUMBERS.get((digits or "").strip())
+        if choice not in self.phone_langs():
             return self.voice(retry=True, base_url=base_url) if not retry else self.ask("en", 0, 0, base_url)
         return self.ask(choice, 0, 0, base_url)
 
     def ask(self, lang: str, n: int, miss: int, base_url: str = "") -> str:
         """Listen for one question."""
-        lang = lang if lang in PHONE_LANGS else "en"
+        lang = self._lang(lang)
         action = self._url("answer", lang=lang, n=n, miss=miss)
         return self._response(
-            self._gather_speech(self._prompt("phone_ask", lang, base_url), action),
+            self._gather_speech(self._prompt("phone_ask", lang, base_url), action, lang),
             self._redirect(action),  # nothing said: /answer with no SpeechResult
         )
 
     def answer(self, speech: str | None, n: int, base_url: str, lang: str = "en", miss: int = 0) -> str:
         """Twilio sent what the caller said (or nothing). Answer, then offer the menu."""
-        lang = lang if lang in PHONE_LANGS else "en"
+        lang = self._lang(lang)
         n, miss = max(0, n), max(0, miss)
         speech = (speech or "").strip()
         if not speech:
@@ -201,7 +219,7 @@ class PhoneHandler:
             action = self._url("answer", lang=lang, n=n, miss=miss + 1)
             return self._response(
                 not_heard,
-                self._gather_speech(self._prompt("phone_ask", lang, base_url), action),
+                self._gather_speech(self._prompt("phone_ask", lang, base_url), action, lang),
                 self._redirect(action),
             )
         try:
@@ -217,7 +235,7 @@ class PhoneHandler:
 
     def menu(self, digits: str | None, lang: str, n: int, ref: str, base_url: str = "") -> str:
         """The key pressed after an answer: 1 hear it again, 2 ask another question."""
-        lang = lang if lang in PHONE_LANGS else "en"
+        lang = self._lang(lang)
         digit = (digits or "").strip()
         if digit == "1":
             replay = self._replay(ref, base_url)
@@ -240,23 +258,15 @@ class PhoneHandler:
         if out["audio_path"] and reply.card_id:
             url = f"{base_url.rstrip('/')}/webhooks/phone/audio/{reply.card_id}/{reply.lang}.mp3"
             return f"<Play>{escape(url)}</Play>"
-        speak_lang = reply.lang if reply.lang in PHONE_LANGS else "en"
+        speak_lang = self._lang(reply.lang)
         return self._speak(out["fallback_text"], speak_lang, base_url)
 
     def _replay(self, ref: str, base_url: str) -> str | None:
-        """Rebuild an answer from its card ID and language (no question text kept)."""
+        """Rebuild an answer from its card ID and language (no question text kept). Works for
+        answer cards, C-000/C-001/C-002, INEC statements (S-xxx) and fact-checks (F-xxx)."""
         card_id, _, lang = (ref or "").partition(".")
-        store = self.verity.store
-        card = store.card(card_id)
-        if card is None or lang not in LANGS:
-            return None
-        found = store.entry_for(card_id, lang)
-        if found is None:
-            return None
-        used_lang, entry = found
-        rtype = {CANT_CONFIRM: "cant_confirm", NOT_OUR_AREA: "not_our_area"}.get(card_id, "answer")
-        reply = card_reply(card, used_lang, entry, rtype, self.verity.settings.audio_dir)
-        return self._spoken_reply(reply, base_url)
+        reply = self.verity.replay(card_id, lang)
+        return None if reply is None else self._spoken_reply(reply, base_url)
 
     # -- audio -------------------------------------------------------------------
 

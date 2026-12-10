@@ -41,6 +41,7 @@ flowchart LR
 | `engine/langid.py` | Trained language detector (character n-grams + logistic regression) | scikit-learn, joblib | Henry |
 | `engine/triage.py` | Trained rumour sorter for forwarded messages (3 classes) | scikit-learn, joblib | Henry (labels: team) |
 | `training/` | Data download and training scripts for both models | Python | Henry |
+| `engine/router.py`, `engine/groq_client.py`, `engine/redact.py`, `engine/prompts/router_v1.txt` | Optional Groq router (`ROUTER=groq`, off by default): fixed labels only, never text for voters | httpx | Henry |
 | `engine/reply.py` | Threshold, refusal cards, source line, rumour prefix, audio | Python | Henry |
 | `engine/system_lines.py` | Every non-card line, in English and Pidgin | Python | Henry (Pidgin review: [TO FILL]) |
 | `engine/service.py` | The pipeline every channel calls | Python | Henry |
@@ -65,18 +66,31 @@ flowchart LR
    not live (Yoruba, Hausa, Igbo): "Verity is still learning…". Unsure: the language the
    WhatsApp user chose earlier, else "English or Pidgin?". With no model file every live
    language competes and the matcher chooses.
-4. **Match:** normalise, score every card, take the best. **Forwarded messages** also go
+4. **Router (only when `ROUTER=groq`):** after the free checks (input limits, small talk,
+   a language that isn't live), Groq is asked once for fixed labels, within 2 seconds, after emails, phone
+   numbers, long numbers and ID-like codes are replaced with placeholders (`engine/redact.py`).
+   `partisan` gives C-001; `event_claim` gives C-000, typed or forwarded. If the language
+   detector is unsure, a live `lang` label replaces the "English or Pidgin?" question. No
+   labels (slow, down, invalid) means the steps below run exactly as with the router off.
+5. **Match:** normalise, score every card, take the best. **Forwarded messages** also go
    through the rumour sorter: an event claim (or an unsure call, below 0.6) gets C-000; an
    off-topic or partisan message gets C-001 only if the match is C-001, else C-000; a
    process question gets the matched card with the rumour prefix. With no model file,
-   forwarded messages keep the rumour prefix on the matched card.
-5. **Decide:** below THRESHOLD gives C-000; C-001 gives the partisan refusal; otherwise the
+   every forwarded message is treated as an event claim and gets C-000 (the plan's
+   fallback, "treat forwards as event claims"); `/v1/health` shows `models.rumour_sorter`.
+   With labels, a forward gets C-000 if either the sorter or the labels call it an event claim.
+6. **Decide:** below THRESHOLD gives C-000; C-001 gives the partisan refusal; otherwise the
    card's answer plus "Source: title, section." (with the rumour prefix for forwarded messages).
-6. **Output:** text, plus the card's audio clip for voice questions; on the phone, the clip
+   With labels and no card from the original text: a `question` label tries its plain
+   English version against the English cards (same index, `ROUTER_CLEAN_THRESHOLD`), and
+   keeps the card only if it is in the labelled area; the voter gets that card's entry in
+   their language. A `small_talk` label gives the intro line.
+7. **Output:** text, plus the card's audio clip for voice questions; on the phone, the clip
    or the text spoken by YarnGPT or Twilio. The phone call goes: language key (1 English,
    2 Pidgin) → question → answer → menu (1 hear it again, 2 ask another), up to 3
    questions per call. The call's state travels in Twilio's action URLs; nothing is stored.
-7. **Log:** time, channel, language, card ID, score, refused, latency, error code.
+8. **Log:** time, channel, language, card ID, score, refused, latency, error code, and the
+   router's labels (`router`, `router_kind`, `router_area`, `matched_via`), never text.
 
 **Where personal data appears:** message text, audio, transcripts and sender IDs exist only
 in memory during a request (sender IDs up to 30 minutes, for rate limits and the language
@@ -88,7 +102,9 @@ speech provider) process them under their own terms; see
 
 - **Matcher:** TF-IDF, 0.5 × character 2–4-gram cosine + 0.5 × word 1–2-gram cosine
   (English/Pidgin filler words removed, "no" and "not" kept). One index per language.
-- **No prompts and no LLM:** nothing is generated, so there is nothing to jailbreak.
+- **No LLM writes text:** nothing a voter sees is generated. The optional Groq router's
+  output is limited to fixed labels checked against fixed lists; anything else is ignored.
+  The voter's text is sent to it as data, never as instructions.
 - **Guardrails:** refusal threshold (C-000); partisan card (C-001); fixed rumour prefix with
   no "false/fake/lie"; 500-character input limit; "one question at a time" hint.
 - **Fallbacks:** speech failure gives "Sorry, I couldn't hear that…"; unknown language gives
@@ -157,4 +173,5 @@ it get C-000.
 | 2026-12-02 | Rumours get official guidance, never "false" | Fact-check verdicts | Avoids amplifying the claim and false certainty |
 | 2026-12-08 | Twilio built-in speech recognition on the phone | Record + external STT; streaming | Simplest, no recording created; streaming too risky before the deadline |
 | 2026-12-08 | YarnGPT for Nigerian voices; never its translation option | Twilio voice only | More natural for Nigerian listeners; translation would create unreviewed text |
+| 2026-12-09 | Optional Groq router: labels only, off by default | LLM-written answers; RAG | Better matching of messy questions without generated text; any failure falls back to retrieval as before; ships only if the eval comparison passes |
 | **[TO FILL]** | Speech-to-text provider: **[Deepgram / YarnGPT]** | | **[bake-off result]** |

@@ -53,6 +53,31 @@ A card's score is 0.5 × character cosine + 0.5 × word cosine, using its best-m
 When the language is unknown, every language competes and the winner sets the reply
 language.
 
+## 4a. Claim matching (rumours)
+
+A forwarded rumour, or a typed message that no answer card fits, is compared with INEC
+statement cards (S-cards) and published fact-check cards (F-cards) in `engine/factchecks.py`.
+This covers Track 1's "claim matching" idea within Track 3's rules: Verity matches a claim to
+a check **someone else published**, and reports it with its date and link; it never judges the
+claim.
+
+- **Same normalisation and index** as the answer cards (character 2–4-grams + word 1–2-grams),
+  without changing `engine/match.py`. One index per kind and language, built from each card's
+  English and Pidgin paraphrases (and its summary); rebuilt each day so expired cards drop out.
+- **Coverage check.** TF-IDF ignores words that aren't in the cards' vocabulary, so "The INEC
+  chairman has resigned" scored 0.83 against a card about the chairman's death. A match now
+  needs at least two content words in the message (stop words and filler such as "is it
+  true" removed) and at least 75% of them in the matched card's texts.
+- **Threshold.** `FACTCHECK_THRESHOLD`, separate from `THRESHOLD`. `scripts/choose_factcheck_threshold.py`
+  scores the development set (`tests/dev_factcheck.csv` against `tests/dev_claim_cards.json`)
+  and suggests the lowest value with no wrong card. On the development cards it suggests
+  **0.89**: 0 wrong cards, but only 6 of 17 held-out paraphrases are matched, so it is strict
+  by design. Never tuned on `eval/factcheck_test.csv`.
+- **Order.** S-card first (with at most one F-card of the same claim as "also checked"),
+  then an F-card, then C-002 (or C-000 if C-002 isn't live).
+- **Reply language.** The voter's language when known, else English. Scores across the
+  English and Pidgin claim indexes aren't comparable, so they don't choose the language.
+
 ## 5. Abstention (the threshold)
 
 If the best score is below `THRESHOLD`, Verity replies with C-000. `scripts/choose_threshold.py`
@@ -106,6 +131,17 @@ See [EVALUATION_REPORT.md](EVALUATION_REPORT.md). In short:
 ## 8. Tools
 
 Python 3.11+, FastAPI, scikit-learn (TF-IDF), SQLite (request log), ffmpeg; Meta WhatsApp
-Cloud API, Twilio Voice, YarnGPT and Deepgram APIs. No large language model is used to
-answer questions. Parts of the code were drafted with an AI coding assistant and reviewed,
+Cloud API, Twilio Voice, YarnGPT and Deepgram APIs, and (only when `ROUTER=groq`) Groq.
+No large language model is used to answer questions. The optional Groq router (off by
+default) asks an LLM for fixed labels only: the kind of message (question, partisan, event
+claim, small talk, off topic), its area (one of the nine card topics), its language,
+whether it holds two questions, and a plain English version used only as a search query.
+Verity uses the labels to choose a checked card, C-000 or C-001; the LLM never writes text a
+voter sees. The original text is always matched first, as without the router; the plain
+English version is tried only when that fails, and its card must be in the labelled area.
+A "partisan" label gives C-001 and an "event claim" label gives C-000, for typed messages
+as well as forwards. If Groq is slow (over 2 seconds, retries included), down, rate-limited
+or returns anything other than valid labels, Verity takes exactly the path it takes with the
+router off. The router goes on for Demo Day only if it passes the comparison in
+`eval/ROUTER_COMPARISON.md`. Parts of the code were drafted with an AI coding assistant and reviewed,
 run and tested by the team (see the README's "AI assistance" section).

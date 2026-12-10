@@ -33,6 +33,7 @@
         <option value="">Auto</option>
         <option value="en">English</option>
         <option value="pcm">Pidgin</option>
+        <option value="yo" hidden disabled>Yorùbá</option>
       </select>
 
       <div><button type="submit">Ask</button></div>
@@ -40,9 +41,20 @@
 
     <section id="answer" aria-live="polite" aria-label="Answer"></section>
   </main>
-  <footer>Verity answers only from official INEC sources. This prototype is not approved for operational use.</footer>
+  <footer>Verity is an independent voter-information service, not INEC. It answers only from INEC's official documents. This prototype is not approved for operational use.</footer>
 
   <script>
+    // Yoruba is only offered once Yoruba cards are live.
+    fetch("/v1/health")
+      .then((res) => res.json())
+      .then((health) => {
+        const yo = document.querySelector('#lang option[value="yo"]');
+        if (yo && (health.languages || []).includes("yo")) {
+          yo.hidden = false;
+          yo.disabled = false;
+        }
+      })
+      .catch(() => {});
     const form = document.getElementById("ask-form");
     const answer = document.getElementById("answer");
     form.addEventListener("submit", async (event) => {
@@ -64,6 +76,20 @@
         const p = document.createElement("p");
         p.textContent = data.error ? data.error.message : data.text;
         answer.appendChild(p);
+        // An INEC statement or a published fact-check: who said it, when, and a link to read it.
+        const claim = data.type === "factcheck" || data.type === "inec_statement";
+        if (claim && data.source && /^https:\/\//.test(data.source.url || "")) {
+          const meta = document.createElement("p");
+          meta.className = "claim-source";
+          meta.textContent = `${data.source.title} · ${data.source.section} · `;
+          const link = document.createElement("a");
+          link.href = data.source.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = data.type === "factcheck" ? "Read their check" : "Read the statement";
+          meta.appendChild(link);
+          answer.appendChild(meta);
+        }
         if (data.audio_url) {
           const audio = document.createElement("audio");
           audio.controls = true;

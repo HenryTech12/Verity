@@ -121,10 +121,18 @@ def test_repeated_ids_ignored(handler, graph):
 
 
 def test_forwarded_gets_rumour_prefix(handler, graph):
+    from tests.test_triage import FixedSorter
+
+    handler.verity.sorter = FixedSorter("process_question", 0.9)  # a sorter that lets questions through
     handler.handle_message(text_msg("Can I vote without a PVC?", forwarded=True))
     handler.handle_message(text_msg("I fit vote if I no get PVC?", frequently_forwarded=True))
     assert graph.texts[0][1].startswith("Here is what INEC's official guidance says:")
     assert graph.texts[1][1].startswith("See wetin INEC official guide talk:")
+
+
+def test_forwarded_without_sorter_cant_confirm(handler, graph):
+    handler.handle_message(text_msg("Can I vote without a PVC?", forwarded=True))
+    assert graph.texts[0][1].startswith("We can't confirm that.")
 
 
 def test_invalid_input_line(handler, graph):

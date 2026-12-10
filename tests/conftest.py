@@ -57,6 +57,8 @@ def settings(tmp_path, cards_path, audio_dir):
         spelling_variants_path=str(VARIANTS_CSV),
         threshold=0.36,
         lang_min=0.6,
+        # Tests never depend on a trained model in models/: detector tests pass their own.
+        langid_model="off",
         include_drafts=True,
         log_db=str(tmp_path / "log.sqlite"),
         stt_provider="fake",
@@ -67,6 +69,9 @@ def settings(tmp_path, cards_path, audio_dir):
         reload_token="reload-me",
         twilio_auth_token="twilio-token",
         web_dir=str(tmp_path / "no-web-dir"),
+        # No claim cards unless a test writes them (tests never read the gitignored exports).
+        factcheck_cards_path=str(tmp_path / "factcheck_cards.json"),
+        statement_cards_path=str(tmp_path / "statement_cards.json"),
     )
 
 
@@ -163,13 +168,15 @@ class FakeGraph:
         self.fail_buttons = False
         self.read: list[str] = []
         self.buttons: list[tuple[str, str, list]] = []
+        self.previews: list[bool] = []
 
-    def send_text(self, to, body):
+    def send_text(self, to, body, preview_url=False):
         from channels.meta import GraphError
 
         if self.fail_send:
             raise GraphError("send failed")
         self.texts.append((to, body))
+        self.previews.append(preview_url)
         return {"messages": [{"id": "wamid.out"}]}
 
     def mark_read_typing(self, message_id):

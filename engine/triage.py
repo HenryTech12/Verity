@@ -12,8 +12,9 @@ or spoken questions. It never says whether anything is true or false: it only
 decides whether a card may answer. When it is unsure (top class under 0.6) the
 message is treated as an event claim, so the cautious answer wins.
 
-Fallback: with no model file, forwards go to the matcher as before and get the
-rumour wording.
+Fallback: with no model file, every forward is treated as an event claim and gets
+C-000 (the plan's rule: "treat forwards as event claims"). A forwarded question
+only reaches an answer card once a sorter that passed its checks is shipped.
 
 The model file is a pickle: only load the one this repository builds.
 """

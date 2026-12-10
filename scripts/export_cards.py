@@ -31,7 +31,7 @@ COLUMNS = [
 STATUSES = ("draft", "checked", "reviewed", "live")
 TOPICS = (
     "registration", "pvc", "voting_day", "accessibility", "results",
-    "security", "misinformation", "observers", "system",
+    "security", "misinformation", "observers", "elections", "system",
 )
 CARD_LEVEL = ("faq_id", "topic", "source_title", "source_url", "source_section", "checked_on")
 ID_RE = re.compile(r"^C-\d{3}$")
@@ -44,6 +44,8 @@ def kind_for(card_id: str) -> str:
         return "cant_confirm"
     if card_id == "C-001":
         return "not_our_area"
+    if card_id == "C-002":
+        return "unconfirmed_claim"
     return "answer"
 
 
@@ -89,7 +91,9 @@ def build_cards(rows, include_drafts: bool = False):
         if (cid, lang) in seen:
             err("this card_id and lang pair appears more than once")
         seen.add((cid, lang))
-        if not row["question"] and cid != "C-000":
+        if cid == "C-002" and (row["question"] or row["paraphrases"]):
+            err("C-002 (can't confirm yet) is never matched: leave question and paraphrases empty")
+        elif not row["question"] and cid not in ("C-000", "C-002"):
             err("question is required")
         if row["topic"] and row["topic"] not in TOPICS:
             err(f"topic {row['topic']!r} must be one of {', '.join(TOPICS)}")

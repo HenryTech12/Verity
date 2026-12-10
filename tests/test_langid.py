@@ -174,7 +174,84 @@ def test_suggest_lang_min():
 
 def test_training_main_refuses_to_ship_on_too_little_data(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(train_langid, "write_report", lambda name, report: tmp_path / "report.json")
-    code = train_langid.main(["--save", "--out", str(tmp_path / "m.joblib"), "--cards", str(tmp_path / "none.json")])
+    code = train_langid.main(["--save", "--out", str(tmp_path / "m.joblib"), "--cards", str(tmp_path / "none.json"),
+                              "--external", str(tmp_path / "no_external")])  # ignore any real downloaded data
     out = capsys.readouterr().out
     assert code == 1 and "does NOT pass" in out and "too little held-out data" in out
     assert not (tmp_path / "m.joblib").exists()
+
+
+def _write(path, lines):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def test_wikipedia_groups_keep_article_blocks_together(tmp_path):
+    _write(tmp_path / "yo.txt", [f"Ojo ro lana ni ilu kan nọmba {chr(97 + i % 26)}{i // 26}." for i in range(40)])
+    items = train_langid.from_wikipedia(tmp_path)
+    assert {it["lang"] for it in items} == {"yo"} and len(items) == 40
+    assert items[0]["group"] == items[14]["group"] != items[15]["group"]
+
+
+def test_pidginedu_sample_is_seeded_and_capped(tmp_path):
+    path = tmp_path / "pe.csv"
+    _write(path, ["en,pcm"] + [f"this is sentence {chr(97 + i % 26)} here,dis na sentence {chr(97 + i % 26)} {i // 26} dey" for i in range(50)])
+    a = train_langid.from_pidginedu(path, max_pairs=10, seed=13)
+    assert len(a) == 20 and a == train_langid.from_pidginedu(path, max_pairs=10, seed=13)
+    assert {it["lang"] for it in a} == {"en", "pcm"}
+
+
+def test_flores_is_test_only_and_never_trained_on(tmp_path, monkeypatch, capsys):
+    ext = tmp_path / "external"
+    shared = "Ilu Eko tobi pupo ni orile ede Naijiria"
+    _write(ext / "wikipedia" / "yo.txt", [shared + "."] + [f"Ojo ro lana ni ilu Ibadan {chr(97 + i)}." for i in range(25)])
+    _write(ext / "flores_test" / "yo.txt", ["Ìlú Èkó tóbi púpọ̀ ní orílẹ̀-èdè Nàìjíríà", "Omi po ni odo naa"])
+    _write(ext / "flores_test" / "en.txt", ["The river is very full today."])
+    seen = {}
+    real_train = train_langid.train
+
+    def spy(items, seed=13):
+        seen["texts"] = [it["text"] for it in items]
+        return real_train(items, seed)
+
+    monkeypatch.setattr(train_langid, "train", spy)
+    monkeypatch.setattr(train_langid, "write_report", lambda name, report: seen.setdefault("report", report))
+    train_langid.main(["--cards", str(tmp_path / "none.json"), "--external", str(ext)])
+    out = capsys.readouterr().out
+    flores = {train_langid.overlap_key(t) for t in ["Ìlú Èkó tóbi púpọ̀ ní orílẹ̀-èdè Nàìjíríà",
+                                                     "Omi po ni odo naa", "The river is very full today."]}
+    assert not flores & {train_langid.overlap_key(t) for t in seen["texts"]}  # tone marks ignored
+    assert seen["report"]["flores_overlap_removed"] == 1
+    assert seen["report"]["flores_plus_test"]["n"] == {"en": 1, "yo": 2}
+    assert "FLORES+ test (independent, test only)" in out
+
+
+def test_show_errors_prints_misclassified_held_out(capsys):
+    det = FixedDetector("en", 0.9)
+    train_langid.print_errors(det, [{"text": "Kedu ka i mere", "lang": "ig", "source": "wikipedia"},
+                                    {"text": "Hello there", "lang": "en", "source": "pidginedu"}], 5)
+    out = capsys.readouterr().out
+    assert "labelled ig: 1 wrong" in out and "Kedu ka i mere" in out and "Hello there" not in out
+
+
+@pytest.mark.parametrize("line, keep", [
+    ("Ojo ro lana ni ilu Ibadan pupo.", True),
+    ("Many workers have up to 10 days off.", False),          # English in the Igbo file
+    ("Grabación de un suicidio en Corea del Sur abre el debate.", False),  # Spanish
+    ("We Should All Be Feminists, 2014", False),              # title, no full stop
+    ("CR Kosta Rika", False),                                 # list item
+    ("it:Parentela#Altri gradi di parentela.", False),        # link fragment
+])
+def test_wikipedia_cleaning(line, keep):
+    assert train_langid.usable_wiki_line(line) is keep
+
+
+@pytest.mark.parametrize("en, pcm, keep", [
+    ("Teachers and students can get the materials free.", "Teachers and students fit get the materials for free.", True),
+    ("Journal of Women's Health, 17(9), 1437-1444.", "Journal of Women's Health, 17(9), 1437-1444.", False),
+    ("Burt, L. & Batalova, J. (2014) wrote this.", "Burt, L. & Batalova, J. (2014) write am.", False),
+    ("Powell filed a concurring opinion here.", "Powell filed a concurring opinion here.", False),  # untranslated
+    ("Emphasis added.", "Emphasis add).", False),                                               # too short
+])
+def test_pidginedu_cleaning(en, pcm, keep):
+    assert train_langid.usable_pair(en, pcm) is keep
