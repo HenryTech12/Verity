@@ -134,7 +134,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 | | |
 | --- | --- |
 | Model | `openai/gpt-oss-20b` on Groq (a production model with strict Structured Outputs), `temperature` 0, `reasoning_effort` low. Set by `GROQ_MODEL` |
-| Prompt | `engine/prompts/router_v1.txt` (version `router_v1`) |
+| Prompt | `engine/prompts/router_v2.txt` (version `router_v2`; v2 adds the `elections` area) |
 | What it may do | Return fixed labels for a message: `kind` (question, partisan, event_claim, small_talk, off_topic), `area` (registration, pvc, voting_day, accessibility, results, security, misinformation, observers), `lang` (en, pcm, yo, ha, ig), `two_questions`, and `clean`: one or two plain English versions used only as search queries |
 | What it may never do | Write or reword any text a voter sees. Its output is checked against the fixed labels, and anything else is ignored. `clean` is never shown, stored or logged |
 | How Verity uses the labels | `partisan` gives C-001 and `event_claim` gives C-000, typed or forwarded. For every other kind the original text is matched first, exactly as with the router off; if that lands on C-001 but the label is `question`, C-001 isn't used (pass 2, else C-000). Only if that finds no card is `clean` matched against the English cards, with the same index and `ROUTER_CLEAN_THRESHOLD` (default: `THRESHOLD`), and the card must be in the labelled area. The voter gets that card's entry in their language. A `small_talk` label with no match gives the intro line. When the language detector is unsure, a live `lang` label is used instead of asking "English or Pidgin?" |

@@ -19,12 +19,12 @@ from engine.config import Settings
 from engine.groq_client import GroqError
 from engine.redact import redact
 
-PROMPT_VERSION = "router_v1"
+PROMPT_VERSION = "router_v2"
 PROMPT_PATH = Path(__file__).with_name("prompts") / f"{PROMPT_VERSION}.txt"
 
 KINDS = ("question", "partisan", "event_claim", "small_talk", "off_topic")
 # The card topics in scripts/export_cards.py, without "system".
-AREAS = ("registration", "pvc", "voting_day", "accessibility", "results", "security", "misinformation", "observers")
+AREAS = ("registration", "pvc", "voting_day", "accessibility", "results", "security", "misinformation", "observers", "elections")
 LANGS = ("en", "pcm", "yo", "ha", "ig")
 FIELDS = ("kind", "area", "lang", "two_questions", "clean")
 MAX_CLEAN = 200

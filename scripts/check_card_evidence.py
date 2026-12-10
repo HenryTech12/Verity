@@ -1,7 +1,7 @@
 """Check the drafted answer cards against the official text they rest on, and write the review sheet.
 
 `data/cards/evidence.csv` lists, for each drafted card, the exact passages its answer comes
-from (`doc` is `act` or `regs`). This script checks that:
+from (`doc` is `act`, `regs`, `parties` or `petad`). This script checks that:
 
 - every passage appears word for word in the document's text (whitespace, quote marks and
   case aside), and finds its PDF page;
@@ -37,6 +37,11 @@ DOCS = {
     # and numbers, so the reviewer checks every passage on the PDF page itself.
     "regs": ("Regulations and Guidelines for the Conduct of Elections, 2026",
              ROOT / "sources" / "inec" / "REGULATIONS-AND-GUIDELINES-FOR-2026.ocr.txt", "markers"),
+    # pdftotext output of the searchable PDF; pages are separated by form feeds.
+    "parties": ("Regulations and Guidelines for Political Parties, 2026",
+                ROOT / "sources" / "inec" / "Regulations-and-Guidelines-2026_UPDATED.txt", "form_feed"),
+    "petad": ("Policy on Election Technology Acquisition and Deployment (PETAD), 2025",
+              ROOT / "sources" / "inec" / "Policy-on-Election-Technology-PETAD-2025.txt", "form_feed"),
 }
 WORD_LIMIT = 60
 NUMBER_WORDS = {
@@ -45,7 +50,7 @@ NUMBER_WORDS = {
     "thirty": "30", "sixty": "60", "ninety": "90", "hundred": "100", "once": "1", "twice": "2",
     "quarter": "4", "one-quarter": "4", "two-thirds": "3",
 }
-_FOLD = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", " ": " "})
+_FOLD = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-", " ": " ", "\ufb01": "fi", "\ufb02": "fl"})
 
 
 def norm(text: str) -> str:

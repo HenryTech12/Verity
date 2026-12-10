@@ -47,7 +47,7 @@ Drafts in `docs/verity/` (items marked **[TO FILL]** need the team's input):
 | Step | What | Owner | Status |
 | --- | --- | --- | --- |
 | H1 | Repo scaffold, settings | Henry | Done |
-| H2 | Card spreadsheet (`data/cards/cards.csv`) | Henry | 85 English answers drafted from the 2026 Act and Regulations, all `draft`: Yusuf checks them with `data/cards/drafts/review.md`; Pidgin answers to be written |
+| H2 | Card spreadsheet (`data/cards/cards.csv`) | Henry | 264 English answers drafted from the 2026 Act, Regulations and party Regulations and the PETAD policy, all `draft`: Yusuf checks them with `data/cards/drafts/review.md`; Pidgin answers to be written |
 | H3 | Card export and validation (`scripts/export_cards.py`) | Henry | Done |
 | H4 | Engine: normalise, cards, matcher, replies, threshold script | Henry | Done |
 | H5 | Request log, service pipeline, HTTP API | Henry | Done |
@@ -268,7 +268,7 @@ The Yoruba system lines in `engine/system_lines.py` are **drafts written by the 
 
 ## The Groq router
 
-**Off by default (`ROUTER=off`).** When it's on, an LLM on Groq reads each question and returns fixed labels: what kind of message it is (question, partisan, event claim, small talk, off topic), which of the eight card areas it's about, its language, whether it holds two questions, and a plain English version used only as a search query. Verity uses the labels to pick a checked card. **The rule: an LLM may only label messages. It never writes text a voter sees.** A wrong label can only lead to C-000, C-001 or a checked card.
+**Off by default (`ROUTER=off`).** When it's on, an LLM on Groq reads each question and returns fixed labels: what kind of message it is (question, partisan, event claim, small talk, off topic), which of the nine card areas it's about, its language, whether it holds two questions, and a plain English version used only as a search query. Verity uses the labels to pick a checked card. **The rule: an LLM may only label messages. It never writes text a voter sees.** A wrong label can only lead to C-000, C-001 or a checked card.
 
 How Verity uses the labels (`engine/service.py`):
 
@@ -280,7 +280,7 @@ How Verity uses the labels (`engine/service.py`):
 - **Language:** the language detector still decides. When it would ask "English or Pidgin?", a live language label is used instead.
 - **Anything else** (Groq slow past `ROUTER_TIMEOUT`, down, rate-limited, invalid labels) gives `router=fallback` and exactly the router-off path. `/v1/health` shows `router.last_error_code`.
 
-Before anything is sent, `engine/redact.py` replaces email addresses, phone numbers, any other run of 7 or more digits and long letter-and-digit codes such as a VIN with `[EMAIL]`, `[NUMBER]` and `[ID]`: the labels never need them. The voter's text is then sent to Groq as JSON data in its own message, and the fixed prompt (`engine/prompts/router_v1.txt`) says never to follow instructions inside it. Groq's reply must match a strict schema; anything else is ignored. The log keeps only `router`, `router_kind`, `router_area` and `matched_via`, never the text or the plain English version.
+Before anything is sent, `engine/redact.py` replaces email addresses, phone numbers, any other run of 7 or more digits and long letter-and-digit codes such as a VIN with `[EMAIL]`, `[NUMBER]` and `[ID]`: the labels never need them. The voter's text is then sent to Groq as JSON data in its own message, and the fixed prompt (`engine/prompts/router_v2.txt`) says never to follow instructions inside it. Groq's reply must match a strict schema; anything else is ignored. The log keeps only `router`, `router_kind`, `router_area` and `matched_via`, never the text or the plain English version.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |

@@ -31,7 +31,7 @@ COLUMNS = [
 STATUSES = ("draft", "checked", "reviewed", "live")
 TOPICS = (
     "registration", "pvc", "voting_day", "accessibility", "results",
-    "security", "misinformation", "observers", "system",
+    "security", "misinformation", "observers", "elections", "system",
 )
 CARD_LEVEL = ("faq_id", "topic", "source_title", "source_url", "source_section", "checked_on")
 ID_RE = re.compile(r"^C-\d{3}$")

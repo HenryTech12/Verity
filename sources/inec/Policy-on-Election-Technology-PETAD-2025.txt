@@ -1,0 +1,866 @@
+Policy on Election
+Technology
+Acquisition and
+Deployment (PETAD)
+INEC Policy Number:
+
+01/2025
+Effective Date:
+
+25/09/2025
+
+www.inecnigeria.org
+
+Purpose
+This policy provides the framework to streamline the development, acquisition
+and deployment of election technologies by the Independent National
+Electoral Commission (INEC) (hereinafter the Commission) to ensure maximum
+benefits for both the Commission and the public from the application of digital
+technologies to election administration and the management of the electoral
+process.
+
+Authority
+Section 160 (1) of the 1999 Constitution (as amended) empowers the Commission,
+by rules or otherwise, to regulate its own procedure or confer powers and
+impose duties on any officer or authority for the purpose of discharging its
+functions.
+Section 148 of the Electoral Act 2022, vests power on the Commission to make
+Regulations, Guidelines, or Manuals for the purpose of giving effect to the
+provisions of the Act and for its administration. Sections 41(1), 47(2) 50(2), 60(5)
+and 62(2) of the Act also authorize the Commission to deploy technologies for
+accreditation and other sundry purposes in carrying out its functions.
+
+Scope
+This policy shall apply to Members and Staff, Departments, Directorates and
+Units of the Commission, as well as to Technology Service Providers, Vendors
+and Other Partners of the Commission.
+
+Responsible Party
+The Commission, its Technology Service Providers, vendors and other Partners.
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+2
+
+1. POLICY STATEMENT
+The Commission is committed
+to the measured development,
+acquisition and deployment of
+election technologies that are
+home-grown,
+cost-effective,
+controlled and owned by the
+Commission. This is in recognition of
+the extensive benefits that election
+technologies hold for election
+management in Nigeria. However,
+the Commission is also not oblivious
+
+to the challenges and threats that
+could arise from unregulated use of
+such technologies. This policy sets
+out the fundamental framework to
+guide the Commission in designing,
+developing, acquiring and deploying
+technology in line with its mandate
+and functions as well as in
+accordance with international best
+practices.
+
+2. PRINCIPLES
+The following principles shall
+guide the design, development,
+acquisition and deployment of
+technology in election management
+by the Commission:
+a) Bespoke
+–
+Except
+in
+exceptional
+cases,
+all
+technologies
+designed,
+developed and deployed
+by the Commission shall
+be customized for its use
+with secure copyright and
+intellectual property rights
+owned exclusively by the
+Commission which shall suite
+the needs and circumstances
+of the Commission in the
+management of elections.
+b) Cost-efficiency – election
+technologies used by the
+Commission
+shall
+give
+
+maximum value for money,
+be cost-effective without
+compromising on quality
+and functionality.
+c) Security – The security of
+systems and users shall
+conform to the highest
+national and global standards
+of digital security.
+d) Homegrown – As much
+as practicable, the design,
+development and testing
+of
+the
+Commission’s
+technologies shall be done
+by the Commission and its
+staff. Where developed by
+external persons, agencies, or
+vendors, such technologies
+shall be domesticated before
+deployment.
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+3
+
+e) Sustainability – election
+technologies deployed by
+the Commission shall be
+sustainable, both in terms of
+cost and staff capacity and
+shall continue to be deployed
+and
+modified
+whenever
+necessary.
+
+h) Accessibility – as much as
+practicable, the Commission
+shall
+ensure
+that
+any
+technology
+designed,
+developed and deployed that
+requires the involvement of
+citizens, shall be simple, nondiscriminatory and widely
+accessible by applying the
+principle of equality and
+equity of access.
+
+f ) Transparency – in the
+deployment and utilization
+of election technologies, the
+Commission shall uphold
+the principle of transparency,
+by providing for public
+information, its Regulations,
+Guidelines and Manuals.
+
+i)
+
+g) Accountability – All operators
+of the Commission’s election
+technologies shall be held
+accountable for their actions.
+
+Confidentiality and Privacy
+–
+the
+Commission
+in
+accordance with the law and
+current best practices, shall
+maintain the confidentiality
+and privacy of any information
+arising from the use of its
+technologies in a fair, lawful
+and accountable manner.
+
+3. Requirements and Conditions
+Based on the foregoing principles,
+all election technologies used by
+the Commission, whether regular
+software, artificial intelligence, or
+hardware, shall meet the following
+requirements as applicable:
+A.
+
+Needs
+Assessment
+and
+Justification
+i.
+Comprehensive
+Analysis:
+Every technology initiative
+shall begin with a thorough
+
+needs assessment that clearly
+defines
+the
+operational
+problem
+or
+opportunity,
+evaluates alternative solutions,
+and justifies the selected
+approach.
+B.
+
+Inter-Departmental
+Collaboration and Governance
+i. The design, development,
+procurement,
+and
+processes
+deployment
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+4
+
+shall involve coordinated
+efforts
+among
+User
+Departments.
+
+inf rastructural, and social
+conditions
+ii.
+
+C.
+i.
+
+ii.
+
+Inputs
+from
+User
+Departments shall be
+incorporated to ensure
+that requirements are
+realistic and the proposed
+solution aligns with the
+overall electoral strategy.
+
+iii.
+
+Implementation
+teams
+shall be structured to
+prevent
+monopolizing
+critical system knowledge,
+thereby
+ensuring
+operational sustainability.
+
+iv.
+
+Deployment
+should
+be carried out by joint
+teams from ICT and
+User Departments with
+the
+ICT
+department
+providing
+ongoing
+support, updates, and
+patches.
+
+v.
+
+Maintenance
+and
+operational
+audits
+shall be conducted
+periodically.
+
+Customization
+and
+Homegrown Development
+Ta i l o r e d
+Solutions:
+Technologies to be acquired
+shall
+be
+specif ically
+customized to address the
+Commission’s legal and
+operational needs, including
+Nigeria’s environmental,
+
+D.
+i.
+
+Homegrown
+and
+Domestication: Whenever
+feasible,
+the
+design,
+development, and testing
+shall
+be
+under taken
+internally or with Technology
+Sevice Providers, Vendors
+and Other Partners, and
+where external development
+is necessary, adaptations
+(“domestication”) shall align
+the technology with the
+Commission’s requirements.
+Legal and Regulatory
+Compliance
+National
+Laws
+and
+International
+Standards:
+The technology acquired/
+deployed shall comply with
+national laws (incuding the
+Constitution, the Electoral
+Act, Data Protection Act
+and
+Procurement
+Act),
+Commission’s
+Regulations
+and Guidelines, as well as
+international
+standards
+such as ISO/IEC 27001 on
+Cybersecurity
+and
+ISO/
+IEC25010 on software quality.
+
+ii.
+
+Legal
+Instruments:
+The
+technology shall comply with
+copyright, trademark, and
+patent laws.
+
+iii.
+
+Regulatory Alignment: Full legal
+ownership of all technology,
+including source codes, user
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+5
+
+manuals, technical specifications,
+and design architecture shall be
+transferred to and maintained by
+the Commission.
+iv.
+
+E.
+
+i.
+
+ii.
+
+F.
+i.
+
+Review
+of
+Regulations:
+Relevant
+Regulations,
+Guidelines, and Manuals
+shall be continually reviewed
+and updated to reflect
+the deployment of new
+technologies,
+ensuring
+public accountability.
+Technical
+Specifications,
+Interoperability and Open
+Architecture
+Adherence to Specifications:
+Technology acquistion shall
+conform to technical and
+operational
+specifications
+approved and validated by
+the Commission.
+Seamless
+Integration:
+Proposed
+systems
+shall
+be interoperable with the
+existing
+Commission’s
+infrastructure such that,
+data
+standards
+and
+connectivity protocols shall
+be harmonized to ensure
+smooth data exchange and
+consistency across platforms.
+
+ii.
+
+Technologies deployed shall
+support traceable system
+logging, role-based access
+control, audit trails, and
+secure authentication.
+
+iv.
+
+Failover
+and
+Recovery
+systems
+shall
+include
+backup and disaster recovery
+mechanisms.
+
+G.
+i.
+
+ii.
+
+H.
+i.
+
+iii.
+
+Preference
+to
+Open
+Standards: Solutions shall
+be built on open-source
+platforms or adhere to open
+architecture principles to
+support transparency and
+mitigate recurring licensing
+fees.
+
+Data Sovereignty, Security,
+Auditability and Protection
+All data shall reside on
+Commission-owned
+infrastructure
+with
+full
+encryption and protection.
+
+ii.
+
+Infrastructure
+Residency,
+Control and Sustainability
+All systems and data shall
+reside
+on
+Commissionowned infrastructure. Cloudbased or third-party systems
+are permitted only with the
+approval of the Commisison.
+Software (OS and apps) shall
+be factory-installed, opensource preferred, and free of
+recurrent licensing fees.
+Testing,
+Piloting
+and
+Stabilization
+Pilot Testing: Technologies
+shall be tested in real
+electoral
+environments
+before deployment.
+Debugging and Evaluation:
+Testing shall include system
+stabilization, issue logging
+and evaluation.
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+6
+
+iii.
+
+I.
+
+i.
+
+ii.
+
+iii.
+
+J.
+i.
+
+ii.
+
+iii.
+
+Approval: A formal post-pilot
+report shall be submitted
+to and approved by the
+Commission before national
+rollout.
+
+K.
+i.
+
+Procurement and Vendor
+Management
+Vendor Qualification: Only
+licensed and top-tier Original
+Equipment
+Manufacturers
+(OEMs) may be engaged.
+
+Documentation,
+Knowledge Transfer and
+Training
+Technical
+Documentation:
+Every system shall include
+user manuals, deployment
+guides and schematics.
+
+ii.
+
+Transparent Procurement:
+Public
+Procurement
+Act
+provisions shall be strictly
+followed.
+
+iii.
+
+Knowledge Transfer: Source
+codes and details shall be
+securely handed over to the
+Commission.
+
+Contracts: All contracts shall
+include IP transfer clauses,
+technical support, and audit
+requirements.
+
+iv.
+
+OEM Software and ThirdParty
+Applications:
+All
+software
+acquisitions,
+including
+OEM
+software
+and third-party applications,
+shall
+comply
+with
+licensing
+agreements,
+security
+standards,
+and
+interoperability requirements.
+Preference shall be given to
+solutions that align with the
+Commission’s technical and
+operational
+specifications,
+ensuring sustainability and
+cost-effectiveness.
+
+Staff Training: Structured
+capacity-building
+sessions
+shall be conducted with
+trainee proficiency certified
+by the Commission.
+Implementation,
+Maintenance and Support
+Collaborative
+Teams:
+Deployments
+should
+be
+carried out by joint teams from
+ICT and User Departments.
+Technical Support: The ICT
+department shall provide
+ongoing support, updates,
+and patches.
+Maintenance
+Reviews:
+Periodic maintenance and
+operational audits shall be
+conducted.
+
+L.
+i.
+
+Accessibility, Inclusivity,
+Equity and Transperancy
+Universal Design: Technology
+acquired
+shall
+conform
+with
+universal
+usability
+and language simplicity to
+accommodate Persons with
+Disability (PwDs), low-literacy
+users
+and
+underserved
+communities
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+7
+
+ii.
+
+Equity in Access: In order to
+address digital exclusion, no
+group shall be disadvantaged
+in using electoral technology.
+
+iii.
+
+Public
+Engagement:
+The
+Commission shall
+co m m u n i c a te
+to
+all
+stakeholders (such as political
+parties, civil society, staff,
+and the public) on the use of
+technology.
+
+iv.
+
+v.
+
+M.
+i.
+
+ii.
+
+Awareness
+Campaigns:
+Manuals, audit findings, and
+guidelines shall be published
+regularly.
+Clarity
+for
+Public-Use
+Systems: The Commission
+shall have a strong system
+of public communication
+and information, as well
+as provide manuals and
+guidelines to clearly explain
+usage.
+Monitoring, Evaluation and
+Continuous Improvement
+Performance Metrics: There
+shall
+be clear
+Key
+Performance Indicators
+(KPIs) to continuously
+monitor
+technical
+performance, user satisfaction,
+and compliance with set
+standards.
+Feedback Mechanisms: There
+shall be feedback loops to
+capture user experiences and
+
+lessons learnt, ensuring that
+insights are systematically
+used to improve future
+developments
+and
+deployments.
+iii.
+
+N.
+i.
+
+ii.
+
+O.
+i.
+
+P.
+
+i.
+
+Regular Policy Reviews: There
+shall
+be
+continuous
+evaluation and periodic
+policy reviews to update the
+framework in response to
+technological advancements
+and evolving electoral needs.
+Risk Management
+Risk identification: Identify
+risks at each lifecycle stage
+Mitigation Plans: Establish
+mitigation plans fallback
+procedures.
+Implementation Oversight
+Policy Oversight Committee:
+The Information Technology
+Voter
+Registry
+(ITVRC)
+Committee
+of
+the
+Commission shall oversight
+the implementation of the
+Policy to monitor adherence,
+milestones, and report to the
+Commission.
+Artificial Intelligence (AI)
+Use and Deployment in
+Elections
+Ethical and Transparent
+Use:
+AI
+technologies
+deployed shall adhere to
+ethical AI principles, ensuring
+fairness, accountability and
+transparency in electoral
+processes.
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+8
+
+ii.
+
+iii.
+
+iv.
+
+Regulatory Compliance: All
+AI-driven applications shall
+comply with national laws
+and international standards,
+including data protection
+regulations, cybersecurity
+protocols,
+and
+digital
+governance frameworks.
+
+v.
+
+Bias Mitigation: AI models
+shall be periodically reviewed
+and audited to eliminate
+biases that may disadvantage
+any voting group or electoral
+stakeholder.
+
+vi.
+
+Operational Reliability: AI
+systems used for voter
+accreditation,
+election
+monitoring,
+and
+result
+collation
+shall
+undergo
+rigorous testing to ensure
+accuracy, integrity, and
+resilience against threats.
+
+Security
+and
+Data
+Privacy: AI systems handling
+election-related data shall
+integrate robust encryption,
+authentication measures,
+and access controls to
+prevent
+unauthorized
+manipulation or breaches.
+
+vii.
+
+Continuous Improvement: AI
+applications shall be subjected
+to ongoing evaluation, with
+enhancements informed by
+post-election assessments,
+stakeholder feedback, and
+evolving technological trends.
+
+Human
+Oversight:
+AI
+technology shall complement
+human
+decision-making
+rather
+than
+replace
+supplant
+it.
+Human
+or
+verification mechanisms shall
+be embedded to prevent
+automated
+errors
+from
+impacting on the electoral
+process and outcomes.
+
+Dated in Abuja this ….................... day of …………………….... ..........................
+
+Professor Mahmood Yakubu
+Chief Electoral Officer and Chairman of the Commission
+
+POLICY ON ELECTION TECHNOLOGY ACQUISITION AND DEPLOYMENT (PETAD)
+
+9
+
+
