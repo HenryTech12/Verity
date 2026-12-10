@@ -41,7 +41,7 @@ flowchart LR
 | `engine/langid.py` | Trained language detector (character n-grams + logistic regression) | scikit-learn, joblib | Henry |
 | `engine/triage.py` | Trained rumour sorter for forwarded messages (3 classes) | scikit-learn, joblib | Henry (labels: team) |
 | `training/` | Data download and training scripts for both models | Python | Henry |
-| `engine/router.py`, `engine/groq_client.py`, `engine/prompts/router_v1.txt` | Optional Groq router (`ROUTER=groq`, off by default): fixed labels only, never text for voters | httpx | Henry |
+| `engine/router.py`, `engine/groq_client.py`, `engine/redact.py`, `engine/prompts/router_v1.txt` | Optional Groq router (`ROUTER=groq`, off by default): fixed labels only, never text for voters | httpx | Henry |
 | `engine/reply.py` | Threshold, refusal cards, source line, rumour prefix, audio | Python | Henry |
 | `engine/system_lines.py` | Every non-card line, in English and Pidgin | Python | Henry (Pidgin review: [TO FILL]) |
 | `engine/service.py` | The pipeline every channel calls | Python | Henry |
@@ -67,7 +67,8 @@ flowchart LR
    WhatsApp user chose earlier, else "English or Pidgin?". With no model file every live
    language competes and the matcher chooses.
 4. **Router (only when `ROUTER=groq`):** after the free checks (input limits, small talk,
-   a language that isn't live), Groq is asked once for fixed labels, within 2 seconds.
+   a language that isn't live), Groq is asked once for fixed labels, within 2 seconds, after emails, phone
+   numbers, long numbers and ID-like codes are replaced with placeholders (`engine/redact.py`).
    `partisan` gives C-001; `event_claim` gives C-000, typed or forwarded. If the language
    detector is unsure, a live `lang` label replaces the "English or Pidgin?" question. No
    labels (slow, down, invalid) means the steps below run exactly as with the router off.

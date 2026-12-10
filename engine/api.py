@@ -113,7 +113,11 @@ SPEECH_NAMES = {"yarngpt": "YarnGPT", "deepgram": "Deepgram"}
 # - "When ZDR is enabled, Groq will not retain customer data for system reliability and
 #   abuse monitoring." Chat completions are ZDR eligible.
 # - "All customer data is retained in Google Cloud Platform (GCP) buckets located in the
-#   United States."
+#   United States." ... "Where applicable, Customers can rely on standard contractual clauses
+#   (SCCs) for transfers between third countries and the U.S." Reread 10 December 2026: the page
+#   says where retained data is stored, but not where inference runs, and the docs have no
+#   regions page (https://console.groq.com/docs/regions is a 404), so the privacy page says
+#   exactly that.
 # Groq Services Agreement, https://console.groq.com/docs/legal/services-agreement (last
 # modified 22 June 2026), section 4.2: "Groq does not access, use, store, or retain Inputs or
 # Outputs except as necessary to provide Cloud Services, in accordance with the Customer's
@@ -129,8 +133,12 @@ GROQ_LINE = (
     "  <li><strong>Groq</strong> receives the text of your question (typed, or turned into text from a\n"
     "    voice note or a call) only to label it: what kind of message it is, its topic and its language.\n"
     "    Verity uses the labels to pick a checked answer; Groq never writes the answers, and Verity's log\n"
-    "    keeps only the labels, never your words. Groq's terms don't allow it to use this text to\n"
-    "    train any model, or to sell or share it. {retention}</li>\n"
+    "    keeps only the labels, never your words. Before the text is sent, Verity removes email\n"
+    "    addresses, phone numbers, other long numbers and ID codes such as your VIN. Groq's terms don't\n"
+    "    allow it to use this text to train any model, or to sell or share it. {retention}\n"
+    "    Groq is a United States company. Its documentation doesn't say in which country it processes the text,\n"
+    "    and says any data it keeps is stored in the United States. Sending your text to Groq is\n"
+    "    therefore a transfer of personal data out of Nigeria under the Nigeria Data Protection Act 2023.</li>\n"
 )
 GROQ_RETENTION = {
     True: "Zero Data Retention is switched on for Verity, so Groq does not keep it.",
