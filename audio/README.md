@@ -8,6 +8,8 @@ Muiz owns this folder. Each usable card entry can have a recorded clip:
 - Read the card's answer text exactly as written.
 - A card can point at another file with the `audio_file` column.
 - `GET /v1/health` reports `audio_missing`: usable entries with no clip.
+- `make audio-live` (`scripts/record_live_card_audio.py`) records every live card in every live
+  language: it shows the clips and characters first and asks before spending YarnGPT credits.
 
 - `manifest.json` (written by `scripts/make_card_audio.py`) records each generated
   clip's YarnGPT job ID and Idempotency-Key. Keep it: YarnGPT can't list past jobs.

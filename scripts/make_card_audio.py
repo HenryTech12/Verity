@@ -4,12 +4,13 @@ to listen to and approve.
 Usage:
     python scripts/make_card_audio.py --list-voices
     python scripts/make_card_audio.py --dry-run          # what would be made, and how many characters
-    python scripts/make_card_audio.py [--voice-en <id>] [--voice-pcm <id>] [--only C-105] [--force]
+    python scripts/make_card_audio.py [--voice-en <id>] [--voice-pcm <id>] [--voice-yo <id>] [--only C-105] [--force]
     python scripts/make_card_audio.py --prompts          # phone prompts into audio/prompts/
     python scripts/make_card_audio.py --claims           # INEC statement and fact-check cards
 
 Needs YARNGPT_API_KEY in .env (VOICE_API_KEY also works). Voices come from
---voice-en/--voice-pcm, else YARNGPT_VOICE_EN/YARNGPT_VOICE_PCM (or VOICE_NAMES).
+--voice-en/--voice-pcm/--voice-yo, else YARNGPT_VOICE_EN/_PCM/_YO (or VOICE_NAMES).
+YarnGPT picks the spoken language from the voice, so choose a Yoruba voice for yo.
 YarnGPT has no sandbox: every clip spends credits, so run --dry-run first.
 
 The spoken text of an answer card is its answer followed by "This is from
@@ -172,6 +173,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out", default="audio")
     parser.add_argument("--voice-en", help="YarnGPT voice id for English (default YARNGPT_VOICE_EN)")
     parser.add_argument("--voice-pcm", help="YarnGPT voice id for Pidgin (default YARNGPT_VOICE_PCM)")
+    parser.add_argument("--voice-yo", help="YarnGPT voice id for Yoruba (default YARNGPT_VOICE_YO)")
     parser.add_argument("--include-drafts", action="store_true")
     parser.add_argument("--prompts", action="store_true", help="make the phone prompts instead of card clips")
     parser.add_argument("--claims", action="store_true",
@@ -188,6 +190,8 @@ def main(argv=None) -> int:
         voices["en"] = args.voice_en
     if args.voice_pcm:
         voices["pcm"] = args.voice_pcm
+    if args.voice_yo:
+        voices["yo"] = args.voice_yo
 
     has_key = bool(settings.yarngpt_api_key or settings.voice_api_key)
     if args.list_voices and not has_key:
