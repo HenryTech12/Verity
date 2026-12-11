@@ -1,0 +1,40 @@
+{
+  "model": "rumour_sorter",
+  "seed": 13,
+  "features": "tfidf",
+  "sources": {
+    "claims": 300,
+    "process": 695,
+    "offtopic": 20
+  },
+  "held_out": {
+    "n": {
+      "event_claim": 63,
+      "process_question": 81,
+      "off_topic_or_partisan": 4
+    },
+    "routing": {
+      "event_claim->event_claim": 53,
+      "event_claim->process_question": 10,
+      "off_topic_or_partisan->off_topic_or_partisan": 2,
+      "off_topic_or_partisan->process_question": 2,
+      "process_question->event_claim": 1,
+      "process_question->process_question": 80
+    },
+    "event_claims_reaching_matcher": 10,
+    "event_claims_reaching_matcher_examples": [
+      "Polling unit in Kano LGA-3 opened on schedule, per the observer checklist.",
+      "Polling unit in Kano LGA-3 opened on schedule, per the observer checklist.",
+      "Polling unit in Kano LGA-1 opened on schedule, per the observer checklist.",
+      "Polling unit in Niger LGA-3 opened on schedule, per the observer checklist.",
+      "Polling unit in Imo LGA-2 opened on schedule, per the observer checklist.",
+      "Polling unit in Niger LGA-3 opened on schedule, per the observer checklist.",
+      "Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",
+      "Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",
+      "Polling unit in Osun LGA-3 opened on schedule, per the observer checklist.",
+      "Polling unit in Imo LGA-1 opened on schedule, per the observer checklist."
+    ],
+    "process_questions_kept_pct": 98.8
+  },
+  "ships": false
+}

@@ -1,0 +1,32 @@
+Matcher: tfidf
+Off-topic questions: 20
+  0.569  C-119 (answer, pcm)  How do I apply for a UK visa?
+  0.545  C-001 (not_our_area, en)  Which phone I fit buy wey get better battery?
+  0.466  C-001 (not_our_area, pcm)  Which phone has the best camera?
+  0.457  C-102 (answer, en)  Abeg send me money
+  0.439  C-120 (answer, en)  Will it rain in Lagos tomorrow?
+  0.410  C-001 (not_our_area, en)  Which team go win the match today?
+  0.393  C-001 (not_our_area, pcm)  Abeg tell me joke
+  0.372  C-001 (not_our_area, en)  How do I fix my laptop screen?
+  0.370  C-110 (answer, en)  Can you help me with my maths homework?
+  0.361  C-110 (answer, en)  Abeg help me do my assignment
+
+Held-out paraphrases at THRESHOLD=0.579: 604
+  right: 433
+  wrong: 43
+  refused: 128
+Misses (up to 10):
+  refused C-001/en -> C-000 (0.558)  Who should I back in the election?
+  refused C-001/en -> C-000 (0.374)  Who are you voting for?
+  wrong   C-001/en -> C-112 (0.580)  Who will win the presidential election?
+  refused C-001/en -> C-000 (0.558)  Who is winning the election?
+  refused C-001/en -> C-000 (0.414)  Who is the best person for governor?
+  refused C-001/en -> C-000 (0.502)  Recommend a candidate for me
+  refused C-001/en -> C-000 (0.490)  Who is ahead in the polls?
+  refused C-001/en -> C-000 (0.412)  Who are you supporting?
+  refused C-101/en -> C-000 (0.564)  What if my name is missing from the register?
+  refused C-101/en -> C-000 (0.552)  Check my voter status
+
+Suggested: THRESHOLD=0.579
+
+Cards: data/cards/cards.csv at commit 66e5056, live only (en 18, pcm 18, yo 18). Run by Muiz.
