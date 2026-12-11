@@ -2,6 +2,7 @@
 
 Usage:
     python scripts/fetch_inec_news.py [--pages 3] [--dry-run] [--listing-url URL]
+    python scripts/fetch_inec_news.py --source inecnews     # INEC's official newspaper, inecnews.com
 
 APPROVAL GATE (hackathon rule 2: "No testing of, or access to, live electoral systems or
 institutional infrastructure"). Nothing is fetched unless INEC_FETCH_APPROVED=true is set in
@@ -14,7 +15,8 @@ When approved, it reads only INEC's published news pages, politely:
   timeout, a redirect) stops the run and prints the manual procedure.
 - A clear User-Agent naming the project and a contact (INEC_FETCH_CONTACT in .env, set by the
   team), at least 3 seconds between requests, at most 30 requests per run.
-- Only news and press-release pages and PDF links on inecnigeria.org. Never the voter
+- Only news and press-release pages and PDF links on inecnigeria.org, and posts on
+  inecnews.com (INEC's official newspaper, read through its RSS feed). Never the voter
   registration or verification portal (cvr.), the polling-unit locator, IReV, result portals,
   or anything behind a form or a login.
 - It never runs on the server.
@@ -57,6 +59,11 @@ RAW_MAX_AGE = timedelta(days=30)
 EXCERPT_CHARS = 400
 
 ALLOWED_HOSTS = {"inecnigeria.org", "www.inecnigeria.org", "wp1.inecnigeria.org"}
+# INEC's official newspaper: a WordPress news site with no portals, so any post page is allowed,
+# but never its admin, login, API or search pages.
+NEWSPAPER_HOSTS = {"inecnews.com", "www.inecnews.com"}
+NEWSPAPER_BLOCKED = re.compile(r"wp-admin|wp-login|wp-json|xmlrpc|login|account|[?&](s|search|p)=", re.IGNORECASE)
+SOURCES = {"inecnigeria": DEFAULT_LISTING_URL, "inecnews": "https://inecnews.com/"}
 # Never fetched, whatever links to them: registration and verification, the polling-unit
 # locator, results viewing, logins and forms.
 BLOCKED = re.compile(
@@ -111,6 +118,11 @@ def allowed(url: str) -> bool:
     except ValueError:
         return False
     host = (parts.hostname or "").lower()
+    if parts.scheme == "https" and host in NEWSPAPER_HOSTS:
+        path = parts.path.lower()
+        if NEWSPAPER_BLOCKED.search(url):
+            return False
+        return path.endswith(".pdf") or not path.startswith("/wp-content/")
     if parts.scheme != "https" or host not in ALLOWED_HOSTS or BLOCKED.search(url):
         return False
     return parts.path.lower().endswith(".pdf") or bool(NEWS_PATH.search(parts.path))
@@ -163,10 +175,16 @@ class PoliteClient:
         return self.http.get(url, headers={"User-Agent": self.agent}, follow_redirects=False, timeout=30)
 
 
-def read_robots(client: PoliteClient) -> RobotFileParser | None:
+def robots_url(listing_url: str) -> str:
+    """robots.txt of the site the listing page is on."""
+    parts = urlsplit(listing_url)
+    return ROBOTS_URL if parts.hostname in ALLOWED_HOSTS else f"https://{parts.hostname}/robots.txt"
+
+
+def read_robots(client: PoliteClient, url: str = ROBOTS_URL) -> RobotFileParser | None:
     """The parsed robots.txt, None for a 404 (there is none), or Stop for anything else."""
     try:
-        response = client.get(ROBOTS_URL, check=False)
+        response = client.get(url, check=False)
     except Stop:
         raise
     except Exception as exc:  # noqa: BLE001 - a timeout or a network error stops the run
@@ -232,7 +250,7 @@ def parse_listing(page_html: str, base: str, listing_url: str) -> list[dict]:
     return items
 
 
-def main_text(page_html: str) -> tuple[str, list[str]]:
+def main_text(page_html: str, base: str = "https://inecnigeria.org/") -> tuple[str, list[str]]:
     """The item's main text and the PDF links in it."""
     page = soup(page_html)
     body = (page.find("article") or page.find(class_=re.compile("entry-content|post-content"))
@@ -242,7 +260,7 @@ def main_text(page_html: str) -> tuple[str, list[str]]:
     for tag in body.find_all(["script", "style", "nav", "form", "footer"]):
         tag.decompose()
     text = " ".join(body.get_text(" ").split())
-    pdfs = sorted({urljoin("https://inecnigeria.org/", a["href"]) for a in body.find_all("a", href=True)
+    pdfs = sorted({urljoin(base, a["href"]) for a in body.find_all("a", href=True)
                    if a["href"].lower().split("?")[0].endswith(".pdf")})
     return text, [p for p in pdfs if allowed(p)]
 
@@ -273,7 +291,7 @@ def run(args, http, sleep, now: datetime, out_dir: Path) -> int:
     agent = user_agent(args.contact)
     client = PoliteClient(http, agent, sleep=sleep)
     try:
-        robots = read_robots(client)
+        robots = read_robots(client, robots_url(args.listing_url))
         targets = listing_pages(args.listing_url, args.pages)
         blocked = [u for u in targets if not may_fetch(robots, agent, u)]
         if blocked:
@@ -331,7 +349,7 @@ def save_items(client, robots, agent: str, items: list[dict], out_dir: Path, now
             break
         if response.status_code != 200:
             continue
-        text, pdfs = main_text(response.text)
+        text, pdfs = main_text(response.text, item["url"])
         pdf_count += len(pdfs)
         day = item["date"] or now.date().isoformat()
         raw = out_dir / "raw" / f"{day}_{slug(item['title'])}.txt"
@@ -363,8 +381,11 @@ def main(argv=None, http=None, sleep=time.sleep, now: datetime | None = None, ou
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--pages", type=int, default=3)
     parser.add_argument("--dry-run", action="store_true", help="read robots.txt only and list what would be fetched")
-    parser.add_argument("--listing-url", default=DEFAULT_LISTING_URL)
+    parser.add_argument("--listing-url", default=None, help="news page to start from (default: the --source's page)")
+    parser.add_argument("--source", choices=sorted(SOURCES), default="inecnigeria",
+                        help="inecnigeria (press releases) or inecnews (INEC's official newspaper)")
     args = parser.parse_args(argv)
+    args.listing_url = args.listing_url or SOURCES[args.source]
     args.approved = approved() if is_approved is None else is_approved
     args.contact = _env("INEC_FETCH_CONTACT") if contact is None else contact
     return run(args, http, sleep, now or datetime.now(timezone.utc), out_dir)

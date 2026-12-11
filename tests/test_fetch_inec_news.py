@@ -242,3 +242,56 @@ def test_nothing_is_written_to_tracked_files(out):
     for rel in ("data/inec_news/candidates_20261210.csv", "data/inec_news/raw/2026-12-09_x.txt", "data/inec_news/seen.txt"):
         assert subprocess.run(["git", "check-ignore", "-q", rel], cwd=ROOT).returncode == 0
     assert fin.OUT_DIR == ROOT / "data" / "inec_news"
+
+
+# --- inecnews.com (INEC's official newspaper) ---
+
+NEWS_HOME = "https://inecnews.com/"
+NEWS_ROBOTS = "https://inecnews.com/robots.txt"
+NEWS_FEED = "https://inecnews.com/feed/"
+NEWS_POST = "https://inecnews.com/inec-fixes-date-for-pvc-collection/"
+
+
+def news_feed(*items):
+    entries = "".join(f"<item><title>{t}</title><link>{u}</link><pubDate>{d}</pubDate></item>" for u, t, d in items)
+    return f'<?xml version="1.0"?><rss><channel><title>INEC News</title>{entries}</channel></rss>'
+
+
+def test_inecnews_uses_its_own_robots_and_feed(out):
+    http = FakeHTTP({
+        NEWS_ROBOTS: (200, "User-agent: *\nDisallow: /wp-admin/\n"),
+        NEWS_HOME: (200, f'<html><head><link rel="alternate" type="application/rss+xml" href="{NEWS_FEED}"></head></html>'),
+        NEWS_FEED: (200, news_feed((NEWS_POST, "INEC fixes date for PVC collection", "Fri, 11 Dec 2026 10:00:00 +0000"),
+                                   ("https://inecnews.com/wp-admin/post.php", "admin", "Fri, 11 Dec 2026 10:00:00 +0000"))),
+        NEWS_POST: (200, '<html><body><article><p>PVC collection runs to 31 December.</p>'
+                         '<a href="/wp-content/uploads/2026/12/notice.pdf">Notice</a></article></body></html>'),
+    })
+    code = fin.main(["--source", "inecnews"], http=http, sleep=lambda s: None, now=NOW, out_dir=out,
+                    is_approved=True, contact=CONTACT)
+    assert code == 0
+    urls = [c["url"] for c in http.calls]
+    assert urls == [NEWS_ROBOTS, NEWS_HOME, NEWS_FEED, NEWS_POST]
+    rows = list(csv.DictReader(open(out / "candidates_20261210.csv", encoding="utf-8")))
+    assert [r["url"] for r in rows] == [NEWS_POST]
+    assert rows[0]["pdf_links"] == "https://inecnews.com/wp-content/uploads/2026/12/notice.pdf"
+    assert "pvc" in rows[0]["flags"]
+
+
+def test_inecnews_not_approved_fetches_nothing(out):
+    http = FakeHTTP()
+    assert fin.main(["--source", "inecnews"], http=http, sleep=lambda s: None, now=NOW, out_dir=out,
+                    is_approved=False, contact=CONTACT) == 0
+    assert http.calls == []
+
+
+@pytest.mark.parametrize("url, ok", [
+    ("https://inecnews.com/some-post/", True),
+    ("https://inecnews.com/wp-content/uploads/2026/12/a.pdf", True),
+    ("https://inecnews.com/wp-content/uploads/2026/12/a.jpg", False),
+    ("https://inecnews.com/wp-admin/", False),
+    ("https://inecnews.com/wp-json/wp/v2/posts", False),
+    ("https://inecnews.com/?s=pvc", False),
+    ("http://inecnews.com/some-post/", False),
+])
+def test_inecnews_allowed_urls(url, ok):
+    assert fin.allowed(url) is ok
