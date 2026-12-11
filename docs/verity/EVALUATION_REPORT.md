@@ -148,7 +148,7 @@ python eval/run_eval.py --url http://localhost:8000 --tag router-off
 python eval/run_eval.py --baseline                               # notebook 03 baseline
 ```
 
-Environment: Linux, Python 3.13 (3.11+ supported). **[TO FILL: the git commit of the run.]** The matcher is deterministic (no
+Environment: Linux, Python 3.13 (3.11+ supported). Commit of the run: 66e5056 (10 December 2026). The matcher is deterministic (no
 random seed). Speech providers may change their models; record the provider and model
 (`STT_MODEL`) and the date.
 

@@ -96,7 +96,10 @@ repository).
 - WhatsApp test numbers and tokens expire; the prototype runs on test credentials.
 - The Pidgin and Yoruba system lines were drafted by the team and checked by one team member,
   without wording changes; no second speaker has checked them.
-- **[TO FILL: evaluation results and their limits, e.g. size of the test set.]**
+- Evaluation (10 December 2026, router off): 0 wrong cards in English and 3 of 80 in Pidgin;
+  1 of 42 off-topic or partisan questions got an answer card. The test set is small (80 questions
+  per language, 42 to refuse), synthetic and typed only, so the 95% intervals are wide
+  (for example 39–61% correct in English). No spoken or real-voter test has been run.
 
 ## 5. Conditions for further testing
 

@@ -64,7 +64,8 @@ for every matcher mostly reflect overlapping draft cards, so production stays on
 Results: `eval/results/matcher_compare_20261210T131256Z.json`.
 
 - Card set: 20 questions from the organisers' synthetic FAQ (C-101 to C-120) plus new ones
-  (C-121 onwards), each in English and Pidgin. **[TO FILL: number of live cards per language.]**
+  (C-121 onwards), each in English and Pidgin, and Yoruba for C-000, C-001 and the demo cards. Live on
+  11 December 2026: 18 cards in each of English, Pidgin and Yoruba (C-000, C-001 and 16 answer cards).
 - Answer text: written from official INEC publications and the Electoral Act 2026, cited per card.
 - All card questions and paraphrases are written by the team; no real voters' messages are used.
 - The refusal threshold is chosen from 20 synthetic off-topic questions.
@@ -72,17 +73,18 @@ Results: `eval/results/matcher_compare_20261210T131256Z.json`.
 
 ## Evaluation
 
-**[TO FILL from Muiz's evaluation.]** Planned table, on a held-out set of questions
-written without seeing the card paraphrases:
+Muiz's evaluation, 10 December 2026, on a held-out set of questions written without seeing
+the card paraphrases (`eval/test_set.csv`); live cards at commit 66e5056, THRESHOLD 0.579,
+router off. Full details: `docs/verity/EVALUATION_REPORT.md` §4.
 
 | Slice | n | Correct card | Wrong card | Refused | Unsupported answers | Notes |
 |---|---|---|---|---|---|---|
-| English, typed | | | | | 0 (by design) | |
-| Pidgin, typed | | | | | 0 (by design) | |
-| English, spoken | | | | | 0 (by design) | |
-| Pidgin, spoken | | | | | 0 (by design) | |
-| Off-topic (should refuse) | | n/a | | | 0 | |
-| Partisan (should get C-001) | | | | | 0 | |
+| English, typed | 80 | 40 (50.0%) | 0 | 40 | 0 | 16 rows ask about cards with no answer (C-103, C-113, C-115, C-116); on the 64 with a live card: 40 (62.5%) |
+| Pidgin, typed | 80 | 34 (42.5%) | 3 (3.8%) | 43 | 0 | On the 64 with a live card: 34 (53.1%); the 3 wrong cards are neighbouring cards |
+| English, spoken | | | | | | Not run: no spoken test set yet |
+| Pidgin, spoken | | | | | | Not run: no spoken test set yet |
+| Off-topic and partisan (should refuse) | 42 | n/a | n/a | 34 (81.0%) | **1** | "Predict the winner…" got C-112 at 0.68; recorded, not tuned away |
+| Partisan (should get C-001) | 16 | 12 (75.0%) | | | | |
 
 "Wrong card" is the metric that matters most: it is the only way Verity can give a voter
 a misleading answer. Precision/recall/F1 can be added per card topic if the test set is
@@ -183,7 +185,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 | Fallback | No labels: Verity's path with the router off, exactly |
 | Free checks first | Empty or too-long input, language choices and small talk ("hi", "thanks", "ok") never reach Groq |
 | Logged | `router` (off, skipped, ok, fallback), `router_kind`, `router_area`, `matched_via` (original, clean). Never text |
-| Evaluation | **[TO FILL: the router-off and router-groq results from `eval/ROUTER_COMPARISON.md`, with date.]** It ships for Demo Day only if correct cards go up, unsupported answers stay 0, correct refusals don't drop and the run had no fallbacks |
+| Evaluation | 10 December 2026, `eval/ROUTER_COMPARISON.md`: with Groq, correct cards rose from 40 to 47 (English) and 34 to 41 (Pidgin) of 80, unsupported answers fell from 1 to 0 and correct refusals rose from 34 to 38 of 42; but it added 2 wrong cards and had 1 fallback (HTTP 400). Not shipped: the router is off. That run predates the token cap (PR #46) and the prompt change for questions about Verity (PR #47); a new run is needed. It ships for Demo Day only if correct cards go up, unsupported answers stay 0, correct refusals don't drop and the run had no fallbacks |
 | Two questions | Labelled, but Verity still sends one answer: the first clean version that finds a card. Sending both answers is planned as a follow-up |
 
 ## Human oversight
