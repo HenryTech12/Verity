@@ -1311,15 +1311,18 @@ still to be written by a Pidgin speaker.
 
 ### C-371: Who is the chairman of INEC?
 
-**Answer:** The Chairman of INEC is Prof. Joash Amupitan, SAN. He took office in October 2025.
+**Answer:** The Chairman of INEC is Prof. Joash Amupitan, SAN. He was sworn in on October 23, 2025, succeeding Prof. Mahmood Yakubu.
 
-**Source:** INEC press release: INEC sets 28th November, 2026 for nationwide mock accreditation exercise, First paragraph
+**Source:** INEC News: Profile of the Honourable Chairman, INEC, Profile
 
 > The Chairman of the Independent National Electoral Commission (INEC), Prof. Joash Amupitan, SAN  
 > — INEC website (press-mock-accreditation-2026), saved page
 
-> since assuming office in October 2025  
-> — INEC website (press-mock-accreditation-2026), saved page
+> Sworn in on October 23, 2025  
+> — INEC website (inecnews-the-chairman), saved page
+
+> He succeeded Professor Mahmood Yakubu  
+> — INEC website (inecnews-the-chairman), saved page
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -1936,6 +1939,31 @@ still to be written by a Pidgin speaker.
 
 > INEC FCT Office, Area 10, Garki, Abuja, FCT Resident Electoral Commissioner View Profile Summary 6 LGAs  
 > — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-419: Who is the Secretary of INEC?
+
+**Answer:** According to INEC News, the Secretary to the Commission is Mrs. Rose Omoa Oriaran-Anthony, appointed on December 6, 2018.
+
+**Source:** INEC News: INEC Secretary, Profile
+
+> currently serving as the Secretary to the Independent National Electoral Commission (INEC), a position she was appointed to on December 6, 2018.  
+> — INEC website (inecnews-the-secretary), saved page
+
+> INEC SECRETARY-Mrs. Rose Omoa Oriaran-Anthony  
+> — INEC website (inecnews-the-secretary), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-420: How many staff does INEC have?
+
+**Answer:** INEC has over 14,000 permanent employees, according to INEC News.
+
+**Source:** INEC News: New Dawn: Amupitan and the Task of Rebuilding Electoral Trust, Feature, June 26, 2026
+
+> The message to staff (over 14,000 permanent employees)  
+> — INEC website (inecnews-new-dawn), saved page
 
 [ ] OK  [ ] Fix  [ ] Drop
 
