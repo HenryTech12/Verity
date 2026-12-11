@@ -34,7 +34,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
      Their Pidgin answers are empty, except the 18 reviewed cards below. C-103, C-113, C-115
      and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
-     (2006-2023) were not used for answers, since the 2026 texts replace them. **[TO FILL: final counts of live entries per language.]**
+     (2006-2023) were not used for answers, since the 2026 texts replace them. Live entries (11 December 2026): 18 English, 18 Pidgin, 18 Yoruba.
      Live on 10 December 2026: 18 cards (C-000, C-001 and the 16 of C-101 to C-120 with an
      English answer) in English, Pidgin and Yoruba, with Abdulwahab Yusuf as reviewer. The Pidgin
      answers were first drafted by an AI assistant (Claude) from the approved English, and the
@@ -59,7 +59,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
    Answers: written by the team from official INEC publications and the Electoral Act 2026,
    each recorded in `sources/README.md` with its URL, download date and who downloaded it.
    No scraping, and no use of live INEC systems. Time frame: cards written 2–10 December 2026 (git history of `data/cards/cards.csv`);
-   **[TO FILL: dates the cards were checked.]**
+   The 18 live cards were checked on 10 December 2026 (English, Pidgin and Yoruba, by Abdulwahab Yusuf).
    Source documents cited by the cards (rows of `cards.csv`, 10 December 2026): Electoral Act 2026
    (348 rows), Regulations and Guidelines for the Conduct of Elections 2026 (148), Regulations and
    Guidelines for Political Parties 2026 (20), INEC's contact page (4) and the Policy on Election
@@ -119,7 +119,9 @@ cards in `tests/dev_claim_cards.json`.
    kept in `notes` only so the export can warn if a summary copies it.
    - **Counts:** no live S- or F-cards yet. S-001 (the rumour about the chairman's death) is a
      seed **draft** with its URL and date still to fill from INEC's own statement.
-     **[TO FILL: counts of live cards per kind and language.]**
+     Live on 11 December 2026: 0 S-cards and 0 F-cards in every language. S-002 to S-006 are
+     drafts; S-003 to S-006 still need INEC's X post link (news reports confirm each statement
+     and its date, but a reviewer must open and check INEC's own post).
    - **Development cards** (`tests/dev_claim_cards.json`, F-901 to F-904, S-901, S-902) are marked
      TEST and are only for tests and choosing the threshold.
 
