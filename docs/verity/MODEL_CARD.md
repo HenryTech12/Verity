@@ -65,7 +65,7 @@ Results: `eval/results/matcher_compare_20261210T131256Z.json`.
 
 - Card set: 20 questions from the organisers' synthetic FAQ (C-101 to C-120) plus new ones
   (C-121 onwards), each in English and Pidgin, and Yoruba for C-000, C-001 and the demo cards. Live on
-  11 December 2026: 18 cards in each of English, Pidgin and Yoruba (C-000, C-001 and 16 answer cards).
+  11 December 2026: 21 cards in each of English, Pidgin and Yoruba (C-000, C-001 and 19 answer cards).
 - Answer text: written from official INEC publications and the Electoral Act 2026, cited per card.
 - All card questions and paraphrases are written by the team; no real voters' messages are used.
 - The refusal threshold is chosen from 20 synthetic off-topic questions.
