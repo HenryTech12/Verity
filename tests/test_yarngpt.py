@@ -438,3 +438,26 @@ def test_ogg_conversion():
 
     wav, _ = make_audio(1.0, "ogg")
     assert to_ogg_opus(wav)[:4] == b"OggS"
+
+
+def test_dry_run_uses_the_yoruba_voice_option(monkeypatch, tmp_path, capsys, settings):
+    from scripts import make_card_audio
+
+    monkeypatch.setattr(make_card_audio.Settings, "from_env", classmethod(lambda cls, *a, **k: settings))
+    monkeypatch.setattr(make_card_audio, "YarnGPTClient", None)
+    cards = "data/cards/dev_cards_yo.json"
+    assert make_card_audio.main(["--dry-run", "--cards", cards, "--include-drafts", "--out", str(tmp_path),
+                                 "--voice-yo", "yo-voice"]) == 0
+    assert ".yo.ogg  voice=yo-voice" in capsys.readouterr().out
+
+
+def test_record_live_cards_asks_before_spending(monkeypatch, tmp_path, capsys, settings):
+    from scripts import make_card_audio, record_live_card_audio
+
+    monkeypatch.setattr(make_card_audio.Settings, "from_env", classmethod(lambda cls, *a, **k: settings))
+    monkeypatch.setattr(make_card_audio, "YarnGPTClient", None)  # any use would crash
+    monkeypatch.setattr(record_live_card_audio, "LIVE_JSON", tmp_path / "cards.json")
+    assert record_live_card_audio.main(["--out", str(tmp_path / "audio")], ask=lambda _: "n") == 0
+    out = capsys.readouterr().out
+    assert "Would make" in out and "Nothing was sent to YarnGPT" in out
+    assert not (tmp_path / "audio" / "manifest.json").exists()
