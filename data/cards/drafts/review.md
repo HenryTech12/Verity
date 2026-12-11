@@ -1295,6 +1295,650 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
+### C-370: When is the 2027 general election?
+
+**Answer:** INEC's election calendar lists the Presidential and National Assembly elections for January 16, 2027, and the Governorship and State House of Assembly elections for February 6, 2027.
+
+**Source:** INEC Election Calendar, Full Election Calendar & Timetable
+
+> Presidential / National Assembly Election Nationwide (36 States & FCT) General Election January 16, 2027  
+> — INEC website (elections-calendar), saved page
+
+> Governorship / State House Of Assembly Election Participating States & State Constituencies Governorship February 6, 2027  
+> — INEC website (elections-calendar), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-371: Who is the chairman of INEC?
+
+**Answer:** The Chairman of INEC is Prof. Joash Amupitan, SAN. He took office in October 2025.
+
+**Source:** INEC press release: INEC sets 28th November, 2026 for nationwide mock accreditation exercise, First paragraph
+
+> The Chairman of the Independent National Electoral Commission (INEC), Prof. Joash Amupitan, SAN  
+> — INEC website (press-mock-accreditation-2026), saved page
+
+> since assuming office in October 2025  
+> — INEC website (press-mock-accreditation-2026), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-372: What is INEC?
+
+**Answer:** INEC, the Independent National Electoral Commission, was established by the 1999 Constitution to organise elections into public offices in Nigeria. The Commission is made up of a Chairman and 12 National Commissioners.
+
+**Source:** About INEC, The Commission; INEC History
+
+> The Independent National Electoral Commission (INEC) was established by the 1999 Constitution of the Federal Republic of Nigeria to, among other things, organize elections into various public offices in the country.  
+> — INEC website (about), saved page
+
+> The Commission is made up of a Chairman , and 12 National Commissioners .  
+> — INEC website (about), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-373: When was INEC established?
+
+**Answer:** INEC was established in 1998. It has conducted the general elections of 1999, 2003, 2007, 2011, 2015, 2019 and 2023.
+
+**Source:** About INEC, The Commission; INEC History
+
+> INEC: 1998 - Present  
+> — INEC website (about), saved page
+
+> Successfully conducted general elections in 1999, 2003, 2007, 2011, 2015, 2019, and 2023.  
+> — INEC website (about), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-374: Which electoral bodies did Nigeria have before INEC?
+
+**Answer:** Before INEC, elections were run by the Electoral Commission of Nigeria (1959), the Federal Electoral Commission (1960 - 1966), FEDECO (1978 - 1983), the National Electoral Commission (1987 - 1993) and NECON (1995 - 1998).
+
+**Source:** About INEC, Quick Timelines of Nigeria's Electoral Commissions
+
+> ECN: 1959  
+> — INEC website (about), saved page
+
+> FEC: 1960 - 1966  
+> — INEC website (about), saved page
+
+> FEDECO: 1978 - 1983  
+> — INEC website (about), saved page
+
+> NEC: 1987 - 1993  
+> — INEC website (about), saved page
+
+> NECON: 1995 - 1998  
+> — INEC website (about), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-375: How many political parties are registered in Nigeria?
+
+**Answer:** INEC's register lists 22 recognised political parties. The list is on INEC's website at inecnigeria.org/parties. Verity doesn't give views on any party.
+
+**Source:** INEC: Registered Political Parties, Statutory INEC Register
+
+> 22 Recognized Parties  
+> — INEC website (parties), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-379: Has INEC published the final list of candidates for 2027?
+
+**Answer:** Yes. On October 31, 2026, INEC published the updated final lists of candidates for the 2027 Presidential, Senate, House of Representatives, Governorship and State House of Assembly elections. They are at inecnigeria.org/elections/2027-general-elections-update.
+
+**Source:** INEC: 2027 General Elections Update, Official Updates
+
+> Official statutory publications and final lists of candidates for the 2027 General Elections.  
+> — INEC website (general-elections-2027-update), saved page
+
+> October 31, 2026  
+> — INEC website (general-elections-2027-update), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-380: Which off-cycle elections held in 2026?
+
+**Answer:** In 2026 INEC conducted off-cycle governorship elections in Ekiti State on June 20, 2026, and in Osun State on August 15, 2026.
+
+**Source:** INEC: 2026 Off-Cycle Election Update, Notice of Election; Osun State Governorship Election
+
+> Saturday 20th June 2026, 8:30AM, at all 2,445 polling units across the 16 LGAs of Ekiti State.  
+> — INEC website (off-cycle-2026), saved page
+
+> Osun State Governorship Election scheduled for Saturday, 15th August 2026.  
+> — INEC website (off-cycle-2026), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-381: How many states and local governments are in Nigeria?
+
+**Answer:** Nigeria has 36 states and the Federal Capital Territory, with 774 local government areas. INEC has an office in each of them.
+
+**Source:** INEC: State Offices & RECs, Directory
+
+> 36 States & FCT (37 Offices) 774 LGA Offices  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-382: Where is the INEC office in Abia State?
+
+**Answer:** INEC's Abia State headquarters is at Bende Road, Umuahia, Abia State. Abia State has 17 local government areas.
+
+**Source:** INEC: State Offices & RECs, Abia State
+
+> INEC State Headquarters, Bende Road, Umuahia, Abia State  
+> — INEC website (state-offices), saved page
+
+> 17 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-383: Where is the INEC office in Adamawa State?
+
+**Answer:** INEC's Adamawa State headquarters is at Galadima Aminu Way, Jimeta-Yola, Adamawa State. Adamawa State has 21 local government areas.
+
+**Source:** INEC: State Offices & RECs, Adamawa State
+
+> INEC State Headquarters, Galadima Aminu Way, Jimeta-Yola, Adamawa State  
+> — INEC website (state-offices), saved page
+
+> 21 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-384: Where is the INEC office in Akwa Ibom State?
+
+**Answer:** INEC's Akwa Ibom State headquarters is at Udo Udoma Avenue, Uyo, Akwa Ibom State. Akwa Ibom State has 31 local government areas.
+
+**Source:** INEC: State Offices & RECs, Akwa Ibom State
+
+> INEC State Headquarters, Udo Udoma Avenue, Uyo, Akwa Ibom State  
+> — INEC website (state-offices), saved page
+
+> 31 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-385: Where is the INEC office in Anambra State?
+
+**Answer:** INEC's Anambra State headquarters is at House of Assembly Road, Awka, Anambra State. Anambra State has 21 local government areas.
+
+**Source:** INEC: State Offices & RECs, Anambra State
+
+> INEC State Headquarters, House of Assembly Road, Awka, Anambra State  
+> — INEC website (state-offices), saved page
+
+> 21 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-386: Where is the INEC office in Bauchi State?
+
+**Answer:** INEC's Bauchi State headquarters is at Ahmadu Bello Way, Bauchi, Bauchi State. Bauchi State has 20 local government areas.
+
+**Source:** INEC: State Offices & RECs, Bauchi State
+
+> INEC State Headquarters, Ahmadu Bello Way, Bauchi, Bauchi State  
+> — INEC website (state-offices), saved page
+
+> 20 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-387: Where is the INEC office in Bayelsa State?
+
+**Answer:** INEC's Bayelsa State headquarters is at Swali Road, Yenagoa, Bayelsa State. Bayelsa State has 8 local government areas.
+
+**Source:** INEC: State Offices & RECs, Bayelsa State
+
+> INEC State Headquarters, Swali Road, Yenagoa, Bayelsa State  
+> — INEC website (state-offices), saved page
+
+> 8 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-388: Where is the INEC office in Benue State?
+
+**Answer:** INEC's Benue State headquarters is at Jonah Jang Crescent, Makurdi, Benue State. Benue State has 23 local government areas.
+
+**Source:** INEC: State Offices & RECs, Benue State
+
+> INEC State Headquarters, Jonah Jang Crescent, Makurdi, Benue State  
+> — INEC website (state-offices), saved page
+
+> 23 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-389: Where is the INEC office in Borno State?
+
+**Answer:** INEC's Borno State headquarters is at Bama Road, Maiduguri, Borno State. Borno State has 27 local government areas.
+
+**Source:** INEC: State Offices & RECs, Borno State
+
+> INEC State Headquarters, Bama Road, Maiduguri, Borno State  
+> — INEC website (state-offices), saved page
+
+> 27 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-390: Where is the INEC office in Cross River State?
+
+**Answer:** INEC's Cross River State headquarters is at Murtala Mohammed Highway, Calabar, Cross River State. Cross River State has 18 local government areas.
+
+**Source:** INEC: State Offices & RECs, Cross River State
+
+> INEC State Headquarters, Murtala Mohammed Highway, Calabar, Cross River State  
+> — INEC website (state-offices), saved page
+
+> 18 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-391: Where is the INEC office in Delta State?
+
+**Answer:** INEC's Delta State headquarters is at Okpanam Road, Asaba, Delta State. Delta State has 25 local government areas.
+
+**Source:** INEC: State Offices & RECs, Delta State
+
+> INEC State Headquarters, Okpanam Road, Asaba, Delta State  
+> — INEC website (state-offices), saved page
+
+> 25 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-392: Where is the INEC office in Ebonyi State?
+
+**Answer:** INEC's Ebonyi State headquarters is at Town Planning Road, Abakaliki, Ebonyi State. Ebonyi State has 13 local government areas.
+
+**Source:** INEC: State Offices & RECs, Ebonyi State
+
+> INEC State Headquarters, Town Planning Road, Abakaliki, Ebonyi State  
+> — INEC website (state-offices), saved page
+
+> 13 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-393: Where is the INEC office in Edo State?
+
+**Answer:** INEC's Edo State headquarters is at Ikpoba Hill, Benin City, Edo State. Edo State has 18 local government areas.
+
+**Source:** INEC: State Offices & RECs, Edo State
+
+> INEC State Headquarters, Ikpoba Hill, Benin City, Edo State  
+> — INEC website (state-offices), saved page
+
+> 18 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-394: Where is the INEC office in Ekiti State?
+
+**Answer:** INEC's Ekiti State headquarters is at New Iyin Road, Ado-Ekiti, Ekiti State. Ekiti State has 16 local government areas.
+
+**Source:** INEC: State Offices & RECs, Ekiti State
+
+> INEC State Headquarters, New Iyin Road, Ado-Ekiti, Ekiti State  
+> — INEC website (state-offices), saved page
+
+> 16 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-395: Where is the INEC office in Enugu State?
+
+**Answer:** INEC's Enugu State headquarters is at 1 Achi Street, Independence Layout, Enugu, Enugu State. Enugu State has 17 local government areas.
+
+**Source:** INEC: State Offices & RECs, Enugu State
+
+> INEC State Headquarters, 1 Achi Street, Independence Layout, Enugu, Enugu State  
+> — INEC website (state-offices), saved page
+
+> 17 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-396: Where is the INEC office in Gombe State?
+
+**Answer:** INEC's Gombe State headquarters is at Bauchi Road, Gombe, Gombe State. Gombe State has 11 local government areas.
+
+**Source:** INEC: State Offices & RECs, Gombe State
+
+> INEC State Headquarters, Bauchi Road, Gombe, Gombe State  
+> — INEC website (state-offices), saved page
+
+> 11 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-397: Where is the INEC office in Imo State?
+
+**Answer:** INEC's Imo State headquarters is at Port Harcourt Road, Owerri, Imo State. Imo State has 27 local government areas.
+
+**Source:** INEC: State Offices & RECs, Imo State
+
+> INEC State Headquarters, Port Harcourt Road, Owerri, Imo State  
+> — INEC website (state-offices), saved page
+
+> 27 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-398: Where is the INEC office in Jigawa State?
+
+**Answer:** INEC's Jigawa State headquarters is at Kiyawa Road, Dutse, Jigawa State. Jigawa State has 27 local government areas.
+
+**Source:** INEC: State Offices & RECs, Jigawa State
+
+> INEC State Headquarters, Kiyawa Road, Dutse, Jigawa State  
+> — INEC website (state-offices), saved page
+
+> 27 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-399: Where is the INEC office in Kaduna State?
+
+**Answer:** INEC's Kaduna State headquarters is at Isa Kaita Road, Kaduna, Kaduna State. Kaduna State has 23 local government areas.
+
+**Source:** INEC: State Offices & RECs, Kaduna State
+
+> INEC State Headquarters, Isa Kaita Road, Kaduna, Kaduna State  
+> — INEC website (state-offices), saved page
+
+> 23 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-400: Where is the INEC office in Kano State?
+
+**Answer:** INEC's Kano State headquarters is at Hadejia Road, Kano, Kano State. Kano State has 44 local government areas.
+
+**Source:** INEC: State Offices & RECs, Kano State
+
+> INEC State Headquarters, Hadejia Road, Kano, Kano State  
+> — INEC website (state-offices), saved page
+
+> 44 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-401: Where is the INEC office in Katsina State?
+
+**Answer:** INEC's Katsina State headquarters is at Hassan Usman Katsina Road, Katsina, Katsina State. Katsina State has 34 local government areas.
+
+**Source:** INEC: State Offices & RECs, Katsina State
+
+> INEC State Headquarters, Hassan Usman Katsina Road, Katsina, Katsina State  
+> — INEC website (state-offices), saved page
+
+> 34 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-402: Where is the INEC office in Kebbi State?
+
+**Answer:** INEC's Kebbi State headquarters is at Sultan Abubakar Way, Birnin Kebbi, Kebbi State. Kebbi State has 21 local government areas.
+
+**Source:** INEC: State Offices & RECs, Kebbi State
+
+> INEC State Headquarters, Sultan Abubakar Way, Birnin Kebbi, Kebbi State  
+> — INEC website (state-offices), saved page
+
+> 21 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-403: Where is the INEC office in Kogi State?
+
+**Answer:** INEC's Kogi State headquarters is at Mount Patti Road, Lokoja, Kogi State. Kogi State has 21 local government areas.
+
+**Source:** INEC: State Offices & RECs, Kogi State
+
+> INEC State Headquarters, Mount Patti Road, Lokoja, Kogi State  
+> — INEC website (state-offices), saved page
+
+> 21 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-404: Where is the INEC office in Kwara State?
+
+**Answer:** INEC's Kwara State headquarters is at Fate Road, G.R.A, Ilorin, Kwara State. Kwara State has 16 local government areas.
+
+**Source:** INEC: State Offices & RECs, Kwara State
+
+> INEC State Headquarters, Fate Road, G.R.A, Ilorin, Kwara State  
+> — INEC website (state-offices), saved page
+
+> 16 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-405: Where is the INEC office in Lagos State?
+
+**Answer:** INEC's Lagos State headquarters is at 6 Birrel Avenue, Sabo, Yaba, Lagos State. Lagos State has 20 local government areas.
+
+**Source:** INEC: State Offices & RECs, Lagos State
+
+> INEC State Headquarters, 6 Birrel Avenue, Sabo, Yaba, Lagos State  
+> — INEC website (state-offices), saved page
+
+> 20 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-406: Where is the INEC office in Nasarawa State?
+
+**Answer:** INEC's Nasarawa State headquarters is at Shendam Road, Lafia, Nasarawa State. Nasarawa State has 13 local government areas.
+
+**Source:** INEC: State Offices & RECs, Nasarawa State
+
+> INEC State Headquarters, Shendam Road, Lafia, Nasarawa State  
+> — INEC website (state-offices), saved page
+
+> 13 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-407: Where is the INEC office in Niger State?
+
+**Answer:** INEC's Niger State headquarters is at David Mark Road, Minna, Niger State. Niger State has 25 local government areas.
+
+**Source:** INEC: State Offices & RECs, Niger State
+
+> INEC State Headquarters, David Mark Road, Minna, Niger State  
+> — INEC website (state-offices), saved page
+
+> 25 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-408: Where is the INEC office in Ogun State?
+
+**Answer:** INEC's Ogun State headquarters is at Magbon, Abeokuta, Ogun State. Ogun State has 20 local government areas.
+
+**Source:** INEC: State Offices & RECs, Ogun State
+
+> INEC State Headquarters, Magbon, Abeokuta, Ogun State  
+> — INEC website (state-offices), saved page
+
+> 20 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-409: Where is the INEC office in Ondo State?
+
+**Answer:** INEC's Ondo State headquarters is at Alagbaka, Akure, Ondo State. Ondo State has 18 local government areas.
+
+**Source:** INEC: State Offices & RECs, Ondo State
+
+> INEC State Headquarters, Alagbaka, Akure, Ondo State  
+> — INEC website (state-offices), saved page
+
+> 18 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-410: Where is the INEC office in Osun State?
+
+**Answer:** INEC's Osun State headquarters is at Gbongan/Osogbo Road, Osogbo, Osun State. Osun State has 30 local government areas.
+
+**Source:** INEC: State Offices & RECs, Osun State
+
+> INEC State Headquarters, Gbongan/Osogbo Road, Osogbo, Osun State  
+> — INEC website (state-offices), saved page
+
+> 30 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-411: Where is the INEC office in Oyo State?
+
+**Answer:** INEC's Oyo State headquarters is at Parliament Road, Agodi, Ibadan, Oyo State. Oyo State has 33 local government areas.
+
+**Source:** INEC: State Offices & RECs, Oyo State
+
+> INEC State Headquarters, Parliament Road, Agodi, Ibadan, Oyo State  
+> — INEC website (state-offices), saved page
+
+> 33 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-412: Where is the INEC office in Plateau State?
+
+**Answer:** INEC's Plateau State headquarters is at Miango Road, Jos, Plateau State. Plateau State has 17 local government areas.
+
+**Source:** INEC: State Offices & RECs, Plateau State
+
+> INEC State Headquarters, Miango Road, Jos, Plateau State  
+> — INEC website (state-offices), saved page
+
+> 17 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-413: Where is the INEC office in Rivers State?
+
+**Answer:** INEC's Rivers State headquarters is at 236 Aba Road, Port Harcourt, Rivers State. Rivers State has 23 local government areas.
+
+**Source:** INEC: State Offices & RECs, Rivers State
+
+> INEC State Headquarters, 236 Aba Road, Port Harcourt, Rivers State  
+> — INEC website (state-offices), saved page
+
+> 23 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-414: Where is the INEC office in Sokoto State?
+
+**Answer:** INEC's Sokoto State headquarters is at Garba Duba Road, Sokoto, Sokoto State. Sokoto State has 23 local government areas.
+
+**Source:** INEC: State Offices & RECs, Sokoto State
+
+> INEC State Headquarters, Garba Duba Road, Sokoto, Sokoto State  
+> — INEC website (state-offices), saved page
+
+> 23 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-415: Where is the INEC office in Taraba State?
+
+**Answer:** INEC's Taraba State headquarters is at Barde Way, Jalingo, Taraba State. Taraba State has 16 local government areas.
+
+**Source:** INEC: State Offices & RECs, Taraba State
+
+> INEC State Headquarters, Barde Way, Jalingo, Taraba State  
+> — INEC website (state-offices), saved page
+
+> 16 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-416: Where is the INEC office in Yobe State?
+
+**Answer:** INEC's Yobe State headquarters is at Gujba Road, Damaturu, Yobe State. Yobe State has 17 local government areas.
+
+**Source:** INEC: State Offices & RECs, Yobe State
+
+> INEC State Headquarters, Gujba Road, Damaturu, Yobe State  
+> — INEC website (state-offices), saved page
+
+> 17 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-417: Where is the INEC office in Zamfara State?
+
+**Answer:** INEC's Zamfara State headquarters is at Sokoto Road, Gusau, Zamfara State. Zamfara State has 14 local government areas.
+
+**Source:** INEC: State Offices & RECs, Zamfara State
+
+> INEC State Headquarters, Sokoto Road, Gusau, Zamfara State  
+> — INEC website (state-offices), saved page
+
+> 14 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-418: Where is the INEC office in the FCT?
+
+**Answer:** INEC's FCT office is at Area 10, Garki, Abuja, FCT. The FCT has 6 area councils.
+
+**Source:** INEC: State Offices & RECs, Federal Capital Territory (FCT)
+
+> INEC FCT Office, Area 10, Garki, Abuja, FCT Resident Electoral Commissioner View Profile Summary 6 LGAs  
+> — INEC website (state-offices), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
 ## misinformation
 
 ### C-183: Is it an offence to spread news that a candidate withdrew?
@@ -1520,7 +2164,32 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
+### C-378: Where can I see the list of accredited observers for 2027?
+
+**Answer:** INEC has published the list of accredited domestic and foreign observers for the 2027 general elections on its website, at inecnigeria.org/press/list-of-accredited-observers-for-the-2027-general-elections.
+
+**Source:** INEC: List of accredited observers for the 2027 general elections, Press release
+
+> COMPREHENSIVE LIST OF DOMESTIC AND FOREIGN OBSERVERS FOR THE 2027 GENERAL ELECTIONS  
+> — INEC website (press-accredited-observers-2027), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
 ## pvc
+
+### C-103: How do I collect my Permanent Voter Card (PVC)?
+
+**Answer:** Collect your PVC at your ward (registration area) from Monday 7th to Sunday 13th December, 2026, 9.00am to 3.00pm daily. From Monday 14th to Thursday 31st December, 2026, collect it at INEC's LGA office, or Area Council office in the FCT, excluding public holidays.
+
+**Source:** INEC press release: Devolution of PVC collection to registration areas (wards) nationwide and close of PVC collection, Press release
+
+> PVC collection will take place in all Registration Areas (Wards) nationwide for one week, from Monday, 7th to Sunday, 13th December, 2026, between 9.00am and 3.00pm daily.  
+> — INEC website (press-pvc-collection-wards), saved page
+
+> After this period, PVC collection will return to the Commission's LGA offices nationwide and the Area Council offices in the Federal Capital Territory (FCT) from Monday, 14th to Thursday, 31st December, 2026, excluding public holidays.  
+> — INEC website (press-pvc-collection-wards), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
 
 ### C-104: What if my PVC is lost or damaged?
 
@@ -1640,6 +2309,37 @@ still to be written by a Pidgin speaker.
 
 > voter credential or document approved by the Commission and recognised  
 > — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-376: How do I get my downloadable PVC?
+
+**Answer:** If you applied for a transfer, update or replacement on the CVR portal, go to cvr.inecnigeria.org, select Get Downloadable PVC, log in with the same email, download and print it, and present it at your polling unit. If you didn't apply yourself, go to the INEC office closest to you.
+
+**Source:** INEC press release: Get your downloadable PVC, How to Get Your Downloadable PVC
+
+> If you previously applied for a voter transfer, update of voter information or replacement of your Permanent Voter’s Card (PVC) on the CVR Portal, you can download your Downloadable PVC.  
+> — INEC website (press-downloadable-pvc), saved page
+
+> If you did not apply yourself, kindly go to the INEC office closest to you for your downloadable PVC to be printed for you.  
+> — INEC website (press-downloadable-pvc), saved page
+
+> Log in using the same email account you used to submit your original application.  
+> — INEC website (press-downloadable-pvc), saved page
+
+> Print the PVC and present it at your polling unit on Election day.  
+> — INEC website (press-downloadable-pvc), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-377: How can I check that a downloaded PVC is genuine?
+
+**Answer:** Scan the QR code on the slip, or visit the verification page on the CVR portal and enter the Voter Identification Number (VIN) and the verification code on the slip.
+
+**Source:** INEC press release: Get your downloadable PVC, How to Verify Your Downloaded PVC
+
+> You can confirm the authenticity of a downloaded PVC slip by either scanning the QR Code on the document or by visiting the verification page on the portal and entering the Voter Identification Number (VIN) and the verification code on the slip.  
+> — INEC website (press-downloadable-pvc), saved page
 
 [ ] OK  [ ] Fix  [ ] Drop
 
