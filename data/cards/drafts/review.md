@@ -2031,6 +2031,23 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
+### C-428: Does INEC charge money for jobs?
+
+**Answer:** No. INEC says its recruitment is free of charge at every stage, and any demand for payment should be reported to law enforcement. Applications for its 2026 permanent staff recruitment were made only at recruitment.inecnigeria.org.
+
+**Source:** INEC press release: INEC 2026 recruitment exercise (permanent staff), July 20, 2026
+
+> INEC explicitly warns the general public that the recruitment process is completely free of charge. The Commission does not charge any fee at any stage of the application and screening process. Any demand for payment should be reported immediately to law enforcement authorities.  
+> — INEC website (press-recruitment-2026), saved page
+
+> All applications must be completed and submitted exclusively online via the official recruitment portal (https://recruitment.inecnigeria.org).  
+> — INEC website (press-recruitment-2026), saved page
+
+> INEC 2026 RECRUITMENT EXERCISE (PERMANENT STAFF)  
+> — INEC website (press-recruitment-2026), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
 ## observers
 
 ### C-117: Who is allowed to observe an election?
@@ -2203,6 +2220,49 @@ still to be written by a Pidgin speaker.
 
 [ ] OK  [ ] Fix  [ ] Drop
 
+### C-429: How do journalists get accredited for the 2027 election?
+
+**Answer:** INEC's online media accreditation for the 2027 General Election opened at imap.inecnigeria.org on October 30, 2026 and closed on December 1, 2026. Late applications were not accepted.
+
+**Source:** INEC press release: Media accreditation for the 2027 General Election, October 30, 2026
+
+> Portal opened: Friday, October 30, 2026  
+> — INEC website (press-media-accreditation-2027), saved page
+
+> Portal closes: Tuesday, December 1, 2026 at 12:00am (midnight)  
+> — INEC website (press-media-accreditation-2027), saved page
+
+> Late applications will not be accepted.  
+> — INEC website (press-media-accreditation-2027), saved page
+
+> https://imap.inecnigeria.org  
+> — INEC website (press-media-accreditation-2027), saved page
+
+> The Independent National Electoral Commission (INEC) has commenced  online accreditation for journalists and media organisations that wish to cover the 2027 General Election  
+> — INEC website (press-media-accreditation-2027), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-430: How can a group apply to observe the 2027 election?
+
+**Answer:** Registered civil society groups, NGOs, diplomatic corps and others working on democracy applied at observergroups.inecnigeria.org with Form EC14A(1). The deadline was 26th October, 2026. Field observers must be impartial, objective and non-partisan.
+
+**Source:** INEC: Request for application to serve as observer groups for 2027 General Election, Paragraphs 1-3, 7
+
+> invites registered Civil Society Organizations (CSOs), Non-Governmental Organizations (NGOs), Diplomatic Corps and other stakeholders whose work is on democracy, governance and election  
+> — INEC website (press-observer-applications-2027), saved page
+
+> http://observergroups.inecnigeria.org  
+> — INEC website (press-observer-applications-2027), saved page
+
+> The deadline for submission of application (Form EC14A (1)) is 26TH October, 2026.  
+> — INEC website (press-observer-applications-2027), saved page
+
+> impartiality, objectivity and non-partisanship  
+> — INEC website (press-observer-applications-2027), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
 ## pvc
 
 ### C-103: How do I collect my Permanent Voter Card (PVC)?
@@ -2358,6 +2418,9 @@ still to be written by a Pidgin speaker.
 > Print the PVC and present it at your polling unit on Election day.  
 > — INEC website (press-downloadable-pvc), saved page
 
+> Voters who transferred their polling unit but are yet to collect their PVC will have the option of the downloadable PVC.  
+> — INEC website (press-pvc-collection-wards), saved page
+
 [ ] OK  [ ] Fix  [ ] Drop
 
 ### C-377: How can I check that a downloaded PVC is genuine?
@@ -2368,6 +2431,28 @@ still to be written by a Pidgin speaker.
 
 > You can confirm the authenticity of a downloaded PVC slip by either scanning the QR Code on the document or by visiting the verification page on the portal and entering the Voter Identification Number (VIN) and the verification code on the slip.  
 > — INEC website (press-downloadable-pvc), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-422: Can someone collect my PVC for me?
+
+**Answer:** No. PVCs are collected in person only. No one will be allowed to collect a card on behalf of another person.
+
+**Source:** INEC press release: Devolution of PVC collection to registration areas (wards) nationwide and close of PVC collection, Signed release of 4 December 2026
+
+> The Commission reminds the public that PVCs are collected in person only. No one will be allowed to collect a card on behalf of another person.  
+> — INEC website (press-pvc-collection-wards), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-423: Whose PVCs are ready for collection?
+
+**Answer:** PVCs are now available for newly registered voters, voters who transferred their registration or asked for a replacement of a lost or damaged PVC, and voters who have not yet collected cards from previous registration exercises.
+
+**Source:** INEC press release: Devolution of PVC collection to registration areas (wards) nationwide and close of PVC collection, Signed release of 4 December 2026
+
+> PVCs are now available for newly registered voters, voters who transferred their registration or requested replacement for lost or damaged PVCs, and voters who are yet to collect their cards from previous registration exercises.  
+> — INEC website (press-pvc-collection-wards), saved page
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -2720,6 +2805,34 @@ still to be written by a Pidgin speaker.
 
 > NOTIFICATION OF DEATH OF ANY PERSON NAMED IN THE REGISTER OF  
 > — Electoral Act, 2026, PDF page 121
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-421: When will the final register of voters be published?
+
+**Answer:** INEC will publish the final certified Register of Voters on Tuesday, 15th December 2026, ahead of the 2027 General Election.
+
+**Source:** INEC press release: Devolution of PVC collection to registration areas (wards) nationwide and close of PVC collection, Signed release of 4 December 2026
+
+> The Commission will publish the final certified Register of Voters on Tuesday, 15th December 2026, ahead of the 2027 General Election.  
+> — INEC website (press-pvc-collection-wards), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-424: Can I see the preliminary register of voters online?
+
+**Answer:** Yes. INEC displayed the Preliminary Register of Voters at Registration Areas from 9th to 15th October, 2026, and has put the same register online at display.inecnigeria.org. The final register will be published on 15th December 2026.
+
+**Source:** INEC press release: Update on the display and publication of the Preliminary Register of Voters for the 2027 General Election, Signed release of 26 October 2026, paras 2, 4, 5
+
+> the Commission conducted the physical display of the Register at Registration Areas nationwide from 9th to 15th October, 2026  
+> — INEC website (press-preliminary-register-online), saved page
+
+> the Commission has decided to make available on its online platform https://display.inecnigeria.org the same Preliminary Register of Voters earlier displayed at the Registration Areas.  
+> — INEC website (press-preliminary-register-online), saved page
+
+> publication of the Final Register of Voters on 15th December 2026.  
+> — INEC website (press-preliminary-register-online), saved page
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -3841,6 +3954,17 @@ still to be written by a Pidgin speaker.
 
 > viewing platform designated by the Commission for the upload, transmission,  
 > — Regulations and Guidelines for the Conduct of Elections, 2026, PDF page 37 (OCR text: confirm against the PDF)
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-426: Can wrong results be uploaded to IReV?
+
+**Answer:** INEC's Chairman said the Commission has built strict validation safeguards so that inaccurate results, or figures showing over-voting, cannot be uploaded to the INEC Result Viewing Portal (IReV).
+
+**Source:** INEC press release: INEC sets 28th November, 2026 for nationwide mock accreditation exercise, Chairman's remarks
+
+> He announced that INEC has built strict validation safeguards into its system to ensure that inaccurate results, or figures reflecting over-voting, cannot be uploaded to the INEC Result Viewing Portal (IReV).  
+> — INEC website (press-mock-accreditation-2026), saved page
 
 [ ] OK  [ ] Fix  [ ] Drop
 
@@ -5228,5 +5352,30 @@ still to be written by a Pidgin speaker.
 
 > Full legal ownership of all technology, including source codes  
 > — Policy on Election Technology Acquisition and Deployment (PETAD), 2025, PDF page 4
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-425: How many voters can one BVAS serve?
+
+**Answer:** INEC's Chairman said the Commission has procured extra devices and reduced the maximum number of voters assigned to each BVAS from 1,250 to 850. Polling units with more than 850 registered voters will get multiple devices.
+
+**Source:** INEC press release: INEC sets 28th November, 2026 for nationwide mock accreditation exercise, Chairman's remarks
+
+> He added that the Commission has procured extra devices and reduced the maximum number of voters assigned to each BVAS machine from 1,250 to 850. Polling units with more than 850 registered voters, he said, will be deployed with multiple devices.  
+> — INEC website (press-mock-accreditation-2026), saved page
+
+[ ] OK  [ ] Fix  [ ] Drop
+
+### C-427: What was the nationwide mock accreditation?
+
+**Answer:** INEC scheduled a nationwide mock accreditation for November 28, 2026 across all states, to simulate the presidential election and check accreditation and electronic result transmission.
+
+**Source:** INEC press release: INEC sets 28th November, 2026 for nationwide mock accreditation exercise, Chairman's remarks
+
+> To test the upgrades, the INEC Chairman announced a nationwide mock accreditation scheduled for November 28, 2026.  
+> — INEC website (press-mock-accreditation-2026), saved page
+
+> we will conduct a mock accreditation across all states of the federation to simulate the presidential election and verify that we have gotten both accreditation and electronic result transmission right  
+> — INEC website (press-mock-accreditation-2026), saved page
 
 [ ] OK  [ ] Fix  [ ] Drop
