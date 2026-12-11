@@ -3,10 +3,11 @@ import type { IconName } from '../components/Icon'
 /**
  * Questions only. Answers always come from the backend's checked cards.
  * The wording matches each card's main question, so tapping one finds its card.
- * C-102, C-103 and C-115 are left out of suggestions until they have an official answer.
+ * C-103 and C-113 are left out of suggestions until they have an official answer.
  */
 export const QUESTIONS: Record<string, string> = {
   'C-101': 'How do I check if I am registered to vote?',
+  'C-102': 'What documents do I need to register?',
   'C-104': 'What if my PVC is lost or damaged?',
   'C-105': 'Can I vote without a PVC?',
   'C-106': 'What time do polling units open and close?',
@@ -16,13 +17,14 @@ export const QUESTIONS: Record<string, string> = {
   'C-110': 'Can someone assist me to vote if I cannot see or read?',
   'C-111': 'How are results announced?',
   'C-112': 'Who can declare the official election result?',
-  'C-113': 'How do I report vote buying or intimidation?',
   'C-114': 'Is my vote secret?',
+  'C-115': 'How can I check a viral election message?',
   'C-116': 'Where can I find official election information?',
   'C-117': 'Who is allowed to observe an election?',
   'C-118': 'What happens if I am in the queue when polls close?',
   'C-119': 'Can I transfer my registration to a new location?',
   'C-120': 'Can I vote if I am outside my state?',
+  'C-122': 'What is the minimum age to vote?',
 }
 
 export interface Stage {
@@ -35,11 +37,11 @@ export interface Stage {
 
 /** The path a voter walks, in order. */
 export const STAGES: Stage[] = [
-  { id: 'register', title: 'Register', summary: 'Your name on the voters’ register.', icon: 'edit', cards: ['C-101', 'C-119'] },
+  { id: 'register', title: 'Register', summary: 'Your name on the voters’ register.', icon: 'edit', cards: ['C-122', 'C-102', 'C-101', 'C-119'] },
   { id: 'pvc', title: 'Your PVC', summary: 'The voter card you take with you.', icon: 'id', cards: ['C-105', 'C-104'] },
-  { id: 'prepare', title: 'Get ready', summary: 'Where to go and what help is there.', icon: 'pin', cards: ['C-107', 'C-120', 'C-109', 'C-110'] },
+  { id: 'prepare', title: 'Get ready', summary: 'Where to go and what help is there.', icon: 'pin', cards: ['C-107', 'C-120', 'C-109', 'C-110', 'C-116', 'C-115'] },
   { id: 'vote', title: 'Voting day', summary: 'At the polling unit.', icon: 'vote', cards: ['C-106', 'C-118', 'C-108', 'C-114'] },
-  { id: 'results', title: 'After you vote', summary: 'Counting, results and reporting problems.', icon: 'chart', cards: ['C-111', 'C-112', 'C-113', 'C-117'] },
+  { id: 'results', title: 'After you vote', summary: 'Counting, results and observers.', icon: 'chart', cards: ['C-111', 'C-112', 'C-117'] },
 ]
 
 export const POPULAR = ['C-105', 'C-106', 'C-107', 'C-104', 'C-109', 'C-111']

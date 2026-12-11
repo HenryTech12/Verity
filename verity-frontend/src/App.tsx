@@ -50,11 +50,15 @@ function App() {
 
   const languages = health.status === 'ok' && health.health.languages?.length ? health.health.languages : DEFAULT_LANGUAGES
 
-  /** A question tapped anywhere in the app opens the conversation and sends it. */
-  const ask = (question: string) => {
-    asking.send(question, lang, false)
+  /** A question from anywhere in the app opens the conversation and sends it. */
+  const ask = (question: string, language = lang) => {
+    asking.send(question, language, false)
     go('ask')
   }
+
+  // Our suggested questions are written in English, so say so: the server then never has to
+  // stop and ask which language was meant.
+  const askSuggested = (question: string) => ask(question, lang || 'en')
 
   const openStage = (id: string) => {
     setStageId(id)
@@ -67,14 +71,14 @@ function App() {
       <StatusBanner state={health} onRetry={retryHealth} />
 
       <main className="min-h-0 flex-1">
-        {view === 'ask' && <AskView convo={asking} done={progress.done} onAsk={ask} onOpenStage={openStage} />}
+        {view === 'ask' && <AskView convo={asking} done={progress.done} onType={ask} onAsk={askSuggested} onOpenStage={openStage} />}
         {view === 'guide' && (
           <GuideView
             done={progress.done}
             onToggle={progress.toggle}
             openId={stageId}
             onOpen={setStageId}
-            onAsk={ask}
+            onAsk={askSuggested}
             busy={asking.busy}
           />
         )}

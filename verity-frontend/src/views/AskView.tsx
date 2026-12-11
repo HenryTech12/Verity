@@ -8,6 +8,9 @@ import type { useConversation } from '../hooks/useConversation'
 interface Props {
   convo: ReturnType<typeof useConversation>
   done: string[]
+  /** A question the person typed. */
+  onType: (question: string) => void
+  /** One of our suggested questions. */
   onAsk: (question: string) => void
   onOpenStage: (id: string) => void
 }
@@ -32,7 +35,7 @@ function Art() {
   )
 }
 
-function Home({ convo, done, onAsk, onOpenStage }: Props) {
+function Home({ convo, done, onType, onAsk, onOpenStage }: Props) {
   const next = STAGES.find((s) => !done.includes(s.id))
   return (
     <div className="h-full overflow-y-auto">
@@ -43,11 +46,11 @@ function Home({ convo, done, onAsk, onOpenStage }: Props) {
               What do you want to know about voting?
             </h1>
             <p className="mt-2 mb-5 max-w-lg text-white/80">
-              Ask in English or Pidgin. Every answer shows the INEC document it comes from.
+              Ask in English, Pidgin or Yorùbá. Every answer shows the INEC document it comes from.
             </p>
             <Composer
               busy={convo.busy}
-              onSend={onAsk}
+              onSend={onType}
               onVoice={(rec) => convo.sendVoice(rec.blob, rec.filename)}
               noteClassName="text-white/70"
             />
@@ -122,7 +125,7 @@ function Home({ convo, done, onAsk, onOpenStage }: Props) {
   )
 }
 
-function Chat({ convo, done, onAsk, onOpenStage }: Props) {
+function Chat({ convo, done, onType, onAsk, onOpenStage }: Props) {
   const { messages, pending, slow, busy } = convo
   const last = messages.at(-1)
   const reply = !pending && last?.role === 'verity' ? last.reply : null
@@ -172,7 +175,7 @@ function Chat({ convo, done, onAsk, onOpenStage }: Props) {
         )}
 
         <div className="shrink-0 py-2">
-          <Composer busy={busy} onSend={onAsk} onVoice={(rec) => convo.sendVoice(rec.blob, rec.filename)} />
+          <Composer busy={busy} onSend={onType} onVoice={(rec) => convo.sendVoice(rec.blob, rec.filename)} />
         </div>
       </div>
 

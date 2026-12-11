@@ -137,6 +137,6 @@ describe('moving through the app', () => {
 
     await user.click(screen.getByRole('button', { name: 'Can I vote without a PVC?' }))
     expect(await screen.findByText(answer.text)).toBeInTheDocument()
-    expect(sent).toHaveLength(1)
+    expect(sent).toEqual([{ text: 'Can I vote without a PVC?', lang: 'en', channel: 'web' }])
   })
 })
