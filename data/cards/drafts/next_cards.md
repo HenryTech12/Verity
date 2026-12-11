@@ -1,8 +1,7 @@
 # Next cards to approve: C-122, C-115, C-116
 
-Drafted 11 December 2026. **Drafts, not answers yet**: nothing here is shown to voters until a
-reviewer approves it in `data/cards/cards.csv` (`status` = `live`, `checked_on`, `reviewer`).
-Approve each language separately; a native speaker signs the Pidgin and Yoruba rows.
+Drafted 11 December 2026. **Approved and live**: Fakorode Henry reviewed all nine answers
+(English, Pidgin and Yoruba) on 11 December 2026; the C-122 Pidgin answer is now in the sheet.
 
 Why these three: "Can I vote at 17?" currently gets the polling-unit card (C-107), because no
 live card covers the voting age. With C-122 live it scores 1.0 on C-122. C-115 and C-116 have

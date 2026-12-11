@@ -34,7 +34,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
      by `scripts/check_card_evidence.py`; `data/cards/drafts/review.md` is the reviewer's sheet.
      Their Pidgin answers are empty, except the 18 reviewed cards below. C-103, C-113, C-115
      and C-116 have no answer: the 2026 texts don't cover them. Older documents in `sources/`
-     (2006-2023) were not used for answers, since the 2026 texts replace them. Live entries (11 December 2026): 18 English, 18 Pidgin, 18 Yoruba.
+     (2006-2023) were not used for answers, since the 2026 texts replace them. Live entries (11 December 2026): 21 English, 21 Pidgin, 21 Yoruba.
      Live on 10 December 2026: 18 cards (C-000, C-001 and the 16 of C-101 to C-120 with an
      English answer) in English, Pidgin and Yoruba, with Abdulwahab Yusuf as reviewer. The Pidgin
      answers were first drafted by an AI assistant (Claude) from the approved English, and the
@@ -59,7 +59,8 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
    Answers: written by the team from official INEC publications and the Electoral Act 2026,
    each recorded in `sources/README.md` with its URL, download date and who downloaded it.
    No scraping, and no use of live INEC systems. Time frame: cards written 2–10 December 2026 (git history of `data/cards/cards.csv`);
-   The 18 live cards were checked on 10 December 2026 (English, Pidgin and Yoruba, by Abdulwahab Yusuf).
+   18 live cards were checked on 10 December 2026 (English, Pidgin and Yoruba, by Abdulwahab Yusuf);
+   C-115, C-116 and C-122 on 11 December 2026 (English, Pidgin and Yoruba, by Fakorode Henry).
    Source documents cited by the cards (rows of `cards.csv`, 10 December 2026): Electoral Act 2026
    (348 rows), Regulations and Guidelines for the Conduct of Elections 2026 (148), Regulations and
    Guidelines for Political Parties 2026 (20), INEC's contact page (4) and the Policy on Election
