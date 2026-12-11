@@ -1,7 +1,8 @@
 """Check the drafted answer cards against the official text they rest on, and write the review sheet.
 
 `data/cards/evidence.csv` lists, for each drafted card, the exact passages its answer comes
-from (`doc` is `act`, `regs`, `parties` or `petad`). This script checks that:
+from (`doc` is `act`, `regs`, `parties`, `petad`, or `page:<name>` for a page of INEC's website
+saved as `sources/inec/pages/<name>.txt`). This script checks that:
 
 - every passage appears word for word in the document's text (whitespace, quote marks and
   case aside), and finds its PDF page;
@@ -43,6 +44,11 @@ DOCS = {
     "petad": ("Policy on Election Technology Acquisition and Deployment (PETAD), 2025",
               ROOT / "sources" / "inec" / "Policy-on-Election-Technology-PETAD-2025.txt", "form_feed"),
 }
+# Pages of INEC's website, saved as text with their URL and retrieval date at the top.
+PAGES = ROOT / "sources" / "inec" / "pages"
+for _page in sorted(PAGES.glob("*.txt")):
+    DOCS[f"page:{_page.stem}"] = (f"INEC website ({_page.stem})", _page, "single")
+
 WORD_LIMIT = 60
 NUMBER_WORDS = {
     "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
@@ -61,7 +67,9 @@ def pages(doc: str) -> list[str]:
     """The document's normalised text, one string per PDF page (index 0 is page 1)."""
     _, path, how = DOCS[doc]
     raw = path.read_text(encoding="utf-8")
-    if how == "form_feed":
+    if how == "single":
+        parts = [raw]
+    elif how == "form_feed":
         parts = raw.split("\f")
     else:
         parts = re.split(r"^=== Page \d+ ===$", raw, flags=re.M)[1:]
@@ -161,7 +169,8 @@ def review_sheet(cards, located) -> str:
                     f"**Source:** {en['source_title']}, {en['source_section']}", ""]
             for row, page in located[cid]:
                 title = DOCS[row["doc"]][0]
-                where = f"PDF page {page}" if page else "NOT FOUND"
+                where = ("NOT FOUND" if not page else
+                         "saved page" if row["doc"].startswith("page:") else f"PDF page {page}")
                 ocr = " (OCR text: confirm against the PDF)" if row["doc"] == "regs" else ""
                 out.append(f"> {row['quote']}  ")
                 out.append(f"> — {title}, {where}{ocr}")

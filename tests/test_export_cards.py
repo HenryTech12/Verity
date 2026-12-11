@@ -62,7 +62,7 @@ def test_card_sheet_exports_only_checked_cards_and_is_valid():
     assert report["errors"] == []
     assert {c["card_id"] for c in cards} == {r["card_id"] for r in live}
     assert all(r["checked_on"] and r["reviewer"] for r in live)
-    assert len(read_rows(SKELETON_CSV)) == 555  # C-000..C-002, C-101..C-369 less 5 merged cards, en and pcm; 21 yo
+    assert len(read_rows(SKELETON_CSV)) == 677  # C-000..C-002, C-101..C-430 less 5 merged cards, en and pcm; 21 yo
 
 
 def test_bad_id_lang_status():

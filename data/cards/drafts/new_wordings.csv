@@ -1,0 +1,318 @@
+card_id,lang,wording
+C-001,en,Which candidate is best?
+C-001,en,Tell me who to vote for
+C-001,en,Which party should I support?
+C-001,en,Who deserves my vote?
+C-001,en,Recommend a candidate
+C-001,en,Who will win the election?
+C-001,en,Which candidate is good for Nigeria?
+C-001,en,Is this candidate good?
+C-001,en,Who are you supporting?
+C-001,en,Should I vote for the ruling party?
+C-001,en,Should I vote for the opposition?
+C-001,en,Which party is the best?
+C-001,pcm,Which candidate better pass?
+C-001,pcm,Which party I go support?
+C-001,pcm,Who go win election?
+C-001,pcm,Who you dey support?
+C-001,pcm,Which party better?
+C-001,pcm,Who deserve my vote?
+C-001,pcm,Make I vote ruling party?
+C-001,pcm,Make I vote opposition?
+C-101,en,How can I confirm my voter registration?
+C-101,en,Am I on the voters' register?
+C-101,en,Is my name on the voter list?
+C-101,en,Where can I see the voters' register?
+C-101,en,How do I know my registration went through?
+C-101,en,When is the voters' register displayed?
+C-101,en,How do I verify I am a registered voter?
+C-101,en,Check my voter status
+C-101,en,Is my registration still valid?
+C-101,en,Where do I check my name before the election?
+C-101,pcm,How I go confirm say my name dey register?
+C-101,pcm,My name dey voters' register?
+C-101,pcm,Where I fit see voters' register?
+C-101,pcm,When dem dey display voters' register?
+C-101,pcm,How I go know say my registration work?
+C-101,pcm,Check if I don register
+C-101,pcm,My registration still dey valid?
+C-101,pcm,Where I go check my name before election?
+C-102,en,What do I bring to voter registration?
+C-102,en,Which ID do I need to register to vote?
+C-102,en,Requirements for voter registration
+C-102,en,What proof do I need to register as a voter?
+C-102,en,Can I register with my birth certificate?
+C-102,en,Can I register with my passport?
+C-102,en,Can I register with my NIN slip?
+C-102,en,Do I need a document to register?
+C-102,en,What documents are accepted for voter registration?
+C-102,en,What are the requirements to get a PVC?
+C-102,en,How can I become a registered voter?
+C-102,pcm,Wetin dem need to register as voter?
+C-102,pcm,Which ID I go use register?
+C-102,pcm,I fit use birth certificate register?
+C-102,pcm,I fit use passport register?
+C-102,pcm,I fit use NIN register?
+C-102,pcm,Wetin I need to get PVC?
+C-102,pcm,How I fit become registered voter?
+C-102,pcm,Requirement for voter registration na wetin?
+C-102,pcm,Which document dem dey accept for registration?
+C-104,en,I lost my voter's card
+C-104,en,My PVC got burnt
+C-104,en,My PVC is torn
+C-104,en,How do I replace my PVC?
+C-104,en,How do I get a new voter card?
+C-104,en,Replacement of lost PVC
+C-104,en,My voter card was stolen
+C-104,en,"My PVC is spoilt, what do I do?"
+C-104,en,Can I get another PVC?
+C-104,en,Someone stole my PVC
+C-104,en,How do I apply for a replacement voter's card?
+C-104,en,My PVC is faded
+C-104,pcm,My voter card don loss
+C-104,pcm,My PVC don tear
+C-104,pcm,My PVC burn
+C-104,pcm,How I go replace my PVC?
+C-104,pcm,How I go get new voter card?
+C-104,pcm,Dem thief my PVC
+C-104,pcm,"My PVC don spoil, wetin I go do?"
+C-104,pcm,I fit get anoda PVC?
+C-104,pcm,How I go apply for replacement PVC?
+C-104,pcm,My PVC don fade
+C-105,en,Is PVC compulsory for voting?
+C-105,en,Can I vote with my NIN?
+C-105,en,Can I vote with my driver's licence?
+C-105,en,Can I vote with my temporary voter card?
+C-105,en,Do I need my PVC to vote?
+C-105,en,Can I vote with a photocopy of my PVC?
+C-105,en,Can I vote with my passport?
+C-105,en,Can I vote with only my voter's number?
+C-105,en,Is the voter's card required to vote?
+C-105,en,What do I need to bring to vote?
+C-105,pcm,PVC compulsory to vote?
+C-105,pcm,I fit vote with NIN?
+C-105,pcm,I fit vote with driver's licence?
+C-105,pcm,I fit vote with temporary voter card?
+C-105,pcm,I need PVC before I vote?
+C-105,pcm,I fit vote with photocopy of PVC?
+C-105,pcm,I fit vote with passport?
+C-105,pcm,Wetin I go carry go vote?
+C-105,pcm,Without voter card I fit vote?
+C-106,en,What time is voting on election day?
+C-106,en,When does voting start and finish?
+C-106,en,What time does the election start?
+C-106,en,What time does the election end?
+C-106,en,By what time should I be at the polling unit?
+C-106,en,When do they start accrediting voters?
+C-106,en,What time does voting close?
+C-106,en,Is voting all day?
+C-106,en,Can I vote in the evening?
+C-106,en,Can I vote at 9am?
+C-106,pcm,What time election dey hold
+C-106,pcm,Wetin time election dey start?
+C-106,pcm,Election go end by what time?
+C-106,pcm,Na what time dem dey start accreditation?
+C-106,pcm,Voting dey all day?
+C-106,pcm,I fit vote for evening?
+C-106,pcm,I fit vote 9 o'clock?
+C-106,pcm,Na when voting go start for election day?
+C-106,pcm,What time dem dey close polling unit?
+C-106,pcm,By what time I suppose don reach polling unit?
+C-106,pcm,Voting time na from when to when?
+C-107,en,How do I know which polling unit I'm assigned to?
+C-107,en,Where is my assigned polling unit?
+C-107,en,How can I get my polling unit address?
+C-107,en,Where should I go to vote?
+C-107,en,Which school will I vote in?
+C-107,en,Polling unit near me
+C-107,en,How do I find my polling booth?
+C-107,en,Where is my voting point?
+C-107,pcm,Which polling unit dem assign me?
+C-107,pcm,Where I suppose go vote?
+C-107,pcm,How I go get my polling unit address?
+C-107,pcm,Polling unit wey near me
+C-107,pcm,Which school I go vote?
+C-107,pcm,Where my voting point dey?
+C-107,pcm,How I go find where I go vote?
+C-108,en,Can I snap my ballot paper?
+C-108,en,Can I take a selfie while voting?
+C-108,en,Can I bring my phone into the voting booth?
+C-108,en,Is it allowed to photograph my vote?
+C-108,en,Can I record a video of my vote?
+C-108,en,Can I show someone my ballot?
+C-108,en,Are phones allowed in the voting cubicle?
+C-108,en,Can I post a picture of my ballot online?
+C-108,pcm,I fit snap my ballot paper?
+C-108,pcm,I fit take selfie when I dey vote?
+C-108,pcm,I fit carry phone enter voting cubicle?
+C-108,pcm,I fit record video of my vote?
+C-108,pcm,I fit show person my ballot?
+C-108,pcm,Phone allowed inside voting cubicle?
+C-108,pcm,I fit post picture of my ballot for social media?
+C-109,en,How does INEC help disabled voters?
+C-109,en,Are there provisions for blind voters?
+C-109,en,What help is there for voters in wheelchairs?
+C-109,en,Is there braille for blind voters?
+C-109,en,Do disabled people get priority at the polling unit?
+C-109,en,Assistance for people with disabilities on election day
+C-109,en,Accessibility at polling units
+C-109,en,How can people with disability vote?
+C-109,pcm,How INEC dey help people wey get disability?
+C-109,pcm,Wetin dey for blind voters?
+C-109,pcm,Help for deaf voters
+C-109,pcm,Wetin dey for person wey dey wheelchair?
+C-109,pcm,Braille dey for blind people?
+C-109,pcm,People wey get disability dey get priority?
+C-109,pcm,How person wey get disability go vote?
+C-110,en,Can I bring someone to help me vote?
+C-110,en,Can my friend help me mark my ballot?
+C-110,en,"I cannot read, who will help me vote?"
+C-110,en,Can someone vote for me because I am blind?
+C-110,en,Can an assistant enter the voting booth with me?
+C-110,en,Can my child help me vote?
+C-110,en,Who can help an elderly voter mark the ballot?
+C-110,pcm,I fit carry person make e help me vote?
+C-110,pcm,My friend fit help me thumbprint?
+C-110,pcm,"I no sabi read, who go help me vote?"
+C-110,pcm,Person fit enter cubicle with me?
+C-110,pcm,My pikin fit help me vote?
+C-110,pcm,Who fit help old person vote?
+C-111,en,Where are election results announced?
+C-111,en,How do I know the election results?
+C-111,en,Who announces results at the polling unit?
+C-111,en,Are results announced at the polling unit?
+C-111,en,How does result collation work?
+C-111,en,How do results get from polling unit to the final result?
+C-111,en,When are results announced?
+C-111,pcm,Where dem dey announce result?
+C-111,pcm,How I go know election result?
+C-111,pcm,Who dey announce result for polling unit?
+C-111,pcm,Dem dey announce result for polling unit?
+C-111,pcm,How collation dey work?
+C-111,pcm,When dem dey announce result?
+C-112,en,Who declares the winner of an election?
+C-112,en,Who has the power to declare election results?
+C-112,en,Can a politician announce the winner?
+C-112,en,Who is the returning officer?
+C-112,en,Who announces the final result?
+C-112,en,Can anyone else declare results apart from INEC?
+C-112,en,Is a result valid if announced on social media?
+C-112,pcm,Who dey declare who win election?
+C-112,pcm,Who get power to declare result?
+C-112,pcm,Politician fit announce who win?
+C-112,pcm,Who be returning officer?
+C-112,pcm,Who dey announce final result?
+C-112,pcm,Anybody fit declare result apart from INEC?
+C-112,pcm,Result wey dem announce for social media valid?
+C-114,en,Will anyone see who I voted for?
+C-114,en,Can my employer find out how I voted?
+C-114,en,Is voting confidential?
+C-114,en,Can INEC know who I voted for?
+C-114,en,Is the ballot secret?
+C-114,en,Can someone track my vote?
+C-114,en,Will my vote be kept private?
+C-114,pcm,Anybody go see who I vote?
+C-114,pcm,My oga fit know who I vote?
+C-114,pcm,Dem fit track my vote?
+C-114,pcm,INEC fit know who I vote?
+C-114,pcm,Voting na secret?
+C-114,pcm,Dem go keep my vote private?
+C-115,en,How do I check if an election message is real?
+C-115,en,"Someone sent me an election message, is it true?"
+C-115,en,How do I verify election news?
+C-115,en,How can I check a rumour about the election?
+C-115,en,Is this election news true?
+C-115,en,"I saw a WhatsApp message about the election, is it real?"
+C-115,en,How do I avoid election misinformation?
+C-115,en,How do I spot election fake news?
+C-115,pcm,How I go check if election message true?
+C-115,pcm,"Person send me election message, e true?"
+C-115,pcm,How I go verify election news?
+C-115,pcm,Dis election gist true?
+C-115,pcm,"I see WhatsApp message about election, e real?"
+C-115,pcm,How I go check election rumour?
+C-115,pcm,How I go avoid fake news about election?
+C-116,en,How do I contact INEC?
+C-116,en,What is INEC's phone number?
+C-116,en,What is INEC's website?
+C-116,en,How do I reach INEC?
+C-116,en,INEC customer care number
+C-116,en,INEC email address
+C-116,en,Where can I get correct election information?
+C-116,en,Is there an INEC helpline?
+C-116,en,INEC official social media
+C-116,pcm,How I go contact INEC?
+C-116,pcm,Wetin be INEC phone number?
+C-116,pcm,Wetin be INEC website?
+C-116,pcm,How I go reach INEC?
+C-116,pcm,INEC customer care number
+C-116,pcm,INEC email
+C-116,pcm,INEC get helpline?
+C-116,pcm,Where I go get correct election information?
+C-117,en,Can I watch the election?
+C-117,en,Who can monitor elections?
+C-117,en,Are election observers allowed at polling units?
+C-117,en,Can foreign observers monitor elections in Nigeria?
+C-117,en,How do I become an election observer?
+C-117,en,Can journalists observe the election?
+C-117,en,What do election observers do?
+C-117,pcm,Who fit monitor election?
+C-117,pcm,Observers fit enter polling unit?
+C-117,pcm,Foreign observers fit monitor election for Naija?
+C-117,pcm,How I go become election observer?
+C-117,pcm,Journalist fit observe election?
+C-117,pcm,Wetin election observers dey do?
+C-118,en,"I joined the queue before 2.30pm, will I vote?"
+C-118,en,Will I be turned away if the polling unit closes while I'm waiting?
+C-118,en,Can late voters still vote?
+C-118,en,What if the line is long at closing time?
+C-118,en,Can I vote after 2.30pm?
+C-118,en,"If voting closes while I'm on the line, can I still vote?"
+C-118,pcm,"I join line before 2.30pm, I go vote?"
+C-118,pcm,Dem go pursue me if polling close while I dey wait?
+C-118,pcm,"Line long for closing time, wetin go happen?"
+C-118,pcm,I fit vote after 2.30pm?
+C-118,pcm,"If voting close while I dey line, I go still vote?"
+C-119,en,"I moved house, how do I change my polling unit?"
+C-119,en,How do I transfer my PVC?
+C-119,en,"I relocated to another state, can I vote there?"
+C-119,en,How do I change my voting location?
+C-119,en,PVC transfer
+C-119,en,Can I change my polling unit?
+C-119,en,"I moved to a new city, where will I vote?"
+C-119,en,How do I move my voter registration?
+C-119,pcm,"I don pack comot, how I go change polling unit?"
+C-119,pcm,How I go transfer my PVC?
+C-119,pcm,"I don relocate go anoda state, I fit vote there?"
+C-119,pcm,How I go change where I dey vote?
+C-119,pcm,PVC transfer
+C-119,pcm,I fit change my polling unit?
+C-119,pcm,"I don move go new city, where I go vote?"
+C-120,en,Can I vote from another state?
+C-120,en,Can I vote anywhere in Nigeria?
+C-120,en,Can I vote on the internet?
+C-120,en,Can I vote from abroad?
+C-120,en,Can Nigerians in the diaspora vote?
+C-120,en,Can I vote by post?
+C-120,en,Can I vote at any polling unit?
+C-120,en,"I travelled, can I vote where I am?"
+C-120,pcm,I fit vote from anoda state?
+C-120,pcm,I fit vote anywhere for Naija?
+C-120,pcm,Person fit vote for internet?
+C-120,pcm,I fit vote from abroad?
+C-120,pcm,Naija people wey dey abroad fit vote?
+C-120,pcm,I fit vote for any polling unit?
+C-120,pcm,"I travel, I fit vote where I dey?"
+C-122,en,What is the voting age in Nigeria?
+C-122,en,How old do you have to be to register as a voter?
+C-122,en,Can an 18 year old vote?
+C-122,en,Is there an age limit for voting?
+C-122,en,Can a secondary school student vote?
+C-122,en,"I just turned 18, can I register?"
+C-122,en,Minimum age to register
+C-122,pcm,How old you must be to register?
+C-122,pcm,18 years fit vote?
+C-122,pcm,"I just reach 18, I fit register?"
+C-122,pcm,Student for secondary school fit vote?
+C-122,pcm,Age limit for voting dey?
+C-122,pcm,Minimum age to register na wetin?

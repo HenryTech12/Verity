@@ -1,0 +1,27 @@
+Source: https://inecnigeria.org/press/get-your-downloadable-pvc
+Retrieved: 2026-12-11
+
+GET YOUR DOWNLOADABLE PVC
+If you previously applied for a voter transfer, update of voter information or replacement of your Permanent Voter’s Card (PVC) on the CVR Portal, you can download your Downloadable PVC.
+If you did not apply yourself, kindly go to the INEC office closest to you for your downloadable PVC to be printed for you.
+How to Get Your Downloadable PVC
+If you previously applied for a voter transfer, update of voter information or replacement of your Permanent Voter’s Card (PVC) on the CVR Portal, you can download your Downloadable PVC.
+If you did not apply yourself, kindly go to the INEC office closest to you for your downloadable PVC to be printed for you.
+Follow these simple steps:
+Visit the INEC Voter Registration Portal
+https://cvr.inecnigeria.org
+Select
+Get Downloadable PVC
+.
+Log in using the same email account you used to submit your original application.
+Select the eligible application for which you wish to download your PVC slip.
+Click
+Download
+to save your PVC slip.
+If your slip is still being prepared, wait a few minutes for the process to finish.
+Print the PVC and present it at your polling unit on Election day.
+How to Verify Your Downloaded PVC
+You can confirm the authenticity of a downloaded PVC slip by either scanning the QR Code on the document or by  visiting the verification page on the portal and entering the Voter Identification Number (VIN) and the verification code on the slip.
+Important Information
+Only applications that are eligible for download will be displayed.
+Return to Home
