@@ -1,6 +1,6 @@
 # S-002 review: "AI-generated photos in the voters register"
 
-Status: **draft, waiting for Henry's review.** Nothing here is live.
+Status: **approved by Fakorode Henry on 12 December 2026** (`status` live in `statement_cards.csv`). It reaches voters once the Render steps below are done.
 
 ## What the voter would see
 
@@ -26,13 +26,11 @@ The summary does not say the photos are real or fake. It only repeats what INEC 
 
 `expires_on` is 2026-12-15. Once the final register is certified, the statement is out of date, and S-002 stops being used by itself. It helps only for the next 3 days, including demo day.
 
-## Pidgin summary (draft, not in the sheet)
+## Pidgin summary
 
-Proposed `summary_pcm`, for the template "INEC talk for {date}: {summary}":
+The approved wording had 41 words, over the sheet's 30-word limit, which `export_statements.py` enforces. It was shortened to 30 words with the same meaning:
 
-> di register wey dem put online na di preliminary register, no be di final one wey dem don certify; dem dey check di records wey get wahala and di pictures wey dem suspect before dem certify am for 15 December 2026
-
-Until a reviewer approves it, Pidgin messages get the English reply.
+> INEC talk for 27 October 2026: di register wey dey online na di preliminary one, no be di final register; INEC dey check records and pictures wey get wahala before dem certify am 15 December 2026. Read the statement: …
 
 ## Matching results (local, S-002 marked live in a scratch copy only)
 
@@ -51,9 +49,9 @@ Dev set (`tests/dev_factcheck.csv`): at FACTCHECK_THRESHOLD=0.6, 3 of 8 S-002 ro
 
 Known gap: claim cards are only tried when no answer card matches. A *typed* rumour that shares words with C-101 gets C-101. For the demo, **forward** the rumour message (or type "AI pictures found in the INEC voters register").
 
-## To make it live (each step needs Henry's approval)
+## To make it live
 
-1. In `statement_cards.csv`, set S-002 `status` = live, `checked_on` = review date, `reviewer` = Fakorode Henry (and `summary_pcm` if approved).
+1. Done: S-002 `status` = live, `checked_on` = 2026-12-12, `reviewer` = Fakorode Henry, `summary_pcm` filled.
 2. Render build command: append `&& python scripts/export_statements.py`.
 3. Render env: `FACTCHECK_THRESHOLD=0.6`.
 4. After deploy, `/v1/health` should show `claims.in_use: true` and S-002 under `statements_live`.
