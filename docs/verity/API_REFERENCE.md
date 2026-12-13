@@ -186,7 +186,7 @@ The HTTP API has no rate limit yet (add one at the proxy before public use).
 
 Logged per request (claim replies log the `S-`/`F-` card ID or `C-002`): time (UTC), channel, language, card ID, score, refused, latency in ms,
 error code. **Not logged:** question text, transcripts, audio, phone numbers, WhatsApp IDs.
-There is nothing personal to delete. Log retention: **[TO FILL]**.
+There is nothing personal to delete. Log retention: the log is a SQLite file (`LOG_DB`) on the server's own disk. On Render that disk is temporary, so the prototype's log is wiped at every deploy or restart, and no copy is kept anywhere else. For real use: keep it for at most 90 days, then delete it (to be confirmed in the legal review).
 
 ## Changelog
 

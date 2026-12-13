@@ -29,7 +29,7 @@ Every answer is a pre-written, human-checked **answer card** taken from official
 
 ## Submission documents
 
-Drafts in `docs/verity/` (items marked **[TO FILL]** need the team's input):
+In `docs/verity/` (gaps that need real-world work, such as user testing and the speech bake-off, are stated in each document):
 
 | Document | File |
 | --- | --- |
@@ -41,6 +41,7 @@ Drafts in `docs/verity/` (items marked **[TO FILL]** need the team's input):
 | Architecture | [docs/verity/ARCHITECTURE.md](docs/verity/ARCHITECTURE.md) |
 | API reference | [docs/verity/API_REFERENCE.md](docs/verity/API_REFERENCE.md) |
 | Evaluation report | [docs/verity/EVALUATION_REPORT.md](docs/verity/EVALUATION_REPORT.md) |
+| Human oversight | [docs/verity/HUMAN_OVERSIGHT.md](docs/verity/HUMAN_OVERSIGHT.md) |
 
 ## Status
 

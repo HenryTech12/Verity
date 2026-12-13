@@ -92,7 +92,7 @@ recorded in the README.
 
 - **WhatsApp voice notes and web audio:** converted with ffmpeg to 16 kHz mono, limited to
   0.3–60 seconds, then transcribed by the speech-to-text provider in `STT_PROVIDER`.
-  Candidates: Deepgram and YarnGPT. **[TO FILL: the provider chosen and the bake-off result.]**
+  Candidates: Deepgram and YarnGPT. Not decided yet: the bake-off hasn't been run, and YarnGPT is the one wired up.
   If the provider reports the language with low confidence (below `LANG_MIN`), Verity asks
   "English or Pidgin?". Providers usually hear Pidgin as English, so a detected English
   lets the matcher choose between English and Pidgin cards.

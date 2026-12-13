@@ -96,7 +96,7 @@ Covers `data/cards/cards.csv` (the real cards), `data/cards/dev_cards.csv` (dumm
    - The off-topic set is small (20 questions), so the threshold may let through
      off-topic questions that share words with a card.
    - Disability-related questions (FAQ-009, FAQ-010) need review by people with lived
-     experience. **[TO FILL: who reviewed them.]**
+     experience. Not yet reviewed by anyone with lived experience; this is planned with a disability organisation before real use.
 
 ---
 
@@ -139,10 +139,10 @@ cards in `tests/dev_claim_cards.json`.
      **link-only** for every publisher: facts (publisher, date, rating word, link) and our own
      summary. **Dubawa:** its terms forbid an unauthorised database of its content, so Dubawa
      cards can't be exported until its written permission is recorded
-     (`permission=granted:YYYY-MM-DD`). Status: **not yet requested. [TO FILL]**
+     (`permission=granted:YYYY-MM-DD`). Status: **not yet requested**, so no Dubawa cards are live.
      FactCheckHub (ICIR): non-commercial use only; the IFCN page showed its badge as expired in
-     December 2022, so its current status must be rechecked. **[TO FILL: IFCN checks and terms
-     for every publisher, with dates and who checked.]**
+     December 2022, so its current status must be rechecked. **Not done yet:** no publisher has
+     been checked and no fact-check card is live (on 13 December 2026 the live service had none).
    - **INEC statements.** From INEC's public news page at https://inecnigeria.org, read by a
      teammate by hand. `scripts/fetch_inec_news.py` can do the reading instead, **only once the
      organisers have confirmed in writing** that an automated once-a-day read of INEC's public
@@ -157,8 +157,9 @@ cards in `tests/dev_claim_cards.json`.
        the polling-unit locator, IReV, the CVR portal, search, logins and forms;
      - writes a candidates sheet and raw texts to `data/inec_news/` (gitignored); raw texts are
        deleted after 30 days.
-   - **Organisers' approval of the automated read:** **[TO FILL: date, who confirmed, and how
-     (link or copy of the written confirmation).]** Until filled, `INEC_FETCH_APPROVED` stays `false`.
+   - **Organisers' approval of the automated read:** **not given** as of 13 December 2026, so
+     `INEC_FETCH_APPROVED` stays `false` and INEC's news page is read by hand. When approval
+     comes, record the date, who confirmed it and a copy of the written confirmation here.
 
 4. **Preprocessing.** `scripts/export_factchecks.py` and `scripts/export_statements.py` validate
    every row (https links on the publisher's own site, dates, word limits, verdict words,

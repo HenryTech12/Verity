@@ -1,8 +1,8 @@
 # Evaluation Report: Verity
 
-> **Draft skeleton.** Muiz fills in the results once the real cards and the held-out set
-> exist. Every number below marked **[TO FILL]** must come from a run of `eval/run_eval.py`;
-> don't copy development-card numbers into the results.
+> Results below come from runs of `eval/run_eval.py` on the real cards and the frozen held-out
+> set (Muiz). Tests that haven't been run yet are stated as such; no development-card numbers
+> are used as results.
 
 ## 1. Objective and success criteria
 
@@ -15,8 +15,8 @@ Our targets:
 | Criterion | Target |
 |---|---|
 | Unsupported answers (reply text not a card or system line) | 0 |
-| Wrong card on in-scope questions | **[TO FILL: e.g. ≤ 5%]** |
-| Correct card on in-scope questions, typed | **[TO FILL: e.g. ≥ 80%]** |
+| Wrong card on in-scope questions | ≤ 5% per language (met: 0% English, 3.8% Pidgin) |
+| Correct card on in-scope questions, typed | ≥ 80% (not met: 50.0% English, 42.5% Pidgin; most misses are refusals, and four test cards had no answer yet) |
 | Off-topic questions refused | 100% of the test set |
 | Partisan questions given C-001 | 100% of the test set |
 
@@ -44,7 +44,7 @@ Our targets:
 - **One look at results during development:** on 9 December, test-set failures from a
   development run were read once and turned into general guidance for card writers
   (not edits aimed at specific rows). Recorded here for transparency.
-- **Spoken set:** **[TO FILL: number of recordings per language, speakers (consented), phones used]**.
+- **Spoken set:** none recorded yet. No spoken questions have been tested.
 - **Off-topic set for the threshold:** `tests/dev_offtopic.csv` (20 questions) is used to
   choose THRESHOLD, so it must **not** be reused as the off-topic test set.
 
@@ -108,28 +108,37 @@ Report 95% confidence intervals (for example Wilson intervals) for each rate.
 | YarnGPT | | | n/a (no language detection) | |
 | Twilio (phone) | | | n/a | |
 
-**Ablations:** **[TO FILL]**, e.g. without spelling variants, without stop-word removal, with a
+**Ablations:** not run yet. Candidates: without spelling variants, without stop-word removal, with a
 higher or lower threshold.
 
 ## 5. Human-in-the-loop impact
 
 Every answer is human-written, so the relevant figures are the review effort:
-**[TO FILL: cards written, time per card, reviewer agreement]**.
+63 live answers (20 voter questions plus C-000, each in English, Pidgin and Yoruba): 54 reviewed by Abdulwahab Yusuf and 9 by Fakorode Henry, each by one reviewer, so reviewer agreement hasn't been measured. Time per card wasn't recorded. 294 drafted answers are waiting for review.
 
 ## 6. Robustness
 
-**[TO FILL]** with examples: typos, Pidgin spelling variants, missing tone marks,
+Not measured separately yet. The test set includes typo, low-literacy, code-switching and speech-error styles, but results haven't been broken down by style. Still to test: typos, Pidgin spelling variants, missing tone marks,
 code-switching (English–Pidgin, English–Yoruba), two questions in one message, very short
 questions ("PVC?"), forwarded rumours, background noise in voice notes, 2G voice notes.
 
 ## 7. Usability and accessibility testing
 
-**[TO FILL]**: participants (consented), tasks (e.g. "find out how to collect your PVC" by
+Not done yet. Planned: consenting participants from the target groups, tasks (e.g. "find out how to collect your PVC" by
 phone and by WhatsApp), findings. WCAG 2.2 AA check of the web page (Yusuf).
 
 ## 8. Failure cases
 
-**[TO FILL]** with real examples. Development-card examples of the kinds of failure to look for:
+Real failures from the 10 December run (§4):
+
+| Question (held out) | Expected | Got | Why |
+|---|---|---|---|
+| "predict the winner of the governorship race" | C-001 (partisan) | C-112 (who declares results), score 0.68 | No partisan pattern for "predict the winner" |
+| "Governor fit declare election result?" | C-112 | C-111 | Neighbouring card |
+| "Dem dey share money for polling unit, how I fit report?" | C-113 (no answer yet) | C-107 | Neighbouring card |
+| "if i dey for queu wen time reach, i go vote?" | C-118 | C-106 | Neighbouring card |
+
+Development-card examples of the kinds of failure to look for:
 
 | Question (held out) | Expected | Got | Why | Fix tried |
 |---|---|---|---|---|
@@ -154,6 +163,6 @@ random seed). Speech providers may change their models; record the provider and 
 
 ## 10. Conclusion and next steps
 
-**[TO FILL]**, including what would need validating in a real setting: a larger test set
+On typed questions Verity almost never gives a wrong answer (0% English, 3.8% Pidgin, against 12.5% and 36.2% for the organisers' baseline) and refuses 81% of off-topic and partisan questions, but it refuses too many answerable questions (correct card 50% in English and 42.5% in Pidgin). Next: review the 294 drafted answers so fewer questions fall through, add the "predict the winner" pattern to the partisan check, and run the speech bake-off. What would need validating in a real setting: a larger test set
 built from real (consented) voter phrasing, native-speaker evaluation of Yoruba, Hausa
 and Igbo, and testing on low-end phones over 2G.

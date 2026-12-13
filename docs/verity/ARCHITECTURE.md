@@ -189,4 +189,4 @@ it get C-000.
 | 2026-12-08 | Twilio built-in speech recognition on the phone | Record + external STT; streaming | Simplest, no recording created; streaming too risky before the deadline |
 | 2026-12-08 | YarnGPT for Nigerian voices; never its translation option | Twilio voice only | More natural for Nigerian listeners; translation would create unreviewed text |
 | 2026-12-09 | Optional Groq router: labels only, off by default | LLM-written answers; RAG | Better matching of messy questions without generated text; any failure falls back to retrieval as before; ships only if the eval comparison passes |
-| **[TO FILL]** | Speech-to-text provider: **[Deepgram / YarnGPT]** | | **[bake-off result]** |
+| Open | Speech-to-text provider (Deepgram or YarnGPT) | | Not decided: the bake-off hasn't been run. YarnGPT is wired up; on 13 December 2026 the live voice-note endpoint was failing (see Safety and Limitations) |
