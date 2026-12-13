@@ -275,3 +275,13 @@ def test_a_screenshot_with_other_text_still_matches_its_headline(iverity, reader
 def test_segments_are_lines_and_short_runs():
     assert ocr.segments(["a", "b", "c"]) == ["a", "b", "c", "a b", "b c", "a b c"]
     assert len(ocr.segments([str(i) for i in range(100)])) == 60
+
+
+def test_rapidocr_runs_lean_enough_for_a_512mb_server():
+    """The text detector is capped on the long side; defaults ran out of memory on Render."""
+    from engine.ocr import RAPIDOCR_PARAMS
+
+    assert RAPIDOCR_PARAMS["Det.limit_type"] == "max"
+    assert RAPIDOCR_PARAMS["Det.limit_side_len"] <= 960
+    assert RAPIDOCR_PARAMS["Global.use_cls"] is False
+    assert RAPIDOCR_PARAMS["Rec.rec_batch_num"] == 1

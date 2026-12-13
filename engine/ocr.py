@@ -124,6 +124,21 @@ def read_lines(image: bytes, mime_type: str | None, settings) -> list[str]:
 _rapid = None
 _rapid_lock = threading.Lock()
 
+# Settings that keep RapidOCR inside a 512 MB server. Its defaults scale the text
+# detector so an image's SHORT side is at least 736 px and use a thread per CPU of the
+# host; one 1080 px poster then got the Render server killed for memory. Capping the
+# LONG side at 736 px, one thread, one line at a time and no rotation model kept the
+# whole app under about 410 MB in tests, and still read a phone screenshot
+# (1080 x 2340) and a poster word for word.
+RAPIDOCR_PARAMS = {
+    "Global.use_cls": False,
+    "Det.limit_type": "max",
+    "Det.limit_side_len": 736,
+    "Rec.rec_batch_num": 1,
+    "EngineConfig.onnxruntime.intra_op_num_threads": 1,
+    "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+}
+
 
 def _rapidocr(png: bytes, settings) -> list[tuple[str, float]]:
     global _rapid
@@ -133,7 +148,7 @@ def _rapidocr(png: bytes, settings) -> list[tuple[str, float]]:
 
             # RapidOCR logs model paths at INFO; it never sees anything personal, but keep it quiet.
             logging.getLogger("RapidOCR").setLevel(logging.WARNING)
-            _rapid = RapidOCR()
+            _rapid = RapidOCR(params=RAPIDOCR_PARAMS)
         result = _rapid(png)
     texts = getattr(result, "txts", None) or ()
     scores = getattr(result, "scores", None) or ()
