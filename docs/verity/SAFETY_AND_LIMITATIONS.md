@@ -58,18 +58,18 @@ duplicates. Phone callers' numbers are never read.
 | Service | What it receives | Notes |
 |---|---|---|
 | Meta (WhatsApp Cloud API) | Messages, voice notes, pictures, phone numbers | Inherent to using WhatsApp |
-| Twilio (phone line) | The call audio and caller's number; Twilio's speech recognition produces the transcript | No recording is requested by Verity. **[TO FILL: check Twilio's retention of call logs and speech results.]** |
-| Speech-to-text provider | The voice note audio | **YarnGPT's documentation says uploaded transcription audio is kept for 12 months and the transcript after that.** **[TO FILL: the chosen provider and its retention.]** |
+| Twilio (phone line) | The call audio and caller's number; Twilio's speech recognition produces the transcript | No recording is requested by Verity. Twilio's retention of call logs and speech results hasn't been checked yet; check it before real use. |
+| Speech-to-text provider | The voice note audio | **YarnGPT's documentation says uploaded transcription audio is kept for 12 months and the transcript after that.** No provider has been chosen yet (no bake-off). On 13 December 2026 the live voice-note endpoint returned "couldn't hear that" even for clear speech, so voice notes aren't working until the provider account is fixed. |
 | YarnGPT text-to-speech | Card text only (no personal data) | |
 | Groq (only when `ROUTER=groq`) | The text of typed messages and of voice-note and call transcripts, to label them, with emails, phone numbers, other numbers of 7+ digits and ID-like codes (VINs) replaced by placeholders first (`engine/redact.py`) | Groq's [Your Data page](https://console.groq.com/docs/your-data) (read 2026-12-09): inference data isn't retained by default; inputs and outputs may be logged for up to 30 days (longer if legally required) when troubleshooting failures or investigating abuse; Zero Data Retention (Data Controls) stops that. Retained data is stored in Google Cloud in the **United States** (Groq cites standard contractual clauses). The docs don't say where requests are processed (reread 2026-12-10; there is no regions page). Sending text to Groq is a cross-border transfer under the NDPA 2023; the privacy page says so, and it must be covered in the NDPA assessment. Groq's [Services Agreement](https://console.groq.com/docs/legal/services-agreement) (22 June 2026), §4.2: Groq may not use inputs or outputs to train or fine-tune any model unless the customer allows it (Verity doesn't). Its [Data Processing Addendum](https://console.groq.com/docs/legal/customer-data-processing-addendum), §2.3: personal data is processed only to provide the service, on instructions or as the law requires, and isn't sold or shared. Switch ZDR on and set `GROQ_ZDR=true` before production use; the Your Data page (2026-12-10) says "All customers may enable Zero Data Retention". |
 
-**Lawful basis and consent:** **[TO FILL with a legal reviewer.]** Likely basis: the user
+**Lawful basis and consent:** not yet reviewed by a lawyer. Likely basis: the user
 starts the conversation to get public information. Before real use, a short notice at
 first contact should say that messages pass through Meta/Twilio and the speech provider,
 and that Verity stores nothing about the user.
 
 **Minimisation:** no accounts, no profiles, no personal data fields. **Retention:** request
-log only, kept for **[TO FILL: e.g. 90 days]** then deleted. **Access control:** the
+log only. In the prototype it sits on Render's temporary disk and is wiped at every deploy or restart; for real use, at most 90 days, then deleted. **Access control:** the
 `/v1/reload` endpoint needs a secret token; API keys live only in `.env` (never in the
 repository).
 
@@ -85,12 +85,12 @@ repository).
   shares words with one. With `ROUTER=groq`, an `event_claim` label gives C-000 for typed
   messages too.
 - No personal lookups: Verity can't check registration status or find someone's polling unit.
-- Live in English and Pidgin only; Yoruba, Hausa and Igbo speakers are asked to use
-  English or Pidgin.
+- Chat answers are live in English, Pidgin and Yoruba; the phone line in English and Pidgin only.
+  Hausa and Igbo aren't supported yet.
 - Matching is lexical (TF-IDF): a question worded very differently from every paraphrase
   may be refused, and two cards with similar wording can be confused.
 - Speech recognition for Pidgin and Nigerian languages is weaker than for standard English.
-  **[TO FILL: measured word error rates.]**
+  Word error rates haven't been measured yet.
 - The phone line responds turn by turn (a short pause after the caller stops speaking);
   it does not stream.
 - WhatsApp test numbers and tokens expire; the prototype runs on test credentials.
@@ -110,7 +110,7 @@ Before any use with real voters:
 3. **Legal review** of data protection (NDPA 2023), the privacy notice, and third-party processing agreements.
 4. **Independent security review** of the deployment (webhook endpoints, secrets, rate limits).
 5. **Evaluation at scale:** a held-out test set large enough for per-language results with
-   confidence intervals (**[TO FILL: target size, e.g. at least 100 questions per language]**),
+   confidence intervals (at least 100 questions per language),
    including real phrasing gathered with consent.
 6. **Usability testing** with consenting voters from target groups (low literacy, visual
    impairment, feature-phone users, Pidgin speakers).
@@ -120,4 +120,4 @@ Before any use with real voters:
 
 "This prototype is not approved for operational electoral deployment."
 
-Signed: **[TO FILL: team representative]**, **[TO FILL: date]**
+Signed: Fakorode Henry, for the Verity team, 13 December 2026

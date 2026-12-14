@@ -10,7 +10,7 @@ and source. It is a retrieval system, not a generative one.
 | --- | --- |
 | System type | Retrieval: TF-IDF matcher (character 2–4-grams + word 1–2-grams) over card questions and paraphrases, with a refusal threshold |
 | Pictures | RapidOCR 3.10 (PP-OCRv6 small detection and recognition models, ONNX) on Verity's own server; reads the words only, never judges a picture |
-| Speech | Speech-to-text by an external provider (Deepgram or YarnGPT, **[TO FILL: chosen provider]**); Twilio speech recognition on the phone line; YarnGPT text-to-speech for card audio |
+| Speech | Speech-to-text by an external provider (Deepgram or YarnGPT; not decided, since the bake-off hasn't been run); Twilio speech recognition on the phone line; YarnGPT text-to-speech for card audio |
 | Version | 0.1.0 (engine), December 2026 |
 | Authors | Team Verity: Fakorode Henry (backend), Muiz Adeyemi (AI/ML, evaluation), Yusuf Abdulwahab (cards, frontend) |
 | Languages | English, Nigerian Pidgin and Yoruba cards live (18 each; Pidgin first drafted by AI, then speaker-approved); Hausa and Igbo supported by the engine but no reviewed cards yet |
@@ -118,7 +118,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 - Typed English and Pidgin are matched in separate indexes, and the matcher picks the
   language, so Pidgin is not forced through English.
 - Speech recognition is likely weaker for Pidgin, Nigerian languages and some accents
-  than for standard English. **[TO FILL: word error rate per language from the bake-off.]**
+  than for standard English. Word error rates haven't been measured yet.
 - Yoruba, Hausa and Igbo users currently get "Verity is still learning {language}" and are
   asked to use English or Pidgin: a real gap until reviewed cards exist.
 - Voters with a visual impairment or low literacy can use the phone line or voice notes.
@@ -157,8 +157,8 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 | --- | --- |
 | What it does | Matches a rumour to an INEC statement card or a published fact-check card, and replies "INEC said on {date}…" or "{publisher} checked this claim on {date} and rated it "{rating}"…", with the link. This is Track 1's "claim matching" within Track 3's rules |
 | Method | The answer cards' TF-IDF index (no change to `engine/match.py`), one index per kind and language, plus a coverage check (at least two content words, 75% of them in the card) |
-| Threshold | `FACTCHECK_THRESHOLD`, from `scripts/choose_factcheck_threshold.py`. Unset: no claim card is used. Development cards: 0.89, 0 wrong, 6 of 17 paraphrases matched. **[TO FILL: value chosen on the real cards, with date.]** |
-| Evaluation | `eval/run_factcheck_eval.py` on the frozen `eval/factcheck_test.csv` (Muiz). Target: **0 wrong claim cards** and no own verdict words. **[TO FILL: results.]** |
+| Threshold | `FACTCHECK_THRESHOLD`, from `scripts/choose_factcheck_threshold.py`. Unset: no claim card is used. Development cards: 0.89, 0 wrong, 6 of 17 paraphrases matched. Real cards (10 December 2026): S-002's matching wordings scored 0.584–0.676 and every unrelated claim scored 0, so 0.5 was recommended (`eval/results/factcheck_threshold_20261210T221959Z.txt`); the live service runs 0.6. |
+| Evaluation | `eval/run_factcheck_eval.py` on the frozen `eval/factcheck_test.csv` (Muiz). Target: **0 wrong claim cards** and no own verdict words. Not run yet on the frozen set. |
 | Abstention | No match gives C-002 ("We can't confirm this yet", with INEC's contacts) or C-000 |
 | Data | Publishers checked for IFCN status and terms; link-only reuse; our own summaries. See the second part of [DATASHEET.md](DATASHEET.md) |
 
@@ -169,7 +169,7 @@ held-out evaluation, and a conservative threshold (refusing is safer than a wron
 | What it does | Reads the words in a screenshot or poster (WhatsApp, an Instagram post that tags Verity, web). The words are then matched like a forwarded message: INEC statement or fact-check, else "we can't confirm this yet". It never produces text a voter sees and never judges a picture |
 | Model | RapidOCR 3.10.1, PP-OCRv6 small detection and recognition (ONNX, inside the package), run on Verity's server; no picture leaves it |
 | Checks done (10 December 2026) | A rendered WhatsApp-style screenshot (page banner, red "BREAKING NEWS" block, three lines of text, a time stamp, JPEG quality 60): every line read correctly, about 1 s for the first picture (models loading) and 0.5 s after; with draft S-004 exported for the test, it matched S-004 at 0.87. Memory: about 120 MB more once loaded |
-| Known limits | Photos without words (AI images, deepfakes) can't be checked. Handwriting, heavy filters, tiny or curved text are read poorly. The model is trained for Latin and Chinese scripts: Yoruba tone marks are likely dropped, so Yoruba picture text matches less well. Boxes the reader is less than 50% sure of are dropped. **[TO FILL: a test on real forwarded screenshots (with consent), with the share read correctly and matched.]** |
+| Known limits | Photos without words (AI images, deepfakes) can't be checked. Handwriting, heavy filters, tiny or curved text are read poorly. The model is trained for Latin and Chinese scripts: Yoruba tone marks are likely dropped, so Yoruba picture text matches less well. Boxes the reader is less than 50% sure of are dropped. Tested on 13 December 2026 with two team-made images of the AI-photos rumour (a 1080 px poster and a tall phone screenshot): both were read word for word and matched to S-002 on the live server. Not yet tested on real forwarded screenshots (that needs consent). |
 
 ## The Groq router (optional, off by default)
 
