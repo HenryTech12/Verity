@@ -4017,7 +4017,7 @@ still to be written by a Pidgin speaker.
 
 ### C-158: Is it a crime to threaten voters?
 
-**Answer:** Using or threatening force or violence, or threatening injury or loss, to make someone vote or not vote, or preventing a voter's free use of their vote by abduction, duress or fraud, is an offence: a fine of ₦2,000,000 or three years' imprisonment.
+**Answer:** Yes. Using or threatening force or violence, or threatening injury, harm or loss, to make someone vote or not vote, or because they voted or didn't vote, is an offence. So is stopping a voter from voting freely by abduction, duress or fraud. The penalty is a fine of ₦2,000,000 or three years' imprisonment.
 
 **Source:** Electoral Act, 2026, s.132
 
@@ -4028,6 +4028,12 @@ still to be written by a Pidgin speaker.
 > — Electoral Act, 2026, PDF page 63
 
 > ₦2,000,000 or imprisonment for a term of three years.  
+> — Electoral Act, 2026, PDF page 63
+
+> minor or serious injury, damage, harm or loss on or against a person  
+> — Electoral Act, 2026, PDF page 63
+
+> on account of such person having voted or refrained from  
 > — Electoral Act, 2026, PDF page 63
 
 [ ] OK  [ ] Fix  [ ] Drop
